@@ -11,6 +11,7 @@ import { SITE_URL } from "@/data/site";
 import SocialLinks from "@/components/SocialLinks";
 import MeltPromo from "@/components/MeltPromo";
 import MapEmbed from "@/components/MapEmbed";
+import ShopFacts from "@/components/ShopFacts";
 import { getUploadedImages } from "@/lib/getImage";
 import { branchSchema } from "@/lib/schema";
 
@@ -40,9 +41,22 @@ function branchFaq(b) {
       q: `${b.shortName} รับซื้อเงินแท้ไหม`,
       a: `รับ สร้อยเงิน แหวนเงิน เงิน 925 ขันเงิน พานเงิน เงินแท่ง และเศษเงิน คิดราคาตามเนื้อเงินจริงที่ตรวจต่อหน้า จ่ายเงินสดทันที เครื่องเงินหลายชิ้นรับหลอมเงินได้ ส่งรูปให้ประเมินก่อนทาง LINE ${CONTACT.lineId} ได้`,
     },
+    // คำที่คนค้นจริง (คำเดาของ Google 28 พ.ย. 2569): รับซื้อเศษทอง · รับซื้อแหวนเพชร · ไถ่ตั๋วจำนำ — ข้อความตามหน้าบริการ
     {
-      q: `${b.shortName} เปิดกี่โมง เปิดวันอาทิตย์ไหม`,
-      a: `${b.hours} รวมวันเสาร์ อาทิตย์ วันหยุดนักขัตฤกษ์โทรถามก่อนได้ที่ ${CONTACT.phoneDisplay}`,
+      q: `${b.shortName} รับซื้อเศษทองไหม`,
+      a: `รับ เศษทอง ผงทอง ขี้ตะไบทอง และทองหักชิ้นเล็กหลายชิ้น หลอมรวมเป็นก้อนเดียวต่อหน้าคุณก่อน แล้วตรวจเปอร์เซ็นต์ด้วยเครื่อง XRF ครั้งเดียว คิดราคาตามน้ำหนักจริง ไม่มีราคาตายตัวต่อกรัม เพราะเปอร์เซ็นต์ทองของเศษแต่ละชุดไม่เท่ากัน`,
+    },
+    {
+      q: `${b.shortName} รับซื้อเพชร แหวนเพชรไหม`,
+      a: `รับ แหวนเพชร และเครื่องประดับที่มีเพชร พลอย ตีราคาแยกตัวเรือนกับอัญมณี ส่งรูปให้ประเมินก่อนทาง LINE ${CONTACT.lineId} ได้`,
+    },
+    {
+      q: `${b.shortName} ช่วยไถ่ตั๋วจำนำไหม`,
+      a: `ได้ ส่งรูปตั๋วจำนำพร้อมยอดไถ่มาทาง LINE ${CONTACT.lineId} ร้านประเมินว่าคุ้มไหม แล้วนัดช่วยไถ่ถอนให้`,
+    },
+    {
+      q: `ร้านรับซื้อทอง${b.area} เปิดกี่โมง เปิดวันอาทิตย์ไหม`,
+      a: `${b.hours} รวมวันเสาร์ อาทิตย์${b.schedule.every((t) => t.closes >= "21:00") ? ` เปิดถึง ${b.schedule[0].closes} น. เลิกงานแล้วแวะมาได้` : ""} · วันหยุดนักขัตฤกษ์โทรถามก่อนได้ที่ ${CONTACT.phoneDisplay}`,
     },
     {
       q: "ขายทองต้องใช้เอกสารอะไรบ้าง",
@@ -165,6 +179,9 @@ export default async function BranchPage({ params }) {
       </header>
 
       {hasPromo(b) && <MeltPromo />}
+
+      {/* สรุปสาขา 5 บรรทัด (แผนคีย์เวิร์ด 28 พ.ย. 2569) */}
+      <ShopFacts branch={b} />
 
       {photos.length > 0 && (
         <div className="branch-photos">
