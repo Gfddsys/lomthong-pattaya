@@ -64,10 +64,10 @@ export default function Process() {
         <div className="section-header animate-on-scroll">
           <span className="section-label">ขั้นตอนการใช้บริการ</span>
           <h2 className="section-title">
-            ขั้นตอนง่ายๆ <span className="gold process-title-shine">สะดวกรวดเร็ว</span>
+            ขายทอง หลอมทอง <span className="gold process-title-shine">ง่ายๆ 4 ขั้นตอน</span>
           </h2>
           <p className="section-subtitle">
-            เพียง 4 ขั้นตอนง่ายๆ คุณก็ขายทอง หลอมทองกับเราได้แบบสบายใจ
+            ขายได้ทั้งทองเก่า ทองหัก ทองเค และเงินแท้ ตรวจต่อหน้า รู้ราคาก่อนตัดสินใจ แล้วรับเงินได้ทันที
           </p>
           <div className="gold-divider"></div>
         </div>
