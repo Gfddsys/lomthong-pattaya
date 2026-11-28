@@ -51,6 +51,7 @@ export default function SemetGold() {
           ทองที่ใส่จนเก่า หัก หรือขาด ยังขายได้ ร้านรับซื้อทองเก่า ทองหัก ไม่มีใบรับประกันก็รับซื้อ
           ราคาของแต่ละชิ้นขึ้นกับน้ำหนักและเปอร์เซ็นต์ทองที่ตรวจได้จริง ไม่ได้ขึ้นกับว่าชิ้นนั้นสวยหรือไม่
         </p>
+        <Photo photo={SEMET_PHOTOS.jewelryTray} />
       </section>
 
       <section className={s.section}>
@@ -64,7 +65,7 @@ export default function SemetGold() {
           ที่เฮงศิริ สาขา 3 ตรวจเปอร์เซ็นต์ทองให้ฟรีต่อหน้า ด้วยเครื่องตรวจโลหะมีค่า ไม่ทำลายชิ้นงาน รู้ผลภายใน 3 นาที
           ตรวจแล้วยังไม่ขายก็ได้ ไม่มีค่าตรวจ
         </p>
-        <Photo photo={SEMET_PHOTOS.window} />
+        <Photo photo={SEMET_PHOTOS.xrf} />
       </section>
 
       <section className={s.section}>

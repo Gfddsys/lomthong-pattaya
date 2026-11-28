@@ -54,7 +54,7 @@ export default function SemetWatches() {
           ราคานาฬิกามือ 2 ขึ้นกับยี่ห้อ รุ่น สภาพ และของที่มากับนาฬิกา เช่น กล่องหรือใบรับประกัน
           นาฬิกาเรือนเดียวกันจึงได้ราคาไม่เท่ากันถ้าสภาพต่างกัน ร้านจะดูของจริงแล้วแจ้งราคาให้คุณตัดสินใจ
         </p>
-        <Photo photo={SEMET_PHOTOS.window} />
+        <Photo photo={SEMET_PHOTOS.watchTray} />
       </section>
 
       <section className={s.section}>

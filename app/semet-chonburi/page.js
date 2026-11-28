@@ -79,6 +79,7 @@ export default function SemetHome() {
             <li key={h}>{h}</li>
           ))}
         </ul>
+        <Photo photo={SEMET_PHOTOS.window} />
       </section>
 
       <section className={s.section}>
