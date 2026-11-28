@@ -1,10 +1,8 @@
 import "./globals.css";
 import localFont from "next/font/local";
 import { getUploadedImage } from "@/lib/getImage";
-import { BRANCHES } from "@/data/branches";
-import { BUSINESS_ID, branchSchema, organizationSchema } from "@/lib/schema";
 import { SITE_URL } from "@/data/site";
-import { MELT_BONUS_HOOK, MELT_BONUS_LINE } from "@/data/meltBonus";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME } from "@/data/siteSeo";
 import ScrollAnimation from "@/components/ScrollAnimation";
 import ClickTracker from "@/components/ClickTracker";
 import EntryPopup from "@/components/EntryPopup";
@@ -33,18 +31,8 @@ const prompt = localFont({
 /* ============================================
    ข้อมูล SEO หลัก - แก้ไขได้ที่นี่
    ============================================ */
-const SITE_NAME = "หลอมทองพัทยา";
-// ปรับ ต.ค. 2026 ตามข้อมูล Search Console: คนค้น "ร้านหลอมทองพัทยา" มากที่สุด แต่คลิกน้อย
-// → บอกข้อมูลที่คนอยากรู้ก่อนกด (2 สาขา เปิดทุกวัน ตรวจฟรี เงินสด) ไว้ในคำอธิบายที่โชว์บนหน้าผลค้นหา
-const SITE_DESCRIPTION =
-  "ร้านหลอมทองพัทยา (เฮงศิริ) 2 สาขา พัทยาใต้ · เนินพลับหวาน เปิดทุกวัน รับหลอมทอง รับซื้อทองเก่า ทองหัก ทองเค เครื่องเงิน นาฬิกาแบรนด์เนม ตรวจ XRF ฟรีต่อหน้า จ่ายเงินสดทันที";
-// 29 ต.ค. 2026 พี่สั่ง: คนเจอเว็บบน Google ต้องเห็นโปร "หลอมทองบวกเพิ่มบาทละ 1,000" ทุกครั้ง
-// → โปรอยู่ต้นชื่อหน้าและต้นคำอธิบาย (Google ตัดท้ายเมื่อยาวเกิน ส่วนต้นจะโชว์เสมอ)
-// ข้อมูลร้าน (Organization / WebSite ใน schema) ยังใช้ SITE_DESCRIPTION ที่ไม่มีโปร
-const HOME_DESCRIPTION = `${MELT_BONUS_LINE} · ${SITE_DESCRIPTION}`;
-// ปรับ 27 ต.ค. 2026: คำค้น "หลอมทอง พัทยา" มีร้านอื่นชื่อ "ร้านหลอมทองพัทยา" ขึ้นด้วย → ใส่ชื่อร้านจริง (เฮงศิริ) ให้คนแยกออก
-// 29 ต.ค. 2026: ใส่โปรต่อจากชื่อร้าน (ยาว ~590px ส่วนโปรอยู่ใน 510px แรก ไม่โดนตัด) ยังขึ้นต้นคำเดิมและมี "รับซื้อทอง"
-const HOME_TITLE = `ร้านหลอมทองพัทยา (เฮงศิริ) ${MELT_BONUS_HOOK} รับซื้อทอง`;
+// ชื่อเว็บ (SITE_NAME) · คำอธิบายร้าน (SITE_DESCRIPTION) · ชื่อและคำอธิบายหน้าแรก (HOME_TITLE / HOME_DESCRIPTION)
+// ย้ายไป data/siteSeo.js (29 พ.ย. 2569) เพราะ JSON-LD ชุดใหญ่ใน app/@schema/default.js ใช้ด้วย — แก้ข้อความที่ไฟล์นั้น
 // วางรูปจริงไว้ที่ public/images/uploads/hero/ เพื่อแทนที่รูปตัวอย่าง (ไม่ต้องเปลี่ยนชื่อไฟล์)
 const HERO_IMAGE = getUploadedImage("hero", "/images/hero.png");
 // รูปตัวแทนเว็บสำหรับพรีวิวตอนแชร์ (Google / Facebook / LINE) — ขนาด 1200x630 ตามมาตรฐาน og:image
@@ -114,47 +102,18 @@ export const metadata = {
   },
 };
 
-/* ============================================
-   Schema Markup (Structured Data) สำหรับ Google
-   ============================================ */
-const schemaData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    // ร้านแม่ = แบรนด์ (Organization) · สาขา = JewelryStore แต่ละแห่ง — รายละเอียดใน lib/schema.js
-    organizationSchema(SITE_DESCRIPTION),
-    ...BRANCHES.map((b) => branchSchema(b)),
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      description: SITE_DESCRIPTION,
-      publisher: { "@id": BUSINESS_ID },
-      inLanguage: "th",
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}/#webpage`,
-      url: SITE_URL,
-      name: HOME_TITLE,
-      isPartOf: { "@id": `${SITE_URL}/#website` },
-      about: { "@id": BUSINESS_ID },
-      description: HOME_DESCRIPTION,
-      inLanguage: "th",
-    },
-  ],
-};
+/* JSON-LD ข้อมูลร้านชุดใหญ่ของทั้งเว็บ (schemaData) ย้ายไป app/@schema/default.js (29 พ.ย. 2569)
+   ยังอยู่ใน <head> ทุกหน้าเหมือนเดิม ผ่านช่อง {schema} ด้านล่าง · ยกเว้นหน้าที่มีไฟล์ของตัวเองใน app/@schema/ */
 
-
-export default function RootLayout({ children }) {
+export default function RootLayout({ children, schema }) {
   return (
     <html lang="th" className={prompt.variable} data-anim-wait="" suppressHydrationWarning>
       <head>
-        {/* Schema Markup for Google */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
-        />
+        {/* Schema Markup for Google — ชุดใหญ่จาก app/@schema/default.js (4 หน้าสาขา 3 /semet-chonburi ไม่ใส่: app/@schema/semet-chonburi/)
+            ⚠️ อย่าเขียน {schema ?? <ชุดใหญ่ />}: หน้า 404 ไม่มีช่องนี้ และ Next.js ฝังหน้า 404 ไว้ในข้อมูลซ่อน (self.__next_f) ของทุกหน้า
+            ถ้าใส่ชุดใหญ่ให้ 404 → 4 หน้าสาขา 3 จะมีข้อมูลพัทยาใต้ เนินพลับหวาน 1,500 กลับมาใน view-source (ทดสอบแล้ว 29 พ.ย. 2569)
+            หน้า 404 จึงไม่มี JSON-LD ชุดใหญ่ ซึ่งไม่มีผล เพราะ Google ไม่เก็บหน้า 404 */}
+        {schema}
         <noscript
           dangerouslySetInnerHTML={{
             __html: "<style>html[data-anim-wait] *,html[data-anim-wait] *::before,html[data-anim-wait] *::after{animation-play-state:running!important}</style>",

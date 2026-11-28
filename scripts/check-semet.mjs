@@ -68,44 +68,48 @@ for (const p of SEMET_PAGES) {
 
   const hitsText = SEMET_BANNED.filter((w) => text.includes(w));
   hitsText.length ? bad(`คำต้องห้ามในข้อความที่เห็น: ${hitsText.join(", ")}`) : ok("ไม่มีคำต้องห้ามในข้อความที่เห็น");
-  // ข้อมูลร้านชุดใหญ่ของทั้งเว็บ (JSON-LD ที่มี /#website จาก app/layout.js) มีชื่อบริการ "ขายฝากทอง · ไถ่ถอนตั๋วจำนำ"
-  // พี่ตัดสิน 28 พ.ย. 2569: ไม่แก้ไฟล์กลาง ปล่อยไว้ → แจ้งเป็นข้อสังเกต ไม่นับว่าไม่ผ่าน
-  // ส่วนอื่นของหน้า (ข้อความ ลิงก์ และข้อมูลร้านของหน้าสาขา 3 เอง) ต้องไม่มีคำต้องห้ามเลย
-  // ชุดเดียวกันนี้ Next.js ฝังซ้ำอีกครั้งในข้อมูลหน้า (self.__next_f.push) → ตัดทุก <script> ที่มี /#website
-  const siteSchema = [...html.matchAll(/<script[^>]*>[\s\S]*?<\/script>/g)]
-    .map((m) => m[0])
-    .filter((x) => x.includes("/#website"));
-  let rest = html;
-  for (const x of siteSchema) rest = rest.replace(x, "");
-  const hitsRest = SEMET_BANNED.filter((w) => rest.includes(w));
-  if (hitsRest.length) {
-    const where = [...rest.matchAll(new RegExp(`.{0,40}(${hitsRest.join("|")}).{0,20}`, "g"))].slice(0, 2).map((m) => m[0]);
-    bad(`คำต้องห้ามในโค้ดของหน้า: ${hitsRest.join(", ")} เช่น ${JSON.stringify(where)}`);
-  } else ok("ไม่มีคำต้องห้ามในโค้ดของหน้า (นอกจากข้อมูลร้านชุดใหญ่ของทั้งเว็บ)");
-  const hitsSite = SEMET_BANNED.filter((w) => siteSchema.join(" ").includes(w));
-  if (hitsSite.length) console.log(`  · ข้อสังเกต: ข้อมูลร้านชุดใหญ่ของทั้งเว็บมีคำ ${hitsSite.join(", ")} (พี่ตัดสิน 28 พ.ย. ไม่แก้)`);
-  // view-source ตามคำสั่งงาน 29 พ.ย.: ไม่มี noindex พัทยาใต้ เนินพลับหวาน 1,500
+  // JSON-LD ชุดใหญ่ของทั้งเว็บ (/#website: สาขาพัทยาใต้ เนินพลับหวาน โปร 1,500 และชื่อบริการ "ขายฝากทอง · ไถ่ถอนตั๋วจำนำ")
+  // 29 พ.ย. 2569 พี่ให้แก้ไฟล์กลาง: 4 หน้านี้ไม่ใส่ชุดนั้นแล้ว (app/@schema/semet-chonburi/) → เจอเมื่อไร = ไม่ผ่าน
+  // ตรวจทั้ง HTML รวมข้อมูลที่ Next.js ฝังซ้ำใน self.__next_f.push ไม่ตัดส่วนไหนออก
+  html.includes("/#website") ? bad("ยังมี JSON-LD ชุดใหญ่ของทั้งเว็บ (/#website)") : ok("ไม่มี JSON-LD ชุดใหญ่ของทั้งเว็บ");
+  const hitsCode = SEMET_BANNED.filter((w) => html.includes(w));
+  if (hitsCode.length) {
+    const where = [...html.matchAll(new RegExp(`.{0,40}(${hitsCode.join("|")}).{0,20}`, "g"))].slice(0, 2).map((m) => m[0]);
+    bad(`คำต้องห้ามในโค้ดของหน้า: ${hitsCode.join(", ")} เช่น ${JSON.stringify(where)}`);
+  } else ok("ไม่มีคำต้องห้ามในโค้ดทั้งหน้า");
+  // view-source ตามคำสั่งงาน 29 พ.ย.: ทั้งหน้าไม่มี noindex พัทยาใต้ เนินพลับหวาน 1,500
   const VS = ["noindex", "พัทยาใต้", "เนินพลับหวาน", "1,500"];
-  const vsRest = VS.filter((w) => rest.includes(w));
-  vsRest.length
-    ? bad(`view-source มี ${vsRest.join(", ")} (นอกข้อมูลร้านชุดใหญ่ของทั้งเว็บ)`)
-    : ok("view-source ของหน้าเอง ไม่มี noindex พัทยาใต้ เนินพลับหวาน 1,500");
-  const vsSite = VS.map((w) => [w, siteSchema.join(" ").split(w).length - 1]).filter(([, n]) => n);
-  if (vsSite.length) console.log(`  · ข้อสังเกต: ข้อมูลร้านชุดใหญ่ของทั้งเว็บ (JSON-LD จาก app/layout.js ไฟล์กลาง) ยังมี ${vsSite.map(([w, n]) => `${w} ${n} ครั้ง`).join(" · ")}`);
-  // JSON-LD ของหน้าสาขา 3 เอง: ข้อมูลสาขา 3 ครบ และไม่มีข้อมูลพัทยา
-  const store = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
-    .map((m) => m[1])
-    .filter((x) => !x.includes("/#website"))
-    .map((x) => { try { return JSON.parse(x); } catch { return null; } })
-    .filter(Boolean)
-    .flatMap((j) => j["@graph"] || [j])
-    .find((n) => n["@type"] === "JewelryStore");
+  const vsHits = VS.map((w) => [w, html.split(w).length - 1]).filter(([, c]) => c);
+  vsHits.length
+    ? bad(`view-source มี ${vsHits.map(([w, c]) => `${w} ${c} ครั้ง`).join(" · ")}`)
+    : ok("view-source ทั้งหน้า ไม่มี noindex พัทยาใต้ เนินพลับหวาน 1,500");
+  // JSON-LD ทั้งหน้า: มีร้านเดียวคือสาขา 3 · ค่าตรงคำสั่งงาน · ไม่มีคำว่าพัทยา
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => { try { return JSON.parse(m[1]); } catch { bad("มี JSON-LD ที่อ่านไม่ได้"); return null; } })
+    .filter(Boolean);
+  const nodes = ld.flatMap((j) => j["@graph"] || [j]);
+  const shops = nodes.filter((x) => /Store|Business|Organization/.test([].concat(x["@type"]).join(" ")));
+  shops.length === 1
+    ? ok(`JSON-LD มีร้านเดียว: ${shops[0].name}`)
+    : bad(`JSON-LD มีร้าน/องค์กร ${shops.length} ตัว: ${shops.map((x) => x.name).join(" · ")}`);
+  const store = shops.find((x) => x["@type"] === "JewelryStore");
   if (!store) bad("ไม่พบ JSON-LD ร้านของหน้าสาขา 3");
   else {
     const h = store.openingHoursSpecification || {};
-    ok(`JSON-LD ของหน้า: ${store.name} · ${store.address?.streetAddress} ${store.address?.postalCode} · ${store.telephone} · ทุกวัน ${h.opens}-${h.closes} · ${store.geo?.latitude},${store.geo?.longitude}`);
-    /พัทยา/.test(JSON.stringify(store)) ? bad("JSON-LD ของหน้ามีข้อมูลพัทยา") : ok("JSON-LD ของหน้าไม่มีข้อมูลสาขาพัทยา");
+    for (const [k, got, want] of [
+      ["ชื่อร้าน", store.name, SEMET.name],
+      ["ที่อยู่", `${store.address?.streetAddress} ${store.address?.postalCode}`, `${SEMET.streetAddress} ${SEMET.postalCode}`],
+      ["เบอร์ 092-883-9799", store.telephone, "+66928839799"],
+      ["เปิด 10:00", h.opens, "10:00"],
+      ["ปิด 22:00", h.closes, "22:00"],
+      ["เปิดทุกวัน", (h.dayOfWeek || []).length, 7],
+      ["ละติจูด 13.324891", store.geo?.latitude, 13.324891],
+      ["ลองจิจูด 100.95701", store.geo?.longitude, 100.95701],
+    ]) {
+      got === want ? ok(`JSON-LD ${k}`) : bad(`JSON-LD ${k}: ได้ ${JSON.stringify(got)}`);
+    }
   }
+  /พัทยา/.test(JSON.stringify(ld)) ? bad("JSON-LD มีคำว่าพัทยา") : ok("JSON-LD ทั้งหน้าไม่มีข้อมูลสาขาพัทยา");
 
   for (const [label, v] of [
     ["ชื่อร้าน", SEMET.name],

@@ -188,6 +188,10 @@ export function pageJsonLd({ siteUrl, path, title, description, faq }) {
       "@id": storeId,
       name: SEMET.name,
       alternateName: SEMET.gbpName,
+      // หน้าสาขา 3 บนเว็บหลัก (@id เดียวกัน) · รูปหน้าร้านสาขา 3 · ช่วงราคาแบบเดียวกับทุกสาขา (lib/schema.js)
+      url: storeId.split("#")[0],
+      image: `${siteUrl}${SEMET_SHARE.image.url}`,
+      priceRange: "฿",
       telephone: SEMET.phoneE164,
       address: {
         "@type": "PostalAddress",
