@@ -7,6 +7,7 @@ import { EN_PAGES, EN_FOR_TH } from "@/data/enPages";
 import { WATCH_BRANDS } from "@/data/watchBrands";
 import { VIDEOS } from "@/data/videos";
 import { HISTORY_READY } from "@/data/goldHistory";
+import { SEMET_FLAGS, SEMET_PAGES } from "@/data/semetChonburi";
 
 export default function sitemap() {
   const baseUrl = SITE_URL;
@@ -132,5 +133,9 @@ export default function sitemap() {
     ...areaPages,
     ...servicePages,
     ...autoArticlePages,
+    // หน้าเฮงศิริ สาขา 3 (หน้าโฆษณา Google Ads) — ใส่เมื่อพี่ให้ติดค้นหา (SEMET_FLAGS.indexable ใน data/semetChonburi.js)
+    ...(SEMET_FLAGS.indexable
+      ? SEMET_PAGES.map((p) => ({ url: `${baseUrl}${p.href}`, lastModified: new Date("2026-11-28"), changeFrequency: "monthly", priority: 0.6 }))
+      : []),
   ];
 }

@@ -1,0 +1,518 @@
+/* หน้าเฮงศิริ สาขา 3 (เสม็ด ชลบุรี) — ออกแบบมือถือก่อน (ลูกค้า ~90% ใช้มือถือ) ทดสอบที่ 375px
+   พื้นขาวตายตัว ตัวหนังสือเข้ม สีแดง/ทองชุดเดียวกับเว็บหลัก */
+
+.shell {
+  background: #ffffff;
+  color: #1a1a1a;
+  min-height: 100vh;
+  /* เว้นที่ให้แถบปุ่มลอยด้านล่าง ไม่ให้บังเนื้อหาท้ายหน้า */
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- หัวเว็บ ---------- */
+.header {
+  border-bottom: 1px solid #eee3c8;
+  background: #fffdf7;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.brandName {
+  display: block;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: #8b0000;
+}
+.brandSub {
+  display: block;
+  font-size: 0.85rem;
+  color: #5a4a2a;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 0 12px;
+}
+.navLink {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #e3d3a8;
+  color: #3a2f16;
+  background: #ffffff;
+  font-size: 0.9rem;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.navLink[aria-current="page"] {
+  background: #8b0000;
+  border-color: #8b0000;
+  color: #ffffff;
+}
+
+/* ---------- เนื้อหา ---------- */
+.main {
+  padding: 8px 0 24px;
+}
+.hero {
+  padding: 18px 0 8px;
+}
+.h1 {
+  font-size: 1.55rem;
+  line-height: 1.35;
+  margin: 0 0 10px;
+  color: #1a1a1a;
+  font-weight: 800;
+}
+.lead {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0 0 14px;
+  color: #2c2c2c;
+}
+.facts {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.facts li {
+  padding: 9px 12px;
+  background: #fbf6ea;
+  border-left: 4px solid #d4a843;
+  border-radius: 6px;
+  font-size: 0.97rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.factLabel {
+  font-weight: 700;
+  margin-right: 6px;
+  color: #5c0000;
+}
+
+.section {
+  padding: 18px 0 6px;
+}
+.h2 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin: 0 0 10px;
+  color: #8b0000;
+  font-weight: 700;
+}
+.h3 {
+  font-size: 1.05rem;
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.p {
+  font-size: 1rem;
+  line-height: 1.75;
+  margin: 0 0 12px;
+  color: #2c2c2c;
+}
+
+.photo {
+  margin: 12px 0 4px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f4efe2;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.caption {
+  font-size: 0.85rem;
+  color: #666666;
+  padding: 6px 10px 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 560px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.card {
+  border: 1px solid #ecdfbf;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #ffffff;
+}
+.cardText {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #444444;
+}
+
+.ticks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ticks li {
+  position: relative;
+  padding-left: 26px;
+  line-height: 1.6;
+}
+.ticks li::before {
+  content: "✓";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  color: #1e7a34;
+  font-weight: 800;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  counter-reset: step;
+}
+.step {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.step::before {
+  content: counter(step);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #8b0000;
+  color: #ffffff;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mapBox {
+  height: 280px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ecdfbf;
+  margin: 10px 0;
+}
+.textLink {
+  color: #8b0000;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ปุ่มใหญ่ในเนื้อหา */
+.bigButtons {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+.bigBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  text-align: center;
+}
+.btnCall {
+  background: #8b0000;
+}
+.btnLine {
+  background: #06c755;
+}
+.btnMap {
+  background: #2f5fa7;
+}
+.bigBtn svg,
+.bigBtn img {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+/* ช่องทางติดต่อ */
+.channel {
+  border: 1px solid #ecdfbf;
+  border-radius: 12px;
+  padding: 14px;
+  margin: 0 0 12px;
+}
+
+/* คำถามที่พบบ่อย */
+.faq {
+  display: grid;
+  gap: 8px;
+}
+.faqItem {
+  border: 1px solid #ecdfbf;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: #ffffff;
+}
+.faqItem summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 12px 0;
+  line-height: 1.5;
+  list-style-position: outside;
+}
+.faqAnswer {
+  margin: 0 0 12px;
+  line-height: 1.7;
+  color: #2c2c2c;
+}
+
+/* คลิปหลอมทอง (กดเล่นเอง) — คลิปแนวตั้ง 9:16 */
+.videoWrap {
+  margin: 12px auto 4px;
+  max-width: 320px;
+}
+.video {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000000;
+}
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.videoBtn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #000000;
+  cursor: pointer;
+}
+.videoBtn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.videoPlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(139, 0, 0, 0.92);
+  color: #ffffff;
+  font-size: 26px;
+  line-height: 64px;
+  text-align: center;
+  padding-left: 4px;
+}
+
+/* ลิงก์ไปหน้าอื่นของสาขา 3 */
+.pageLinks {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pageLink {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fbf6ea;
+  border: 1px solid #ecdfbf;
+  color: #3a2f16;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pageLink::after {
+  content: " →";
+  color: #8b0000;
+}
+
+/* ---------- ท้ายเว็บ ---------- */
+.footer {
+  border-top: 1px solid #eee3c8;
+  background: #fffdf7;
+  padding: 18px 0 8px;
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: #3a3a3a;
+}
+.footerName {
+  font-weight: 700;
+  color: #8b0000;
+  margin: 0 0 4px;
+}
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 10px 0 6px;
+  padding: 0;
+  list-style: none;
+}
+.footerLinks a {
+  color: #5c0000;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.copy {
+  font-size: 0.82rem;
+  color: #777777;
+  margin: 8px 0 0;
+}
+
+/* ---------- แถบปุ่มลอยล่างจอ (โทร · LINE · นำทาง) ---------- */
+.actionBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: #ffffff;
+  border-top: 1px solid #e6d8b4;
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+}
+.actionBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 54px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.actionBtn svg,
+.actionBtn img {
+  width: 22px;
+  height: 22px;
+}
+@media (min-width: 900px) {
+  .actionBar {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 560px;
+    border: 1px solid #e6d8b4;
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+  }
+}
+
+/* ---------- แถบแจ้งคุกกี้ (ขึ้นเฉพาะเมื่อใส่รหัส Google tag แล้ว) ---------- */
+.consent {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  z-index: 61;
+  max-width: 560px;
+  margin: 0 auto;
+  background: #2c2c2c;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.consent a {
+  color: #f0d27c;
+}
+.consentText {
+  flex: 1 1 220px;
+  margin: 0;
+}
+.consentBtns {
+  display: flex;
+  gap: 6px;
+}
+.consentBtn {
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.consentYes {
+  background: #f0d27c;
+  color: #1a1a1a;
+}
+.consentNo {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #888888;
+}
+
+@media (min-width: 760px) {
+  .h1 {
+    font-size: 1.95rem;
+  }
+  .bigButtons {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
