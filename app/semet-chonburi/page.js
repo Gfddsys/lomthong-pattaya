@@ -10,7 +10,7 @@ import {
   SEMET_SERVICES,
   SEMET_STEPS,
 } from "@/data/semetChonburi";
-import { BigButtons, Facts, JsonLd, OtherPages, Photo, pageJsonLd } from "@/components/semet/parts";
+import { BigButtons, Facts, JsonLd, OtherPages, Photo, pageJsonLd, semetMetadata } from "@/components/semet/parts";
 import s from "@/components/semet/semet.module.css";
 
 const PATH = SEMET_BASE;
@@ -18,12 +18,7 @@ const TITLE = "เฮงศิริ สาขา 3 รับหลอมทอ�
 const DESCRIPTION =
   "เฮงศิริ สาขา 3 เสม็ด ชลบุรี รับหลอมทอง รับซื้อทองเก่า ทองหัก เงิน นาก เพชร พลอย ของแบรนด์เนม รับซื้อนาฬิกาทุกยี่ห้อ ตรวจเปอร์เซ็นต์ทองฟรี รู้ผลภายใน 3 นาที เปิดทุกวัน 10:00–22:00 น. โทร 092-883-9799";
 
-export const metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: PATH, type: "website" },
-};
+export const metadata = semetMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
 export default function SemetHome() {
   return (

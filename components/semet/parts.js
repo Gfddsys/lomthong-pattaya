@@ -2,8 +2,35 @@
    ปุ่มโทร / LINE / นำทาง มี data-ads (ให้ AdsTag ยิง conversion) และ data-track (ให้ตัวนับคลิกของเว็บบอกตำแหน่ง) */
 import Link from "next/link";
 import Image from "next/image";
-import { SEMET, SEMET_PAGES } from "@/data/semetChonburi";
+import { SEMET, SEMET_PAGES, SEMET_SHARE } from "@/data/semetChonburi";
 import s from "./semet.module.css";
+
+/* metadata ของแต่ละหน้า: title / description / canonical และ meta สำหรับแชร์ (og: twitter:) เป็นของสาขา 3 ทั้งหมด
+   og:title = twitter:title = <title> · og:description = twitter:description = meta description · og:url = canonical
+   Next.js รวม metadata แบบตื้น: openGraph / twitter / keywords ที่ตั้งตรงนี้ทับของ app/layout.js ทั้งก้อน เฉพาะหน้านี้ */
+export function semetMetadata({ path, title, description }) {
+  return {
+    title: { absolute: title },
+    description,
+    keywords: SEMET_SHARE.keywords,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: "th_TH",
+      url: path,
+      siteName: SEMET_SHARE.siteName,
+      title,
+      description,
+      images: [SEMET_SHARE.image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [{ url: SEMET_SHARE.image.url, alt: SEMET_SHARE.image.alt }],
+    },
+  };
+}
 
 // รูปหน้าร้านจริง (data/semetChonburi.js → SEMET_PHOTOS) · ไม่ใส่ priority เพราะอยู่ใต้จอแรก ให้โหลดตอนเลื่อนถึง
 export function Photo({ photo }) {

@@ -1,6 +1,6 @@
 import { SITE_URL } from "@/data/site";
 import { SEMET, SEMET_BASE, SEMET_PHOTOS } from "@/data/semetChonburi";
-import { BigButtons, Facts, JsonLd, LineIcon, OtherPages, Photo, pageJsonLd } from "@/components/semet/parts";
+import { BigButtons, Facts, JsonLd, LineIcon, OtherPages, Photo, pageJsonLd, semetMetadata } from "@/components/semet/parts";
 import s from "@/components/semet/semet.module.css";
 
 const PATH = `${SEMET_BASE}/watches`;
@@ -8,12 +8,7 @@ const TITLE = "รับซื้อนาฬิกาทุกยี่ห้�
 const DESCRIPTION =
   "รับซื้อนาฬิกาทุกยี่ห้อ มือ 2 ทุกรุ่น ไม่มีใบรับประกันก็รับซื้อ และรับซื้อของแบรนด์เนม ที่เฮงศิริ สาขา 3 เสม็ด ชลบุรี ส่งรูปให้ประเมินทาง LINE ก่อนได้ จ่ายเงินสดทันที เปิดทุกวัน 10:00–22:00 น.";
 
-export const metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: PATH, type: "website" },
-};
+export const metadata = semetMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
 const PHOTO_TIPS = [
   "หน้าปัด ให้เห็นยี่ห้อและรุ่นชัด",

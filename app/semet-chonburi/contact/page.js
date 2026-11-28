@@ -1,7 +1,7 @@
 import { SITE_URL } from "@/data/site";
 import MapEmbed from "@/components/MapEmbed";
 import { SEMET, SEMET_BASE, SEMET_LANDMARKS, SEMET_PHOTOS } from "@/data/semetChonburi";
-import { Facts, JsonLd, LineIcon, OtherPages, PhoneIcon, Photo, PinIcon, pageJsonLd } from "@/components/semet/parts";
+import { Facts, JsonLd, LineIcon, OtherPages, PhoneIcon, Photo, PinIcon, pageJsonLd, semetMetadata } from "@/components/semet/parts";
 import s from "@/components/semet/semet.module.css";
 
 const PATH = `${SEMET_BASE}/contact`;
@@ -9,12 +9,7 @@ const TITLE = "ติดต่อ เฮงศิริ สาขา 3 เสม
 const DESCRIPTION =
   "ติดต่อเฮงศิริ สาขา 3 เสม็ด ชลบุรี โทร 092-883-9799 แชท LINE หรือกดนำทางด้วย Google Maps ที่อยู่ 99/221 หมู่ 2 แยกคีรี ตำบลเสม็ด ชลบุรี 20000 เปิดทุกวัน 10:00–22:00 น.";
 
-export const metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: PATH, type: "website" },
-};
+export const metadata = semetMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
 export default function SemetContact() {
   return (

@@ -12,8 +12,14 @@ import s from "@/components/semet/semet.module.css";
    เพราะท้ายเว็บหลักมีลิงก์บริการที่ใช้คำต้องห้ามของโฆษณา และหน้านี้ห้ามลิงก์ไปหน้าแบบนั้น
    ไม่แตะหน้าเดิมของเว็บ */
 export const metadata = {
-  // ยังไม่ให้ติด Google ค้นหา (SEMET_FLAGS.indexable) — หน้าโฆษณาไม่ต้องติดค้นหา และไม่แย่งอันดับกับ /branch/chonburi
-  robots: SEMET_FLAGS.indexable ? { index: true, follow: true } : { index: false, follow: true },
+  // ให้ Google เก็บหน้า (คำสั่งงาน 29 พ.ย. 2569) · googleBot ชุดเดียวกับเว็บหลัก · ปิดได้ที่ SEMET_FLAGS.indexable
+  robots: SEMET_FLAGS.indexable
+    ? {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
+      }
+    : { index: false, follow: true },
 };
 
 export default function SemetLayout({ children }) {

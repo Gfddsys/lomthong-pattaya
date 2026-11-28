@@ -2,7 +2,7 @@
 // ใช้: node scripts/check-semet.mjs [baseUrl]   (ค่าเริ่ม http://localhost:3003 · หลังขึ้นเว็บใช้ https://www.xn--72c5ab1amkp1ctc0co.com)
 // เช็ก: สถานะ 200 ไม่เด้ง · คำต้องห้าม (ข้อความที่เห็น และในโค้ดทั้งหน้า) · ข้อความที่ต้องตรงกับโฆษณา · ชื่อ/ที่อยู่/เวลา/เบอร์ตรงกันทุกหน้า
 //       title/description มี "เสม็ด ชลบุรี" · canonical · robots · ปุ่มโทร/LINE/นำทาง · ไม่มีลิงก์ไปหน้าบริการที่ใช้คำต้องห้าม · กรอบ [รอยืนยัน] ที่ค้าง
-import { SEMET, SEMET_AD_PHRASES, SEMET_BANNED, SEMET_PAGES } from "../data/semetChonburi.js";
+import { SEMET, SEMET_AD_PHRASES, SEMET_BANNED, SEMET_PAGES, SEMET_SHARE } from "../data/semetChonburi.js";
 
 const base = (process.argv[2] || "http://localhost:3003").replace(/\/$/, "");
 const decode = (s) =>
@@ -46,7 +46,25 @@ for (const p of SEMET_PAGES) {
   /เสม็ด ชลบุรี/.test(desc) ? ok(`description มีเสม็ด ชลบุรี (${desc.length} ตัวอักษร)`) : bad("description ไม่มี เสม็ด ชลบุรี");
   const canonical = (html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/) || [])[1] || "";
   canonical.endsWith(p.href) ? ok(`canonical ${canonical}`) : bad(`canonical ผิด: ${canonical || "ไม่มี"}`);
-  console.log(`  · robots: ${meta(html, "name", "robots") || "(ไม่มี)"}`);
+  const robots = meta(html, "name", "robots");
+  /noindex/i.test(robots) ? bad(`robots: ${robots}`) : ok(`robots: ${robots || "(ไม่มีแท็ก = index)"}`);
+  // meta สำหรับแชร์ (คำสั่งงาน 29 พ.ย.): title/description ตรงกับหน้า · og:url = canonical · รูปหน้าร้านสาขา 3 · ชื่อสาขา 3
+  const og = (p) => meta(html, "property", p);
+  const tw = (n) => meta(html, "name", n);
+  for (const [k, got, want] of [
+    ["og:title", og("og:title"), title],
+    ["twitter:title", tw("twitter:title"), title],
+    ["og:description", og("og:description"), desc],
+    ["twitter:description", tw("twitter:description"), desc],
+    ["og:url", og("og:url"), canonical],
+    ["og:site_name", og("og:site_name"), SEMET_SHARE.siteName],
+    ["twitter:card", tw("twitter:card"), "summary_large_image"],
+  ]) {
+    got === want ? ok(`${k} ตรง`) : bad(`${k} = "${got.slice(0, 60)}" (ต้องเป็น "${want.slice(0, 60)}")`);
+  }
+  for (const [k, got] of [["og:image", og("og:image")], ["twitter:image", tw("twitter:image")]]) {
+    got.endsWith(SEMET_SHARE.image.url) ? ok(`${k} = รูปหน้าร้านสาขา 3`) : bad(`${k} = ${got || "(ไม่มี)"}`);
+  }
 
   const hitsText = SEMET_BANNED.filter((w) => text.includes(w));
   hitsText.length ? bad(`คำต้องห้ามในข้อความที่เห็น: ${hitsText.join(", ")}`) : ok("ไม่มีคำต้องห้ามในข้อความที่เห็น");
@@ -66,6 +84,28 @@ for (const p of SEMET_PAGES) {
   } else ok("ไม่มีคำต้องห้ามในโค้ดของหน้า (นอกจากข้อมูลร้านชุดใหญ่ของทั้งเว็บ)");
   const hitsSite = SEMET_BANNED.filter((w) => siteSchema.join(" ").includes(w));
   if (hitsSite.length) console.log(`  · ข้อสังเกต: ข้อมูลร้านชุดใหญ่ของทั้งเว็บมีคำ ${hitsSite.join(", ")} (พี่ตัดสิน 28 พ.ย. ไม่แก้)`);
+  // view-source ตามคำสั่งงาน 29 พ.ย.: ไม่มี noindex พัทยาใต้ เนินพลับหวาน 1,500
+  const VS = ["noindex", "พัทยาใต้", "เนินพลับหวาน", "1,500"];
+  const vsRest = VS.filter((w) => rest.includes(w));
+  vsRest.length
+    ? bad(`view-source มี ${vsRest.join(", ")} (นอกข้อมูลร้านชุดใหญ่ของทั้งเว็บ)`)
+    : ok("view-source ของหน้าเอง ไม่มี noindex พัทยาใต้ เนินพลับหวาน 1,500");
+  const vsSite = VS.map((w) => [w, siteSchema.join(" ").split(w).length - 1]).filter(([, n]) => n);
+  if (vsSite.length) console.log(`  · ข้อสังเกต: ข้อมูลร้านชุดใหญ่ของทั้งเว็บ (JSON-LD จาก app/layout.js ไฟล์กลาง) ยังมี ${vsSite.map(([w, n]) => `${w} ${n} ครั้ง`).join(" · ")}`);
+  // JSON-LD ของหน้าสาขา 3 เอง: ข้อมูลสาขา 3 ครบ และไม่มีข้อมูลพัทยา
+  const store = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map((m) => m[1])
+    .filter((x) => !x.includes("/#website"))
+    .map((x) => { try { return JSON.parse(x); } catch { return null; } })
+    .filter(Boolean)
+    .flatMap((j) => j["@graph"] || [j])
+    .find((n) => n["@type"] === "JewelryStore");
+  if (!store) bad("ไม่พบ JSON-LD ร้านของหน้าสาขา 3");
+  else {
+    const h = store.openingHoursSpecification || {};
+    ok(`JSON-LD ของหน้า: ${store.name} · ${store.address?.streetAddress} ${store.address?.postalCode} · ${store.telephone} · ทุกวัน ${h.opens}-${h.closes} · ${store.geo?.latitude},${store.geo?.longitude}`);
+    /พัทยา/.test(JSON.stringify(store)) ? bad("JSON-LD ของหน้ามีข้อมูลพัทยา") : ok("JSON-LD ของหน้าไม่มีข้อมูลสาขาพัทยา");
+  }
 
   for (const [label, v] of [
     ["ชื่อร้าน", SEMET.name],
@@ -104,6 +144,14 @@ console.log("\nข้อความที่ต้องตรงกับโ�
 for (const ph of SEMET_AD_PHRASES) {
   const pages = [...adSeen].filter((x) => x.startsWith(ph + "@")).map((x) => x.split("@")[1]);
   pages.length ? ok(`${ph} → ${pages.join(" ")}`) : bad(`${ph} → ไม่พบในหน้าไหนเลย`);
+}
+
+// sitemap: ต้องมีทั้ง 4 หน้า (คำสั่งงาน 29 พ.ย.)
+{
+  const sm = await (await fetch(`${base}/sitemap.xml`)).text();
+  const miss = SEMET_PAGES.filter((p) => !sm.includes(`${p.href}</loc>`)).map((p) => p.href);
+  console.log("\nsitemap.xml");
+  miss.length ? bad(`ไม่มีใน sitemap: ${miss.join(" ")}`) : ok("มีครบทั้ง 4 หน้า");
 }
 
 // URL ที่มี / ท้าย (แบบในคำสั่งงาน) — Next.js เด้งไปแบบไม่มี / → ในโฆษณาให้ใช้แบบไม่มี / ท้าย

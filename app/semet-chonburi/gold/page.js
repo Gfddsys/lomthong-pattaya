@@ -1,6 +1,6 @@
 import { SITE_URL } from "@/data/site";
 import { SEMET_BASE, SEMET_PHOTOS, SEMET_STEPS, SEMET_VIDEO } from "@/data/semetChonburi";
-import { BigButtons, Facts, JsonLd, OtherPages, Photo, pageJsonLd } from "@/components/semet/parts";
+import { BigButtons, Facts, JsonLd, OtherPages, Photo, pageJsonLd, semetMetadata } from "@/components/semet/parts";
 import VideoFacade from "@/components/semet/VideoFacade";
 import s from "@/components/semet/semet.module.css";
 
@@ -9,12 +9,7 @@ const TITLE = "รับซื้อทอง รับหลอมทอง เ
 const DESCRIPTION =
   "รับซื้อทองเก่า ทองหัก ทองรูปพรรณ เงิน นาก โลหะมีค่า และรับหลอมทอง ที่เฮงศิริ สาขา 3 เสม็ด ชลบุรี ตรวจเปอร์เซ็นต์ทองฟรี รู้ผลภายใน 3 นาที ให้ราคาสูง จ่ายเงินสดทันที เปิดทุกวัน 10:00–22:00 น.";
 
-export const metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: PATH, type: "website" },
-};
+export const metadata = semetMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
 const ACCEPTED = [
   "ทองรูปพรรณ เช่น สร้อย แหวน กำไล ต่างหู",
