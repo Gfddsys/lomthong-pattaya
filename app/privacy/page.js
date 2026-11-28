@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { CONTACT } from "@/data/contact";
 import { SEMET_BASE } from "@/data/semetChonburi";
+import { TAI_BASE } from "@/data/pattayaTaiAds";
 import s from "@/components/semet/semet.module.css";
 
 /* นโยบายความเป็นส่วนตัว (คำสั่งงานสาขา 3 · 28 พ.ย. 2569) — หน้าใหม่ ไม่ลิงก์จากหน้าเดิมของเว็บ
-   เขียนตามระบบจริงของเว็บ: ตัวนับคลิก (lib/clickStore.js · ไม่เก็บ IP เก็บ 400 วัน) · Vercel · Google tag เฉพาะหน้าสาขา 3
+   เขียนตามระบบจริงของเว็บ: ตัวนับคลิก (lib/clickStore.js · ไม่เก็บ IP เก็บ 400 วัน) · Vercel · Google tag เฉพาะหน้าโฆษณาของสาขา
+   29 พ.ย. 2569: เพิ่มหน้าโฆษณาสาขาพัทยาใต้ (/pattaya-tai) ในลิงก์กลับและข้อ 3
    พี่ยืนยันร่างทั้งหน้า 28 พ.ย. 2569 (ไม่มีชื่อนิติบุคคล ใช้ชื่อร้าน + ช่องทางติดต่อ) */
 const TITLE = "นโยบายความเป็นส่วนตัว";
 const DESCRIPTION = "นโยบายความเป็นส่วนตัวของเว็บไซต์หลอมทองพัทยา.com (เฮงศิริ) เว็บไซต์เก็บข้อมูลอะไร ใช้ทำอะไร และติดต่อร้านเรื่องข้อมูลได้อย่างไร";
@@ -22,6 +24,10 @@ export default function PrivacyPage() {
         <div className={s.wrap} style={{ padding: "14px 16px" }}>
           <Link href={SEMET_BASE} className={s.textLink}>
             ← เฮงศิริ สาขา 3 เสม็ด ชลบุรี
+          </Link>
+          {" · "}
+          <Link href={TAI_BASE} className={s.textLink}>
+            หลอมทองพัทยา สาขาพัทยาใต้
           </Link>
         </div>
       </header>
@@ -48,9 +54,9 @@ export default function PrivacyPage() {
             เพื่อความปลอดภัยและการทำงานของระบบ ตามนโยบายของผู้ให้บริการ ส่วนยอดนับการกดปุ่มในข้อ 1 เก็บที่ผู้ให้บริการฐานข้อมูล Upstash
           </p>
 
-          <h2 className={s.h2}>3. Google tag และคุกกี้ (เฉพาะหน้าเฮงศิริ สาขา 3)</h2>
+          <h2 className={s.h2}>3. Google tag และคุกกี้ (เฉพาะหน้าโฆษณาของสาขา)</h2>
           <p className={s.p}>
-            หน้าเฮงศิริ สาขา 3 อาจใช้ Google tag เพื่อวัดผลโฆษณา เช่น นับว่ามีคนกดโทร กด LINE หรือกดนำทางหลังจากเห็นโฆษณา
+            หน้าเฮงศิริ สาขา 3 และหน้าหลอมทองพัทยา สาขาพัทยาใต้ ที่ใช้กับโฆษณา อาจใช้ Google tag เพื่อวัดผลโฆษณา เช่น นับว่ามีคนกดโทร กด LINE หรือกดนำทางหลังจากเห็นโฆษณา
             เมื่อเปิดใช้ หน้าจะมีแถบให้คุณเลือก ถ้าเลือก &quot;ไม่ยอมรับ&quot; หน้าจะไม่เปิดคุกกี้โฆษณา
             อ่านวิธีที่ Google ใช้ข้อมูลได้ที่{" "}
             <a href="https://policies.google.com/technologies/partner-sites?hl=th" className={s.textLink} target="_blank" rel="noopener noreferrer">
@@ -80,7 +86,7 @@ export default function PrivacyPage() {
           </p>
 
           <h2 className={s.h2}>7. การแก้ไขนโยบาย</h2>
-          <p className={s.p}>ร้านอาจปรับนโยบายนี้เมื่อระบบของเว็บไซต์เปลี่ยน ปรับปรุงล่าสุด 28 พฤศจิกายน 2569</p>
+          <p className={s.p}>ร้านอาจปรับนโยบายนี้เมื่อระบบของเว็บไซต์เปลี่ยน ปรับปรุงล่าสุด 29 พฤศจิกายน 2569</p>
         </div>
       </main>
     </div>

@@ -1,38 +1,41 @@
-/* ชิ้นส่วนที่ใช้ร่วมกันใน 4 หน้าของเฮงศิริ สาขา 3 (server components ทั้งหมด ไม่เพิ่ม JS ฝั่งเครื่องลูกค้า)
+/* ชิ้นส่วนที่ใช้ร่วมกันในหน้าโฆษณาของสาขา (server components ทั้งหมด ไม่เพิ่ม JS ฝั่งเครื่องลูกค้า)
+   - 4 หน้าเฮงศิริ สาขา 3 (/semet-chonburi) ไม่ส่ง site → ใช้ค่าเริ่มต้น SEMET_SITE (หน้าออกมาเหมือนเดิมทุกตัวอักษร)
+   - 4 หน้าหลอมทองพัทยา สาขาพัทยาใต้ (/pattaya-tai, 29 พ.ย. 2569) ส่ง site={TAI_SITE} (data/pattayaTaiAds.js)
    ปุ่มโทร / LINE / นำทาง มี data-ads (ให้ AdsTag ยิง conversion) และ data-track (ให้ตัวนับคลิกของเว็บบอกตำแหน่ง) */
 import Link from "next/link";
 import Image from "next/image";
-import { SEMET, SEMET_PAGES, SEMET_SHARE } from "@/data/semetChonburi";
+import { SEMET_SITE } from "@/data/semetChonburi";
 import s from "./semet.module.css";
 
-/* metadata ของแต่ละหน้า: title / description / canonical และ meta สำหรับแชร์ (og: twitter:) เป็นของสาขา 3 ทั้งหมด
+/* metadata ของแต่ละหน้า: title / description / canonical และ meta สำหรับแชร์ (og: twitter:) เป็นของสาขานั้นทั้งหมด
    og:title = twitter:title = <title> · og:description = twitter:description = meta description · og:url = canonical
    Next.js รวม metadata แบบตื้น: openGraph / twitter / keywords ที่ตั้งตรงนี้ทับของ app/layout.js ทั้งก้อน เฉพาะหน้านี้ */
-export function semetMetadata({ path, title, description }) {
+export function semetMetadata({ path, title, description, site = SEMET_SITE }) {
+  const share = site.share;
   return {
     title: { absolute: title },
     description,
-    keywords: SEMET_SHARE.keywords,
+    keywords: share.keywords,
     alternates: { canonical: path },
     openGraph: {
       type: "website",
       locale: "th_TH",
       url: path,
-      siteName: SEMET_SHARE.siteName,
+      siteName: share.siteName,
       title,
       description,
-      images: [SEMET_SHARE.image],
+      images: [share.image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [{ url: SEMET_SHARE.image.url, alt: SEMET_SHARE.image.alt }],
+      images: [{ url: share.image.url, alt: share.image.alt }],
     },
   };
 }
 
-// รูปหน้าร้านจริง (data/semetChonburi.js → SEMET_PHOTOS) · ไม่ใส่ priority เพราะอยู่ใต้จอแรก ให้โหลดตอนเลื่อนถึง
+// รูปหน้าร้านจริง (data → *_PHOTOS) · ไม่ใส่ priority เพราะอยู่ใต้จอแรก ให้โหลดตอนเลื่อนถึง
 export function Photo({ photo }) {
   return (
     <figure className={s.photo}>
@@ -71,18 +74,19 @@ export function LineIcon() {
 }
 
 // ปุ่มใหญ่ 3 ปุ่มในเนื้อหา (นอกจากแถบลอยล่างจอ)
-export function BigButtons({ track, lineLabel = "แชท LINE" }) {
+export function BigButtons({ track, lineLabel = "แชท LINE", site = SEMET_SITE }) {
+  const b = site.info;
   return (
     <div className={s.bigButtons} data-track={track}>
-      <a href={SEMET.phoneHref} className={`${s.bigBtn} ${s.btnCall}`} data-ads="call">
+      <a href={b.phoneHref} className={`${s.bigBtn} ${s.btnCall}`} data-ads="call">
         <PhoneIcon />
-        โทร {SEMET.phoneDisplay}
+        โทร {b.phoneDisplay}
       </a>
-      <a href={SEMET.lineUrl} target="_blank" rel="noopener noreferrer" className={`${s.bigBtn} ${s.btnLine}`} data-ads="line">
+      <a href={b.lineUrl} target="_blank" rel="noopener noreferrer" className={`${s.bigBtn} ${s.btnLine}`} data-ads="line">
         <LineIcon />
         {lineLabel}
       </a>
-      <a href={SEMET.directionsUrl} target="_blank" rel="noopener noreferrer" className={`${s.bigBtn} ${s.btnMap}`} data-ads="directions">
+      <a href={b.directionsUrl} target="_blank" rel="noopener noreferrer" className={`${s.bigBtn} ${s.btnMap}`} data-ads="directions">
         <PinIcon />
         นำทางมาร้าน
       </a>
@@ -91,31 +95,33 @@ export function BigButtons({ track, lineLabel = "แชท LINE" }) {
 }
 
 // ชื่อ ที่อยู่ เวลาเปิด เบอร์โทร — ชุดเดียวกันทุกหน้า (ตรงกับ Google Maps)
-export function Facts() {
+export function Facts({ site = SEMET_SITE }) {
+  const b = site.info;
+  const track = `${site.trackPrefix} ข้อมูลร้าน`;
   return (
     <ul className={s.facts}>
       <li>
         <span className={s.factLabel}>ร้าน</span>
-        {SEMET.name}
+        {b.name}
       </li>
       <li>
         <span className={s.factLabel}>ที่อยู่</span>
-        {SEMET.address}
+        {b.address}
       </li>
       <li>
         <span className={s.factLabel}>เวลา</span>
-        {SEMET.hours}
+        {b.hours}
       </li>
       <li>
         <span className={s.factLabel}>โทร</span>
-        <a href={SEMET.phoneHref} className={s.textLink} data-ads="call" data-track="สาขา 3 ข้อมูลร้าน">
-          {SEMET.phoneDisplay}
+        <a href={b.phoneHref} className={s.textLink} data-ads="call" data-track={track}>
+          {b.phoneDisplay}
         </a>
-        {SEMET.showPhone2 ? (
+        {b.showPhone2 ? (
           <>
             {" · "}
-            <a href={SEMET.phone2Href} className={s.textLink} data-ads="call" data-track="สาขา 3 ข้อมูลร้าน">
-              {SEMET.phone2Display}
+            <a href={b.phone2Href} className={s.textLink} data-ads="call" data-track={track}>
+              {b.phone2Display}
             </a>
           </>
         ) : null}
@@ -124,52 +130,69 @@ export function Facts() {
   );
 }
 
-// ลิงก์ไปหน้าอื่นของสาขา 3 (ท้ายเนื้อหาแต่ละหน้า)
-export function OtherPages({ current }) {
+// โปรหลอมทอง (หน้าแรก + หน้าทองของสาขาพัทยาใต้) — ข้อความจาก data/meltBonus.js ผ่าน TAI_PROMO
+export function MeltPromo({ promo }) {
   return (
-    <section className={s.section} aria-labelledby="semet-more">
-      <h2 id="semet-more" className={s.h2}>
-        หน้าอื่นของ{SEMET.shortName}
+    <div className={s.promo}>
+      <p className={s.promoHook}>
+        {promo.hookParts[0]} <span className={s.promoNum}>{promo.hookParts[1]}</span>
+      </p>
+      <p className={s.promoLine}>{promo.line}</p>
+      <p className={s.promoTerms}>{promo.terms}</p>
+    </div>
+  );
+}
+
+// ลิงก์ไปหน้าอื่นของสาขาเดียวกัน (ท้ายเนื้อหาแต่ละหน้า)
+export function OtherPages({ current, site = SEMET_SITE }) {
+  const id = `${site.key}-more`;
+  return (
+    <section className={s.section} aria-labelledby={id}>
+      <h2 id={id} className={s.h2}>
+        หน้าอื่นของ{site.info.shortName}
       </h2>
       <ul className={s.pageLinks}>
-        {SEMET_PAGES.filter((p) => p.href !== current).map((p) => (
-          <li key={p.href}>
-            <Link href={p.href} className={s.pageLink}>
-              {p.label}
-            </Link>
-          </li>
-        ))}
+        {site.pages
+          .filter((p) => p.href !== current)
+          .map((p) => (
+            <li key={p.href}>
+              <Link href={p.href} className={s.pageLink}>
+                {p.label}
+              </Link>
+            </li>
+          ))}
       </ul>
     </section>
   );
 }
 
 // แถบปุ่มลอยติดล่างจอ 3 ปุ่ม: โทร · LINE · นำทาง
-export function ActionBar() {
+export function ActionBar({ site = SEMET_SITE }) {
+  const b = site.info;
   return (
-    <nav className={s.actionBar} aria-label={`ติดต่อ${SEMET.shortName}`} data-track="สาขา 3 แถบปุ่มลอย">
-      <a href={SEMET.phoneHref} className={`${s.actionBtn} ${s.btnCall}`} data-ads="call" aria-label={`โทร ${SEMET.phoneDisplay}`}>
+    <nav className={s.actionBar} aria-label={`ติดต่อ${b.shortName}`} data-track={`${site.trackPrefix} แถบปุ่มลอย`}>
+      <a href={b.phoneHref} className={`${s.actionBtn} ${s.btnCall}`} data-ads="call" aria-label={`โทร ${b.phoneDisplay}`}>
         <PhoneIcon />
         โทร
       </a>
       <a
-        href={SEMET.lineUrl}
+        href={b.lineUrl}
         target="_blank"
         rel="noopener noreferrer"
         className={`${s.actionBtn} ${s.btnLine}`}
         data-ads="line"
-        aria-label={`แชท LINE ${SEMET.shortName}`}
+        aria-label={`แชท LINE ${b.shortName}`}
       >
         <LineIcon />
         LINE
       </a>
       <a
-        href={SEMET.directionsUrl}
+        href={b.directionsUrl}
         target="_blank"
         rel="noopener noreferrer"
         className={`${s.actionBtn} ${s.btnMap}`}
         data-ads="directions"
-        aria-label={`นำทางไป${SEMET.shortName} ด้วย Google Maps`}
+        aria-label={`นำทางไป${b.shortName} ด้วย Google Maps`}
       >
         <PinIcon />
         นำทาง
@@ -178,36 +201,38 @@ export function ActionBar() {
   );
 }
 
-// JSON-LD ของหน้า: WebPage ที่ชี้ไปร้านสาขา 3 (@id เดียวกับ schema หลัก) + ข้อมูลร้านครบ (ไม่มีรายการบริการชุดเว็บหลัก)
-export function pageJsonLd({ siteUrl, path, title, description, faq }) {
-  const storeId = `${siteUrl}${SEMET.schemaId}`;
+// JSON-LD ของหน้า: WebPage ที่ชี้ไปร้านของสาขานั้น (@id เดียวกับ schema หลัก) + ข้อมูลร้านครบ (ไม่มีรายการบริการชุดเว็บหลัก)
+export function pageJsonLd({ siteUrl, path, title, description, faq, site = SEMET_SITE }) {
+  const b = site.info;
+  const storeId = `${siteUrl}${b.schemaId}`;
   const url = `${siteUrl}${path}`;
   const graph = [
     {
       "@type": "JewelryStore",
       "@id": storeId,
-      name: SEMET.name,
-      alternateName: SEMET.gbpName,
-      // หน้าสาขา 3 บนเว็บหลัก (@id เดียวกัน) · รูปหน้าร้านสาขา 3 · ช่วงราคาแบบเดียวกับทุกสาขา (lib/schema.js)
+      name: b.name,
+      alternateName: b.gbpName,
+      // หน้าสาขาบนเว็บหลัก (@id เดียวกัน) · รูปหน้าร้านของสาขา · ช่วงราคาแบบเดียวกับทุกสาขา (lib/schema.js)
       url: storeId.split("#")[0],
-      image: `${siteUrl}${SEMET_SHARE.image.url}`,
+      image: `${siteUrl}${site.share.image.url}`,
       priceRange: "฿",
-      telephone: SEMET.phoneE164,
+      telephone: b.phoneE164,
       address: {
         "@type": "PostalAddress",
-        streetAddress: SEMET.streetAddress,
-        addressLocality: SEMET.locality,
-        addressRegion: SEMET.region,
-        postalCode: SEMET.postalCode,
+        streetAddress: b.streetAddress,
+        addressLocality: b.locality,
+        addressRegion: b.region,
+        postalCode: b.postalCode,
         addressCountry: "TH",
       },
-      geo: { "@type": "GeoCoordinates", latitude: SEMET.lat, longitude: SEMET.lng },
-      hasMap: SEMET.mapsUrl,
-      openingHoursSpecification: {
+      geo: { "@type": "GeoCoordinates", latitude: b.lat, longitude: b.lng },
+      hasMap: b.mapsUrl,
+      // เวลาเปิดหลายช่วง (เช่น พัทยาใต้ วันธรรมดา/เสาร์-อาทิตย์) ใส่ใน hoursSpec · ไม่มี = เปิดทุกวันเวลาเดียว
+      openingHoursSpecification: b.hoursSpec || {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: SEMET.opens,
-        closes: SEMET.closes,
+        opens: b.opens,
+        closes: b.closes,
       },
     },
     {

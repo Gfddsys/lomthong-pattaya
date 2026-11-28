@@ -1,6 +1,6 @@
 "use client";
 
-/* Google tag ของบัญชีโฆษณา (เฉพาะ 4 หน้าของสาขา 3)
+/* Google tag ของบัญชีโฆษณา (เฉพาะหน้าโฆษณาของสาขา: สาขา 3 = ค่าเริ่มต้น · พัทยาใต้ส่ง ads/storageKey ของตัวเอง)
    - ยังไม่มีรหัส → SEMET_ADS.id ว่าง → component นี้ไม่โหลดอะไรเลย ไม่มีคุกกี้ ไม่มีแถบแจ้ง
    - ใส่รหัสแล้ว: โหลด gtag.js · Consent Mode เริ่มที่ "ไม่ยินยอม" (Google ยังนับ conversion แบบไม่ใช้คุกกี้ได้)
      ลูกค้ากด "ยอมรับ" ที่แถบล่างจอ → เปิดคุกกี้โฆษณา · จำคำตอบไว้ในเครื่อง (ถ้าเก็บได้)
@@ -11,48 +11,46 @@ import Script from "next/script";
 import { SEMET_ADS } from "@/data/semetChonburi";
 import s from "./semet.module.css";
 
-const KEY = "semet-consent";
-
-function readChoice() {
+function readChoice(key) {
   try {
-    return window.localStorage.getItem(KEY);
+    return window.localStorage.getItem(key);
   } catch {
     return null;
   }
 }
 
-function saveChoice(v) {
+function saveChoice(key, v) {
   try {
-    window.localStorage.setItem(KEY, v);
+    window.localStorage.setItem(key, v);
   } catch {
     /* เก็บไม่ได้ (โหมดส่วนตัว) — ถามใหม่ครั้งหน้า */
   }
 }
 
-export default function AdsTag() {
-  const id = SEMET_ADS.id;
+export default function AdsTag({ ads = SEMET_ADS, storageKey = "semet-consent" }) {
+  const id = ads.id;
   const [choice, setChoice] = useState("unknown");
 
   useEffect(() => {
     if (!id) return;
-    const saved = readChoice();
+    const saved = readChoice(storageKey);
     setChoice(saved || "ask");
     if (saved === "granted") updateConsent(true);
 
     const onClick = (e) => {
       const a = e.target.closest?.("a[data-ads]");
       if (!a || typeof window.gtag !== "function") return;
-      const label = SEMET_ADS.labels[a.dataset.ads];
+      const label = ads.labels[a.dataset.ads];
       if (label) window.gtag("event", "conversion", { send_to: `${id}/${label}` });
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [id]);
+  }, [id, ads, storageKey]);
 
   if (!id) return null;
 
   const decide = (granted) => {
-    saveChoice(granted ? "granted" : "denied");
+    saveChoice(storageKey, granted ? "granted" : "denied");
     updateConsent(granted);
     setChoice(granted ? "granted" : "denied");
   };

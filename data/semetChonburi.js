@@ -207,3 +207,19 @@ export const SEMET_FAQ = [
     a: "เปิดทุกวัน 10:00–22:00 น. รวมวันเสาร์ วันอาทิตย์ และวันหยุดนักขัตฤกษ์",
   },
 ];
+
+/* ชุดรวมให้ชิ้นส่วนกลาง (components/semet/parts.js · SubNav · AdsTag) ใช้เป็นค่าเริ่มต้น
+   29 พ.ย. 2569 หน้าโฆษณาสาขาพัทยาใต้ (/pattaya-tai) ใช้ชิ้นส่วนชุดเดียวกัน ส่งชุดของตัวเอง (data/pattayaTaiAds.js → TAI_SITE)
+   ค่าในนี้ทำให้ 4 หน้าสาขา 3 ออกมาเหมือนเดิมทุกตัวอักษร (ป้ายตัวนับคลิก "สาขา 3 …" · id "semet-more" · ชื่อเมนู) */
+export const SEMET_SITE = {
+  key: "semet",
+  info: SEMET,
+  pages: SEMET_PAGES,
+  share: SEMET_SHARE,
+  flags: SEMET_FLAGS,
+  ads: SEMET_ADS,
+  trackPrefix: "สาขา 3",
+  areaLabel: "เสม็ด ชลบุรี",
+  navLabel: "หน้าของเฮงศิริ สาขา 3",
+  consentKey: "semet-consent",
+};

@@ -516,3 +516,37 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* ---------- โปรหลอมทอง (หน้าแรก + หน้าทองของสาขาพัทยาใต้) ---------- */
+.promo {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #8b0000;
+  color: #ffffff;
+}
+
+.promoHook {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.promoNum {
+  color: #ffd76a;
+  white-space: nowrap;
+}
+
+.promoLine {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.promoTerms {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #f5e6c8;
+}
