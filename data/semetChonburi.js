@@ -47,8 +47,9 @@ export const SEMET = {
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=%E0%B9%80%E0%B8%AE%E0%B8%87%E0%B8%A8%E0%B8%B4%E0%B8%A3%E0%B8%B4%20%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2%203%20%E0%B9%80%E0%B8%AA%E0%B8%A1%E0%B9%87%E0%B8%94%20%E0%B8%8A%E0%B8%A5%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5&destination_place_id=ChIJu2aBdcpLHTERUEfTAunQH78",
   mapEmbedUrl: "https://maps.google.com/maps?cid=13771955884715624272&z=17&hl=th&output=embed",
-  // @id เดียวกับสาขาชลบุรีใน schema หลักของเว็บ (lib/schema.js → branchId) → Google รวมเป็นร้านเดียว ไม่เกิดร้านซ้ำ
-  schemaId: "/branch/chonburi#business",
+  // @id ของร้านใน JSON-LD 4 หน้านี้ = /semet-chonburi#business และ url = /semet-chonburi (url ได้จาก @id ตัด #business ออก)
+  // พี่สั่ง 29 พ.ย. 2569 ให้ชี้หน้าสาขา 3 เอง (เดิมใช้ /branch/chonburi#business ร่วมกับ schema หลักของเว็บ) · หน้าสาขาชลบุรีเดิมยังใช้ /branch/chonburi#business
+  schemaId: "/semet-chonburi#business",
 };
 
 /* indexable: true = robots index, follow และอยู่ใน sitemap (คำสั่งงานพี่ 29 พ.ย. 2569: เอา noindex ออก ให้ Google เก็บหน้าได้)
