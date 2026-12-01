@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/data/site";
-import { SEMET, SEMET_BASE, SEMET_PHOTOS } from "@/data/semetChonburi";
+import { SEMET, SEMET_BASE, SEMET_FAQ_WATCHES, SEMET_PHOTOS } from "@/data/semetChonburi";
 import { BigButtons, Facts, JsonLd, LineIcon, OtherPages, Photo, pageJsonLd, semetMetadata } from "@/components/semet/parts";
 import s from "@/components/semet/semet.module.css";
 
@@ -26,7 +26,7 @@ const WATCH_STEPS = [
 export default function SemetWatches() {
   return (
     <>
-      <JsonLd data={pageJsonLd({ siteUrl: SITE_URL, path: PATH, title: TITLE, description: DESCRIPTION })} />
+      <JsonLd data={pageJsonLd({ siteUrl: SITE_URL, path: PATH, title: TITLE, description: DESCRIPTION, faq: SEMET_FAQ_WATCHES })} />
 
       <section className={s.hero}>
         <h1 className={s.h1}>รับซื้อนาฬิกาทุกยี่ห้อ และของแบรนด์เนม เสม็ด ชลบุรี</h1>
@@ -100,6 +100,18 @@ export default function SemetWatches() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className={s.section}>
+        <h2 className={s.h2}>คำถามที่พบบ่อย</h2>
+        <div className={s.faq}>
+          {SEMET_FAQ_WATCHES.map((f) => (
+            <details key={f.q} className={s.faqItem}>
+              <summary>{f.q}</summary>
+              <p className={s.faqAnswer}>{f.a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       <OtherPages current={PATH} />

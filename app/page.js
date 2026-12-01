@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import SellGoldAnswer from "@/components/SellGoldAnswer";
 import GoldShopSells from "@/components/GoldShopSells";
+import HomeFaq from "@/components/HomeFaq";
 import Services from "@/components/Services";
 import WhyUs from "@/components/WhyUs";
 import StoreLocation from "@/components/StoreLocation";
@@ -44,6 +45,7 @@ export default function Home() {
           </div>
         </section>
         <Testimonials />
+        <HomeFaq />
       </main>
       <Footer />
       <FloatingContact />

@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/data/site";
-import { SEMET_BASE, SEMET_PHOTOS, SEMET_STEPS, SEMET_VIDEO } from "@/data/semetChonburi";
+import { SEMET_BASE, SEMET_FAQ_GOLD, SEMET_PHOTOS, SEMET_STEPS, SEMET_VIDEO } from "@/data/semetChonburi";
 import { BigButtons, Facts, JsonLd, OtherPages, Photo, pageJsonLd, semetMetadata } from "@/components/semet/parts";
 import VideoFacade from "@/components/semet/VideoFacade";
 import s from "@/components/semet/semet.module.css";
@@ -23,7 +23,7 @@ const ACCEPTED = [
 export default function SemetGold() {
   return (
     <>
-      <JsonLd data={pageJsonLd({ siteUrl: SITE_URL, path: PATH, title: TITLE, description: DESCRIPTION })} />
+      <JsonLd data={pageJsonLd({ siteUrl: SITE_URL, path: PATH, title: TITLE, description: DESCRIPTION, faq: SEMET_FAQ_GOLD })} />
 
       <section className={s.hero}>
         <h1 className={s.h1}>รับซื้อทอง รับหลอมทอง เสม็ด ชลบุรี</h1>
@@ -44,7 +44,7 @@ export default function SemetGold() {
         </ul>
         <p className={s.p} style={{ marginTop: 12 }}>
           ทองที่ใส่จนเก่า หัก หรือขาด ยังขายได้ ร้านรับซื้อทองเก่า ทองหัก ไม่มีใบรับประกันก็รับซื้อ
-          ราคาของแต่ละชิ้นขึ้นกับน้ำหนักและเปอร์เซ็นต์ทองที่ตรวจได้จริง ไม่ได้ขึ้นกับว่าชิ้นนั้นสวยหรือไม่
+          ราคาของแต่ละชิ้นขึ้นกับน้ำหนักและเปอร์เซ็นต์ทองที่ตรวจได้จริง ถ้าเป็นงานรูปพรรณหรือทอง 9K ที่เป็นชิ้นงานสวย ซื้อเป็นชิ้นงานได้โดยไม่หักเปอร์เซ็นต์
         </p>
         <Photo photo={SEMET_PHOTOS.jewelryTray} />
       </section>
@@ -92,6 +92,18 @@ export default function SemetGold() {
           ให้ราคาสูง ตกลงราคาแล้วจ่ายเงินสดทันทีที่ร้าน
         </p>
         <BigButtons track="สาขา 3 ท้ายหน้าทอง" />
+      </section>
+
+      <section className={s.section}>
+        <h2 className={s.h2}>คำถามที่พบบ่อย</h2>
+        <div className={s.faq}>
+          {SEMET_FAQ_GOLD.map((f) => (
+            <details key={f.q} className={s.faqItem}>
+              <summary>{f.q}</summary>
+              <p className={s.faqAnswer}>{f.a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       <OtherPages current={PATH} />
