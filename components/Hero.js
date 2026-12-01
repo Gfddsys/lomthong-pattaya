@@ -49,15 +49,15 @@ export default function Hero() {
       {/* Hero Content */}
       <div className="container">
         <div className="hero-content">
-          {/* Badge: ชื่อร้านจริง "เฮงศิริ" — คนค้น "หลอมทอง พัทยา" เจอหลายร้านที่ชื่อคล้ายกัน ให้แยกออกว่าเป็นร้านเรา */}
+          {/* Badge: จำนวนสาขา · 2 ธ.ค. 2569 ชื่อร้านจริง "เฮงศิริ" ย้ายไปอยู่ต้น H1 แล้ว (เดิมป้ายนี้คือ "เฮงศิริ · 2 สาขาในพัทยา เปิดทุกวัน") */}
           <div className="hero-badge animate-on-scroll">
             <span className="hero-badge-dot"></span>
-            เฮงศิริ · 2 สาขาในพัทยา เปิดทุกวัน
+            3 สาขา · เปิดทุกวัน
           </div>
 
-          {/* Heading */}
+          {/* Heading: 2 ธ.ค. 2569 พี่อนุมัติ (คำสั่งงาน SEO ข้อ 1) เดิม "ร้านหลอมทองพัทยา" → ชื่อร้านจริง + คำหลักของหน้าแรก */}
           <h1 className="animate-on-scroll animate-delay-100">
-            ร้าน<span className="gold-text">หลอมทอง</span>พัทยา
+            เฮงศิริ <span className="gold-text">รับซื้อทอง ขายทอง</span> พัทยา
           </h1>
 
           {/* โปรหลอมทอง — พี่สั่ง 29 ต.ค. 2026 ให้คนเห็นทุกครั้ง · กดดูเงื่อนไขที่หน้าหลอมทอง */}

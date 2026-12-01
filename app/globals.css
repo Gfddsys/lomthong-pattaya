@@ -4127,3 +4127,19 @@ html[data-anim-wait] .footer {
 .shop-facts dd { margin: 0; min-width: 0; }
 .shop-facts a { color: inherit; text-decoration: underline; }
 @media (max-width: 480px) { .shop-facts > div { grid-template-columns: 1fr; gap: 0.1rem; } }
+
+/* หน้าแรก: คำตอบ "ขายทองพัทยาที่ไหนดี" (components/SellGoldAnswer.js) + "ร้านขายทอง พัทยา" (components/GoldShopSells.js)
+   คำสั่งงาน SEO ข้อ 1 และ 3 · 2 ธ.ค. 2569 · ส่วนสั้น จึงเว้นขอบน้อยกว่า section ปกติ และหัวข้อเล็กกว่าหัวข้อหลัก */
+.sell-answer,
+.shop-sells { padding: var(--space-3xl) 0; text-align: center; }
+.sell-answer .section-title,
+.shop-sells .section-title { font-size: var(--font-size-2xl); }
+.sell-answer-text { max-width: 760px; margin: 0 auto; font-size: var(--font-size-lg); line-height: 1.8; text-align: left; }
+.shop-sells p { max-width: 640px; margin: 0 auto var(--space-md); line-height: 1.8; color: var(--color-text-muted); }
+.shop-sells-list { list-style: none; padding: 0; margin: 0 auto var(--space-lg); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); max-width: 640px; }
+.shop-sells-list li { border: 1px solid rgba(212, 168, 67, 0.55); border-radius: 999px; padding: 0.45rem 1rem; }
+@media (max-width: 768px) {
+  .sell-answer .section-title,
+  .shop-sells .section-title { font-size: var(--font-size-xl); }
+  .sell-answer-text { font-size: var(--font-size-base); }
+}

@@ -49,7 +49,7 @@ export default function Footer() {
           <nav aria-label="เมนูลิงก์ในฟุตเตอร์">
             <h4 className="footer-title">เมนู</h4>
             <ul className="footer-links">
-              <li><Link href="/#hero" className="footer-link">หน้าแรก</Link></li>
+              <li><Link href="/#hero" className="footer-link">รับซื้อทอง พัทยา (หน้าแรก)</Link></li>
               <li><Link href="/#about" className="footer-link">รู้จักเรา</Link></li>
               <li><Link href="/#services" className="footer-link">บริการของเรา</Link></li>
               <li><Link href="/#process" className="footer-link">ขั้นตอนบริการ</Link></li>
@@ -71,7 +71,7 @@ export default function Footer() {
             <h4 className="footer-title">บริการ</h4>
             <ul className="footer-links">
               <li><Link href="/services/gold-melting" className="footer-link">รับหลอมทองคำ</Link></li>
-              <li><Link href="/services/gold-buying" className="footer-link">รับซื้อทองเก่า ทองหัก</Link></li>
+              <li><Link href="/services/gold-buying" className="footer-link">รับซื้อทองเก่า ทองหัก ทองเค</Link></li>
               <li><Link href="/services/jewelry-buying" className="footer-link">รับซื้อเครื่องประดับ</Link></li>
               <li><Link href="/services/watch-buying" className="footer-link">รับซื้อนาฬิกาแบรนด์เนม</Link></li>
               <li><Link href="/services/gold-checking" className="footer-link">ตรวจสอบทองฟรี</Link></li>

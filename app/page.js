@@ -1,6 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import SellGoldAnswer from "@/components/SellGoldAnswer";
+import GoldShopSells from "@/components/GoldShopSells";
 import Services from "@/components/Services";
 import WhyUs from "@/components/WhyUs";
 import StoreLocation from "@/components/StoreLocation";
@@ -28,8 +30,10 @@ export default function Home() {
       <Navbar logoSrc={logoSrc} />
       <main className="home-main">
         <Hero />
+        <SellGoldAnswer />
         <About />
         <Services />
+        <GoldShopSells />
         <WhyUs />
         <StoreLocation />
         <Process />

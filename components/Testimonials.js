@@ -29,7 +29,7 @@ export default function Testimonials() {
             รีวิวร้าน<span className="gold">รับซื้อทอง หลอมทองพัทยา</span>
           </h2>
           <p className="section-subtitle">
-            รีวิวจริงจาก Google Maps ทั้ง 2 สาขา <strong>พัทยาใต้</strong> และ <strong>เนินพลับหวาน</strong>{" "}
+            รีวิวจริงจาก Google Maps ทั้ง 3 สาขา <strong>พัทยาใต้</strong> <strong>เนินพลับหวาน</strong> และ <strong>ชลบุรี</strong>{" "}
             <span style={{ whiteSpace: 'nowrap' }}>★ {REVIEW_TOTALS.rating} จาก {REVIEW_TOTALS.count} รีวิว</span>{" "}
             ลูกค้าพูดถึงการหลอมทองให้ดูต่อหน้า เช็คเปอร์เซ็นต์ทองชัดเจน และให้ราคาสูง
           </p>
