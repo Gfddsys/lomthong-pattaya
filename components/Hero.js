@@ -56,7 +56,8 @@ export default function Hero() {
           </div>
 
           {/* Heading: 2 ธ.ค. 2569 พี่อนุมัติ (คำสั่งงาน SEO ข้อ 1) เดิม "ร้านหลอมทองพัทยา" → ชื่อร้านจริง + คำหลักของหน้าแรก */}
-          <h1 className="animate-on-scroll animate-delay-100">
+          {/* ไม่ใส่ animate-on-scroll: H1 เป็นส่วนใหญ่สุดของจอแรกบนมือถือ (LCP) ต้องขึ้นทันที ไม่รอค่อยๆ ปรากฏ (2 ธ.ค. 2569) */}
+          <h1>
             เฮงศิริ <span className="gold-text">รับซื้อทอง ขายทอง</span> พัทยา
           </h1>
 

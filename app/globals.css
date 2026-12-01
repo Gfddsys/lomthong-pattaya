@@ -637,7 +637,7 @@ button {
   line-height: 1.1;
   color: var(--color-text);
   margin-bottom: var(--space-xl);
-  animation: fadeInUp 0.8s ease 0.2s both;
+  /* ไม่มี animation fadeInUp แล้ว (2 ธ.ค. 2569): H1 เป็น LCP บนมือถือ ต้องวาดพร้อมจอแรก */
 }
 
 .hero h1 .gold-text {
