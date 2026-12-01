@@ -58,7 +58,7 @@ export default function StoreLocation() {
             แวะมาที่ร้าน <span className="gold">หลอมทองพัทยา</span> ทั้ง 3 สาขา
           </h2>
           <p className="section-subtitle">
-            มีหน้าร้านจริง 2 สาขาในพัทยา จอดรถสะดวก เดินทางง่าย{" "}
+            มีหน้าร้านจริง 2 สาขาในพัทยา เดินทางง่าย{" "}
             <span style={{ whiteSpace: "nowrap" }}>ตรวจทองต่อหน้าคุณทุกขั้นตอน</span>{" "}
             และสาขาชลบุรีที่แยกคีรี <span style={{ whiteSpace: "nowrap" }}>เปิดทุกวันถึง 22:00 น.</span>
           </p>
