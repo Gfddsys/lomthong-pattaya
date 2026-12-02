@@ -18,7 +18,7 @@ import { branchSchema } from "@/lib/schema";
 
 // ทุกสาขาใช้ข้อความมาตรฐานชุดเดียวกัน (หลอมต่อหน้า ชั่งก่อน-หลัง ตรวจ XRF โปรหลอมทอง เงินแท้ นาฬิกา)
 // 25 พ.ย. 2569 ร้านยืนยันว่าสาขาชลบุรีทำทุกอย่างเหมือนสาขาอื่น
-// ช่องเสริมต่อสาขาใน data/branches.js: description, intro, steps, buys, extra, faqExtra
+// ช่องเสริมต่อสาขาใน data/branches.js: description, intro, steps, buys, extra, faqExtra, fromAreas (เส้นทางจากย่านรอบสาขา)
 // ถ้าวันหนึ่งมีสาขาที่ทำไม่ครบ: services: [...] = จำกัดรายการบริการ · promo: false = สาขานั้นไม่มีโปรหลอมทอง (ซ่อนป้ายและข้อความโปรทุกจุดในหน้านี้)
 const hasPromo = (b) => b.promo !== false;
 const branchServices = (b) => servicesData.filter((s) => !b.services || b.services.includes(s.slug));
@@ -285,6 +285,28 @@ export default async function BranchPage({ params }) {
                 <li key={n.name}>{n.name} · ราว {n.km < 1 ? `${Math.round(n.km * 1000 / 50) * 50} เมตร` : `${n.km.toFixed(1)} กม.`}</li>
               ))}
             </ul>
+          </>
+        )}
+
+        {b.fromAreas?.items?.length > 0 && (
+          <>
+            <h2>มาจาก{b.fromAreas.items.map((x) => x.area).join(" ")}</h2>
+            <p>
+              คนที่อยู่{b.fromAreas.items.map((x) => x.area).join(" ")} มาขายทองหรือหลอมทองที่{b.shortName}ได้
+              ระยะด้านล่างเป็นระยะขับรถตามเส้นทางที่เร็วที่สุดใน Google Maps จากจุดสังเกตของแต่ละย่าน
+              (วัด {toThaiDate(b.fromAreas.measured)}) เวลาเดินทางขึ้นกับสภาพรถ
+            </p>
+            <ul>
+              {b.fromAreas.items.map((x) => (
+                <li key={x.area}>
+                  <strong>{x.area}</strong> · จาก{x.from} ขับรถราว {x.km.toFixed(1)} กม. ไปทาง{x.via}
+                </li>
+              ))}
+            </ul>
+            <p>
+              กด &quot;นำทางมาสาขานี้&quot; ท้ายหน้าเพื่อดูเส้นทางจากตำแหน่งของคุณ
+              หรือส่งรูปทองให้ประเมินราคาก่อนทาง LINE {CONTACT.lineId}
+            </p>
           </>
         )}
 
