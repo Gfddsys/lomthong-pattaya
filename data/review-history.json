@@ -362,11 +362,11 @@
   },
   {
     "date": "2026-12-02",
-    "time": "00:33",
+    "time": "22:02",
     "source": "manual",
     "branches": {
       "pattaya-tai": {
-        "count": 69,
+        "count": 70,
         "rating": 5
       },
       "noen-plap-wan": {
@@ -374,7 +374,7 @@
         "rating": 5
       },
       "chonburi": {
-        "count": 14,
+        "count": 15,
         "rating": 5
       }
     }
