@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getGoldPrice } from "@/lib/goldPrice";
 import { CONTACT } from "@/data/contact";
 import { SITE_URL } from "@/data/site";
+import { pageOpenGraph } from "@/lib/seoMeta";
 import AutoRefresh from "@/components/AutoRefresh";
 import ArticleLineBox from "@/components/ArticleLineBox";
 
@@ -31,7 +32,7 @@ export const metadata = {
     canonical: PATH,
     languages: { th: "/rakha-thong-wan-nee", en: PATH, "x-default": "/rakha-thong-wan-nee" },
   },
-  openGraph: { type: "website", locale: "en_US", url: `${SITE_URL}${PATH}`, title: TITLE, description: DESCRIPTION },
+  openGraph: pageOpenGraph({ locale: "en_US", url: `${SITE_URL}${PATH}`, title: TITLE, description: DESCRIPTION }),
 };
 
 const KARATS = [

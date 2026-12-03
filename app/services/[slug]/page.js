@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { getUploadedImage } from "@/lib/getImage";
+import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
 import { SITE_URL } from "@/data/site";
 import { BRANCHES } from "@/data/branches";
 import { BUSINESS_ID, branchId, offersService, serviceId } from "@/lib/schema";
@@ -47,13 +48,14 @@ export async function generateMetadata({ params }) {
   const resolvedImage = getUploadedImage(SERVICE_IMAGE_SLOT[slug] || slug, service.image);
 
   return {
-    title: service.metaTitle,
+    title: fitTitle(service.metaTitle),
     description: service.metaDescription,
-    openGraph: {
+    openGraph: pageOpenGraph({
+      path: `/services/${slug}`,
       title: service.metaTitle,
       description: service.metaDescription,
       images: [resolvedImage],
-    },
+    }),
     // สำคัญ: ต้องกำหนด canonical ของหน้านี้เอง ไม่งั้นจะสืบทอด canonical ของหน้าแรกจาก root layout มาแทน
     alternates: {
       canonical: `/services/${slug}`,

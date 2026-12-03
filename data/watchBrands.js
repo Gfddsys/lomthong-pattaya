@@ -137,7 +137,7 @@ export const WATCH_BRANDS = [
     nameTh: "โอเมก้า",
     title: "รับซื้อ Omega พัทยา ขายโอเมก้ามือสอง โอเมก้าเก่า ประเมินฟรี",
     description:
-      "รับซื้อ Omega พัทยา ขายนาฬิกาโอเมก้ามือสอง Seamaster Speedmaster Constellation De Ville รวมถึงโอเมก้าเก่ารุ่นไขลาน มีหรือไม่มีกล่องก็รับ ส่งรูปประเมินทาง LINE ฟรี รับเงินสดทันที",
+      "รับซื้อ Omega พัทยา ขายนาฬิกาโอเมก้ามือสอง Seamaster Speedmaster Constellation De Ville โอเมก้าเก่ารุ่นไขลาน มีหรือไม่มีกล่องก็รับ ส่งรูปประเมินทาง LINE ฟรี",
     h1: "รับซื้อ Omega พัทยา — ขายนาฬิกาโอเมก้ามือสองและโอเมก้าเก่า ได้ราคาตามรุ่นและสภาพจริง",
     keywords: ["รับซื้อ omega พัทยา", "ขาย omega มือสอง", "รับซื้อนาฬิกาโอเมก้า", "รับซื้อโอเมก้าเก่า", "omega seamaster มือสอง", "omega pattaya"],
     blocks: [
@@ -223,7 +223,7 @@ export const WATCH_BRANDS = [
     nameTh: "คาร์เทียร์",
     title: "รับซื้อ Cartier พัทยา ขายคาร์เทียร์มือสอง Tank Santos Ballon Bleu",
     description:
-      "รับซื้อ Cartier พัทยา ขายนาฬิกาคาร์เทียร์มือสอง Tank Santos Ballon Bleu Panthère ทั้งรุ่นผู้ชายและผู้หญิง ตัวเรือนทองตรวจ XRF ต่อหน้า มีหรือไม่มีกล่องก็รับ ส่งรูปประเมินทาง LINE ฟรี",
+      "รับซื้อ Cartier พัทยา ขายนาฬิกาคาร์เทียร์มือสอง Tank Santos Ballon Bleu Panthère ตัวเรือนทองตรวจ XRF ต่อหน้า มีหรือไม่มีกล่องก็รับ ส่งรูปประเมินทาง LINE ฟรี",
     h1: "รับซื้อ Cartier พัทยา — ขายนาฬิกาคาร์เทียร์มือสอง ทั้งรุ่นสตีลและตัวเรือนทอง",
     keywords: ["รับซื้อ cartier พัทยา", "ขาย cartier มือสอง", "รับซื้อนาฬิกาคาร์เทียร์", "cartier tank มือสอง", "cartier santos มือสอง", "cartier ballon bleu มือสอง"],
     blocks: [
@@ -304,7 +304,7 @@ export const WATCH_BRANDS = [
     nameTh: "แท็ก ฮอยเออร์",
     title: "รับซื้อ Tag Heuer พัทยา ขายแท็กฮอยเออร์มือสอง Carrera Monaco",
     description:
-      "รับซื้อ Tag Heuer พัทยา ขายนาฬิกาแท็กฮอยเออร์มือสอง Carrera Monaco Aquaracer Formula 1 Link รวมถึง Heuer รุ่นเก่า ระบบถ่านหรือออโต้ก็รับ ส่งรูปประเมินทาง LINE ฟรี รับเงินสดทันที",
+      "รับซื้อ Tag Heuer พัทยา ขายนาฬิกาแท็กฮอยเออร์มือสอง Carrera Monaco Aquaracer Formula 1 Link และ Heuer รุ่นเก่า ระบบถ่านหรือออโต้ก็รับ ส่งรูปประเมินทาง LINE ฟรี",
     h1: "รับซื้อ Tag Heuer พัทยา — ขายนาฬิกาแท็กฮอยเออร์มือสอง ทั้งรุ่นออโต้และรุ่นถ่าน",
     keywords: ["รับซื้อ tag heuer พัทยา", "ขาย tag heuer มือสอง", "รับซื้อนาฬิกาแท็กฮอยเออร์", "tag heuer carrera มือสอง", "tag heuer aquaracer มือสอง"],
     blocks: [
@@ -384,7 +384,7 @@ export const WATCH_BRANDS = [
     nameTh: "ไซโก้",
     title: "รับซื้อ Seiko พัทยา ขายไซโก้มือสอง Prospex Presage Grand Seiko",
     description:
-      "รับซื้อนาฬิกา Seiko พัทยา ไซโก้มือสองทุกรุ่น Seiko 5, Prospex, Presage, Astron, King Seiko และ Grand Seiko รวมถึงไซโก้เก่ารุ่นออโต้ ส่งรูปประเมินทาง LINE ฟรี รับเงินสดทันที",
+      "รับซื้อนาฬิกา Seiko พัทยา ไซโก้มือสองทุกรุ่น Seiko 5, Prospex, Presage, Astron, King Seiko และ Grand Seiko รวมถึงไซโก้เก่ารุ่นออโต้ ส่งรูปประเมินทาง LINE ฟรี",
     h1: "รับซื้อ Seiko พัทยา — ขายนาฬิกาไซโก้มือสอง ตั้งแต่ Seiko 5 ถึง Grand Seiko",
     keywords: ["รับซื้อ seiko พัทยา", "ขาย seiko มือสอง", "รับซื้อนาฬิกาไซโก้", "รับซื้อ grand seiko", "seiko prospex มือสอง", "ขายนาฬิกาไซโก้เก่า"],
     blocks: [
@@ -548,7 +548,7 @@ export const WATCH_BRANDS = [
     nameTh: "ซิติเซน",
     title: "รับซื้อ Citizen พัทยา ขายซิติเซนมือสอง Eco-Drive Promaster",
     description:
-      "รับซื้อนาฬิกา Citizen พัทยา ซิติเซนมือสองทุกรุ่น Eco-Drive, Promaster, Attesa, The Citizen รวมถึงรุ่นออโต้และรุ่นเก่า มีหรือไม่มีกล่องก็รับ ส่งรูปประเมินทาง LINE ฟรี รับเงินสดทันที",
+      "รับซื้อนาฬิกา Citizen พัทยา ซิติเซนมือสองทุกรุ่น Eco-Drive, Promaster, Attesa, The Citizen รุ่นออโต้และรุ่นเก่า มีหรือไม่มีกล่องก็รับ ส่งรูปประเมินทาง LINE ฟรี",
     h1: "รับซื้อ Citizen พัทยา — ขายนาฬิกาซิติเซนมือสอง Eco-Drive และรุ่นออโต้",
     keywords: ["รับซื้อ citizen พัทยา", "ขาย citizen มือสอง", "รับซื้อนาฬิกาซิติเซน", "citizen eco-drive มือสอง", "citizen promaster มือสอง"],
     blocks: [

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getUploadedImage } from "@/lib/getImage";
 import { getAutoArticles } from "@/lib/articles";
+import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
 
 const IMG_LOMTHONG = getUploadedImage("blog-lomthong", "/images/blog-lomthong.png");
 const IMG_CHECK_GOLD = getUploadedImage("blog-check-gold", "/images/blog-check-gold.png");
@@ -35,10 +36,11 @@ function getAllArticles() {
   return [...auto.filter((a) => !existing.has(a.slug)), ...articles];
 }
 
+// 4 ธ.ค. 2569 (คำสั่งงาน SEO ข้อ 9): ชื่อหน้าไม่ต่อท้ายชื่อเว็บเมื่อจะเกิน 70 ตัวอักษร (fitTitle) · คำอธิบายไม่เกิน 160
 export const metadata = {
-  title: "บทความ | ความรู้เรื่องทอง หลอมทอง รับซื้อทอง ราคาทอง พัทยา ชลบุรี",
+  title: fitTitle("บทความ | ความรู้เรื่องทอง หลอมทอง รับซื้อทอง ราคาทอง พัทยา ชลบุรี"),
   description:
-    "รวมบทความให้ความรู้เรื่องทองคำ การหลอมทอง รับซื้อทองพัทยา ขายทองเก่า ตรวจสอบทองฟรี แนวโน้มราคาทอง และเคล็ดลับดีๆ จาก หลอมทองพัทยา บริการครอบคลุมพัทยา ชลบุรี บางละมุง ศรีราชา",
+    "รวมบทความเรื่องทองคำ การหลอมทอง รับซื้อทองพัทยา ขายทองเก่า ตรวจสอบทองฟรี แนวโน้มราคาทอง จากหลอมทองพัทยา ครอบคลุมพัทยา ชลบุรี บางละมุง ศรีราชา",
   // สำคัญ: ต้องกำหนด canonical ของหน้านี้เอง ไม่งั้นจะสืบทอด canonical ของหน้าแรกจาก root layout มาแทน
   alternates: {
     canonical: "/blog",
@@ -56,12 +58,12 @@ export const metadata = {
     "ราคาทอง 2569",
     "ความรู้เรื่องทองคำ",
   ],
-  openGraph: {
+  openGraph: pageOpenGraph({
+    path: "/blog",
     title: "บทความ | หลอมทองพัทยา",
     description:
       "รวมบทความให้ความรู้เรื่องทองคำ การหลอมทอง วิธีตรวจสอบทองแท้ แนวโน้มราคาทอง",
-    type: "website",
-  },
+  }),
 };
 
 export default function BlogPage() {

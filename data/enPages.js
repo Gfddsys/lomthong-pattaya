@@ -107,7 +107,7 @@ export const EN_PAGES = [
     thPath: "/services/watch-buying",
     title: "Sell Your Luxury Watch in Pattaya | Rolex, Omega, Cartier, All Brands",
     description:
-      "Sell a pre-owned watch of any brand in Pattaya: Rolex, Omega, Cartier, Patek Philippe, Tag Heuer, Seiko, G-Shock, Garmin. Old, not running or no box is fine. Free quote, cash paid.",
+      "Sell a pre-owned watch of any brand in Pattaya: Rolex, Omega, Cartier, Patek Philippe, Seiko. Old, not running or no box is fine. Free quote, cash paid.",
     h1: "Sell Your Watch in Pattaya: Any Brand, Free Quote, Paid on the Spot",
     breadcrumb: "Sell a luxury watch",
     keywords: ["sell Rolex Pattaya", "sell watch Pattaya", "luxury watch buyer Pattaya", "sell Omega Pattaya", "sell watch Thailand cash"],

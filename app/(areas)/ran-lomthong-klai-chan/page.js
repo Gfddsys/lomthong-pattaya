@@ -5,6 +5,7 @@ import { AREAS } from "@/data/areas";
 import { CONTACT } from "@/data/contact";
 import { MELT_BONUS_HOOK } from "@/data/meltBonus";
 import { SITE_URL } from "@/data/site";
+import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
 import MeltPromo from "@/components/MeltPromo";
 
 /* ============================================
@@ -19,11 +20,12 @@ import MeltPromo from "@/components/MeltPromo";
 
 const PATH = "/ran-lomthong-klai-chan";
 const TITLE = "หลอมทอง ขายทอง ใกล้ฉัน พัทยา · ร้านรับซื้อทอง 3 สาขา เปิดทุกวัน"; // 2 ธ.ค. 2569 เดิม "2 สาขา" (คำสั่งงาน SEO ข้อ 4)
-// โปรหลอมทอง (data/meltBonus.js) ต้นคำอธิบาย ให้เห็นบน Google ทุกครั้ง
-const DESCRIPTION = `${MELT_BONUS_HOOK} · หลอมทอง ขายทอง ใกล้ฉันในพัทยา ร้านรับซื้อทอง เงินแท้ นาฬิกา 3 สาขา พัทยาใต้ · เนินพลับหวาน · ชลบุรี กดดูสาขาที่ใกล้คุณและเปิดอยู่ตอนนี้ ตรวจ XRF ฟรี`;
+// คำค้นของหน้า (หลอมทอง ขายทอง ใกล้ฉัน) นำ ตามด้วยโปรหลอมทอง (data/meltBonus.js) ให้เห็นบน Google ทุกครั้ง
+// 4 ธ.ค. 2569 (คำสั่งงาน SEO ข้อ 9): เดิมโปรนำและยาวเกิน 160 ตัวอักษร
+const DESCRIPTION = `หลอมทอง ขายทอง ใกล้ฉันในพัทยา · ${MELT_BONUS_HOOK} · ร้านรับซื้อทอง เงินแท้ 3 สาขา พัทยาใต้ · เนินพลับหวาน · ชลบุรี ดูสาขาที่ใกล้และเปิดอยู่ตอนนี้`;
 
 export const metadata = {
-  title: TITLE,
+  title: fitTitle(TITLE),
   description: DESCRIPTION,
   keywords: [
     "หลอมทอง ใกล้ฉัน",
@@ -38,7 +40,7 @@ export const metadata = {
     "ร้านทองใกล้ฉัน ปิดกี่โมง",
   ],
   alternates: { canonical: PATH },
-  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: `${SITE_URL}${PATH}` },
+  openGraph: pageOpenGraph({ title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}` }),
 };
 
 /* คำค้นจริงแต่ละกลุ่ม → หน้าที่ตอบได้ดีที่สุด (ข้อความลิงก์ = คำที่คนพิมพ์) */

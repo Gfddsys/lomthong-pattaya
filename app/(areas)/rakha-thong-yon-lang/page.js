@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GOLD_HISTORY as history, HISTORY_READY as ready, HISTORY_MIN_DAYS } from "@/data/goldHistory";
 import { SITE_URL } from "@/data/site";
 import { CONTACT } from "@/data/contact";
+import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
 
 /* ============================================
    ราคาทองย้อนหลัง พัทยา — สรุปราคาประกาศจริงรายวัน/รายเดือน (ไม่มีการทำนาย)
@@ -18,11 +19,11 @@ const DESCRIPTION =
   "ราคาทองย้อนหลังรายวัน อ้างอิงราคาประกาศสมาคมค้าทองคำ บันทึกทุกวันช่วงเย็น ดูราคาสูงสุด ต่ำสุด และการเปลี่ยนแปลงของแต่ละเดือน ทั้งทองคำแท่งและทองรูปพรรณ";
 
 export const metadata = {
-  title: TITLE,
+  title: fitTitle(TITLE),
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   robots: ready ? undefined : { index: false, follow: true },
-  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", url: `${SITE_URL}${PATH}` },
+  openGraph: pageOpenGraph({ title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}` }),
 };
 
 const TH_MONTHS = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];

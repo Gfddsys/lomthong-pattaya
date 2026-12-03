@@ -4,6 +4,7 @@ import { VIDEOS, getVideo, videoService } from "@/data/videos";
 import { servicesData } from "@/data/services";
 import { CONTACT } from "@/data/contact";
 import { SITE_URL } from "@/data/site";
+import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
 
 /* หน้าดูคลิป หน้าละ 1 คลิป — เนื้อหาอยู่ใน data/videos.js
    Google จัดทำดัชนีวิดีโอเฉพาะหน้าที่คลิปเป็นเนื้อหาหลัก คลิปในหน้าแรกและหน้าบริการจึงไม่ถูกเก็บ
@@ -19,11 +20,20 @@ export async function generateMetadata({ params }) {
   const v = getVideo(slug);
   if (!v) return {};
   const title = `คลิป${v.headline}`;
+  // คำอธิบายบน Google: คลิปที่คำอธิบายบน YouTube ยาวเกิน 160 หรือสั้นจนไม่บอกว่าเป็นคลิปอะไร ตั้ง metaDescription ใน data/videos.js (4 ธ.ค. 2569)
+  // ข้อความในหน้าและ VideoObject ยังใช้ v.description ตามที่ร้านเขียนบน YouTube
+  const description = v.metaDescription ?? v.description;
   return {
-    title,
-    description: v.description,
+    title: fitTitle(title),
+    description,
     alternates: { canonical: `/khlip/${v.slug}` },
-    openGraph: { title, description: v.description, type: "video.other", images: [`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`] },
+    openGraph: pageOpenGraph({
+      path: `/khlip/${v.slug}`,
+      title,
+      description,
+      type: "video.other",
+      images: [`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`],
+    }),
   };
 }
 

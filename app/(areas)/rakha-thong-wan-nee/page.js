@@ -8,7 +8,8 @@ import EmbedCode from "@/components/EmbedCode";
 import AutoRefresh from "@/components/AutoRefresh";
 import PriceBoard from "@/components/PriceBoard";
 import { HISTORY_READY } from "@/data/goldHistory";
-import { MELT_BONUS, MELT_BONUS_HALF, MELT_BONUS_LINE } from "@/data/meltBonus";
+import { MELT_BONUS, MELT_BONUS_HALF, MELT_BONUS_HOOK } from "@/data/meltBonus";
+import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
 
 /* ============================================
    ราคาทองวันนี้ พัทยา — หน้าราคาทอง + เครื่องคิดเลข + โค้ดกล่องราคาให้เว็บอื่นติด
@@ -20,18 +21,19 @@ export const revalidate = 300;
 
 const PAGE_PATH = "/rakha-thong-wan-nee";
 const TITLE = "ราคาทองวันนี้ พัทยา อัปเดตล่าสุด ทองคำแท่ง ทองรูปพรรณ";
-// โปรหลอมทอง (data/meltBonus.js) อยู่ต่อจากคำค้นหลักของหน้า "ราคาทองวันนี้ พัทยา"
-const DESCRIPTION = `ราคาทองวันนี้ พัทยา อ้างอิงสมาคมค้าทองคำ อัปเดตทุก 5 นาที · ${MELT_BONUS_LINE} · ตารางขายทอง 1 สลึง 2 สลึง 1 บาท ได้เท่าไหร่ และราคาทอง 18K 14K 9K กรัมละเท่าไหร่`;
+// คำค้นของหน้า (ราคาทองวันนี้ พัทยา · ขายทอง 1 สลึง ได้เท่าไหร่) นำ โปรหลอมทอง (data/meltBonus.js) ปิดท้าย
+// 4 ธ.ค. 2569 (คำสั่งงาน SEO ข้อ 9): เดิมยาวเกิน 160 ตัวอักษร Google ตัดท้าย
+const DESCRIPTION = `ราคาทองวันนี้ พัทยา อ้างอิงสมาคมค้าทองคำ อัปเดตทุก 5 นาที · ขายทอง 1 สลึง 2 สลึง 1 บาท ได้เท่าไหร่ ทอง 18K 14K 9K กรัมละเท่าไหร่ · ${MELT_BONUS_HOOK}`;
 
 export const metadata = {
-  title: TITLE,
+  title: fitTitle(TITLE),
   description: DESCRIPTION,
   keywords: ["ราคาทองวันนี้", "ราคาทองวันนี้ พัทยา", "ราคาทองคำวันนี้", "ราคาทองรูปพรรณวันนี้", "ราคารับซื้อทองวันนี้", "คำนวณราคาขายทอง", "ขายทอง 1 สลึง ได้เท่าไหร่", "ทอง 1 สลึง ราคาวันนี้", "ราคาทอง 75% กรัมละเท่าไหร่", "ราคาทอง 18K วันนี้", "ทองเค กรัมละเท่าไหร่"],
   alternates: {
     canonical: PAGE_PATH,
     languages: { th: PAGE_PATH, en: "/en/gold-price-today", "x-default": PAGE_PATH },
   },
-  openGraph: { title: TITLE, description: DESCRIPTION, type: "website" },
+  openGraph: pageOpenGraph({ path: PAGE_PATH, title: TITLE, description: DESCRIPTION }),
 };
 
 const EMBED_CODE = `<iframe src="${SITE_URL}/embed/gold-price" width="100%" height="190" style="border:0;max-width:420px" title="ราคาทองวันนี้" loading="lazy"></iframe>

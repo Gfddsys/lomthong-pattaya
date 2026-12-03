@@ -4,6 +4,7 @@ import { Section } from "@/components/ContentBlocks";
 import { WATCH_BRANDS, getWatchBrand } from "@/data/watchBrands";
 import { CONTACT } from "@/data/contact";
 import { SITE_URL } from "@/data/site";
+import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
 
 /* หน้ารับซื้อนาฬิการายแบรนด์ — เนื้อหาอยู่ใน data/watchBrands.js */
 export const dynamicParams = false;
@@ -17,11 +18,11 @@ export async function generateMetadata({ params }) {
   const b = getWatchBrand(brand);
   if (!b) return {};
   return {
-    title: b.title,
+    title: fitTitle(b.title),
     description: b.description,
     keywords: b.keywords,
     alternates: { canonical: `/rap-sue-nalika/${b.slug}` },
-    openGraph: { title: b.title, description: b.description, type: "article" },
+    openGraph: pageOpenGraph({ path: `/rap-sue-nalika/${b.slug}`, title: b.title, description: b.description, type: "article" }),
   };
 }
 

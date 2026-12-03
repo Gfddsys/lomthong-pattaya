@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CONTACT } from "@/data/contact";
 import { SEMET_BASE } from "@/data/semetChonburi";
 import { TAI_BASE } from "@/data/pattayaTaiAds";
+import { pageOpenGraph } from "@/lib/seoMeta";
 import s from "@/components/semet/semet.module.css";
 
 /* นโยบายความเป็นส่วนตัว (คำสั่งงานสาขา 3 · 28 พ.ย. 2569) — หน้าใหม่ ไม่ลิงก์จากหน้าเดิมของเว็บ
@@ -15,6 +16,8 @@ export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/privacy" },
+  // ไม่ตั้ง openGraph = ตอนแชร์ลิงก์ได้ชื่อ คำอธิบาย ลิงก์ของหน้าแรก (เจอ 4 ธ.ค. 2569)
+  openGraph: pageOpenGraph({ path: "/privacy", title: TITLE, description: DESCRIPTION }),
 };
 
 export default function PrivacyPage() {

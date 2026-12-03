@@ -5,6 +5,7 @@ import { CONTACT } from "@/data/contact";
 import { PATTAYA_BRANCHES as BRANCHES } from "@/data/branches"; // หน้าอังกฤษพูดถึงร้านในพัทยา ("our two shops")
 import { SITE_URL } from "@/data/site";
 import { EN_PAGES } from "@/data/enPages";
+import { pageOpenGraph } from "@/lib/seoMeta";
 import ArticleLineBox from "@/components/ArticleLineBox";
 
 /* ============================================
@@ -39,14 +40,13 @@ export const metadata = {
     canonical: "/en",
     languages: { th: "/", en: "/en", "x-default": "/" },
   },
-  openGraph: {
-    type: "website",
+  openGraph: pageOpenGraph({
     locale: "en_US",
     url: PAGE_URL,
     title: TITLE,
     description: DESCRIPTION,
     images: [COVER_IMAGE],
-  },
+  }),
 };
 
 const PURITY = [

@@ -14,11 +14,12 @@ import MapEmbed from "@/components/MapEmbed";
 import ShopFacts from "@/components/ShopFacts";
 import { getUploadedImages } from "@/lib/getImage";
 import { branchSchema } from "@/lib/schema";
+import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
 
 
 // ทุกสาขาใช้ข้อความมาตรฐานชุดเดียวกัน (หลอมต่อหน้า ชั่งก่อน-หลัง ตรวจ XRF โปรหลอมทอง เงินแท้ นาฬิกา)
 // 25 พ.ย. 2569 ร้านยืนยันว่าสาขาชลบุรีทำทุกอย่างเหมือนสาขาอื่น
-// ช่องเสริมต่อสาขาใน data/branches.js: description, intro, steps, buys, extra, faqExtra, fromAreas (เส้นทางจากย่านรอบสาขา)
+// ช่องเสริมต่อสาขาใน data/branches.js: metaLead (ต้นคำอธิบายบน Google), intro, steps, buys, extra, faqExtra, fromAreas (เส้นทางจากย่านรอบสาขา)
 // ถ้าวันหนึ่งมีสาขาที่ทำไม่ครบ: services: [...] = จำกัดรายการบริการ · promo: false = สาขานั้นไม่มีโปรหลอมทอง (ซ่อนป้ายและข้อความโปรทุกจุดในหน้านี้)
 const hasPromo = (b) => b.promo !== false;
 const branchServices = (b) => servicesData.filter((s) => !b.services || b.services.includes(s.slug));
@@ -93,15 +94,21 @@ export async function generateMetadata({ params }) {
   const b = getBranch(slug);
   if (!b) return {};
   const title = pageTitle(b);
-  // โปรหลอมทอง (data/meltBonus.js) ต้นคำอธิบาย ให้เห็นบน Google ทุกครั้ง
-  // สาขาที่เขียนคำอธิบายเอง (b.description) ก็ขึ้นต้นด้วยโปรเหมือนกัน เว้นแต่สาขานั้นไม่มีโปร
-  const body = b.description ?? `${b.name} รับหลอมทอง รับซื้อทองเก่า ทองหัก เครื่องประดับ นาฬิกาทุกยี่ห้อ ${b.address} โทร ${CONTACT.phoneDisplay} เปิดทุกวัน ${hoursShort(b).replace("ทุกวัน ", "")} น. ตรวจ XRF ฟรี จ่ายเงินสดทันที`;
-  const description = hasPromo(b) ? `${MELT_BONUS_HOOK} · ${body}` : body;
+  // คำอธิบายบน Google: ชื่อร้านและสาขาที่คนค้น (b.metaLead ใน data/branches.js) นำ → โปรหลอมทอง (data/meltBonus.js) → บริการ
+  // 4 ธ.ค. 2569 (คำสั่งงาน SEO ข้อ 9): เดิมโปรนำ ตามด้วยที่อยู่และเบอร์โทร ยาวเกิน 160 ตัวอักษร Google ตัดท้าย
+  // ที่อยู่ เบอร์โทร เวลาเปิด ยังโชว์ในหน้าสาขาครบ · สาขาที่ไม่มีโปร (hasPromo) ไม่ใส่โปร
+  const description = [
+    b.metaLead ?? `ร้าน${b.name}`,
+    hasPromo(b) && MELT_BONUS_HOOK,
+    "รับหลอมทอง รับซื้อทองเก่า ทองหัก ทองเค ตรวจ XRF ฟรี จ่ายเงินสด เปิดทุกวัน",
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return {
-    title,
+    title: fitTitle(title),
     description,
     alternates: { canonical: `/branch/${b.slug}` },
-    openGraph: { title, description, type: "website" },
+    openGraph: pageOpenGraph({ path: `/branch/${b.slug}`, title, description }),
   };
 }
 

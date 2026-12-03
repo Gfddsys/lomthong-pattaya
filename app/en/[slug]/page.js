@@ -5,6 +5,7 @@ import { EN_PAGES, getEnPage } from "@/data/enPages";
 import { CONTACT } from "@/data/contact";
 import { PATTAYA_BRANCHES as BRANCHES } from "@/data/branches"; // หน้าอังกฤษพูดถึงร้านในพัทยา
 import { SITE_URL } from "@/data/site";
+import { pageOpenGraph } from "@/lib/seoMeta";
 
 /* หน้าภาษาอังกฤษเพิ่มเติม — เนื้อหาอยู่ใน data/enPages.js ใช้ layout ภาษาอังกฤษของ app/en/layout.js */
 export const dynamicParams = false;
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }) {
       canonical: path,
       ...(page.thPath && { languages: { th: page.thPath, en: path, "x-default": page.thPath } }),
     },
-    openGraph: { type: "article", locale: "en_US", url: `${SITE_URL}${path}`, title: page.title, description: page.description },
+    openGraph: pageOpenGraph({ type: "article", locale: "en_US", url: `${SITE_URL}${path}`, title: page.title, description: page.description }),
   };
 }
 

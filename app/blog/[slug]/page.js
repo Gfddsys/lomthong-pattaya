@@ -11,6 +11,7 @@ import { SITE_URL } from "@/data/site";
 import { CONTACT } from "@/data/contact";
 import { BRANCHES, directionsUrl } from "@/data/branches";
 import { MELT_BONUS_HOOK } from "@/data/meltBonus";
+import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
 
 /* ============================================================
    หน้าบทความอัตโนมัติ
@@ -32,14 +33,15 @@ export async function generateMetadata({ params }) {
   const article = getAutoArticle(slug);
   if (!article) return {};
   return {
-    title: article.title,
+    title: fitTitle(article.title),
     description: article.description,
     keywords: article.keywords,
-    openGraph: {
+    openGraph: pageOpenGraph({
+      path: `/blog/${article.slug}`,
       title: article.ogTitle || article.title,
       description: article.ogDescription || article.description,
       type: "article",
-    },
+    }),
     alternates: {
       canonical: `/blog/${article.slug}`,
       // บทความที่มีฉบับอังกฤษตรงกัน (data/enPages.js) → hreflang ทั้งสองฝั่ง

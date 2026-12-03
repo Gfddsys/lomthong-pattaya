@@ -5,6 +5,7 @@ import { BRANCHES, hoursShort } from "@/data/branches";
 import { CONTACT } from "@/data/contact";
 import { MELT_BONUS_HOOK } from "@/data/meltBonus";
 import { SITE_URL } from "@/data/site";
+import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
 import MeltPromo from "@/components/MeltPromo";
 
 export const dynamicParams = false;
@@ -41,14 +42,17 @@ export async function generateMetadata({ params }) {
   const [nearest] = branchesByDistance(area);
   // พื้นที่ที่เน้นคำค้นอื่น (เช่น "หลอมทอง ชลบุรี") ตั้ง title/description/h1/label เองใน data/areas.js
   const title = area.title ?? `รับซื้อทอง ${area.name} · ขายทอง หลอมทอง ใกล้${area.name}`;
-  // โปรหลอมทอง (data/meltBonus.js) ต้นคำอธิบายทุกย่าน รวมย่านที่ตั้งคำอธิบายเองใน data/areas.js
-  const description = `${MELT_BONUS_HOOK} · ${area.description ?? `คนอยู่${area.name} ขายทองเก่า ทองหัก ทอง K นาฬิกาแบรนด์เนม ที่${nearest.shortName} ห่างประมาณ ${Math.round(nearest.km)} กม. ตรวจ XRF ฟรี จ่ายเงินสดทันที เปิดทุกวัน ${hoursShort(nearest).replace("ทุกวัน ", "")} น. โทร ${CONTACT.phoneDisplay}`}`;
+  // คำอธิบาย: คำค้นของย่าน (รับซื้อทอง + ชื่อย่าน) นำ ตามด้วยโปรหลอมทอง (data/meltBonus.js) · ไม่เกิน 160 ตัวอักษร
+  // 4 ธ.ค. 2569 (คำสั่งงาน SEO ข้อ 9): เดิมโปรนำและยาวเกิน 160 Google ตัดท้าย · ย่านที่ตั้งคำอธิบายเองใน data/areas.js ใช้ข้อความนั้นตรง ๆ
+  const description =
+    area.description ??
+    `รับซื้อทอง ${area.name} ขายทองเก่า ทองหัก ทองเค ได้ที่${nearest.shortName} ห่างประมาณ ${Math.round(nearest.km)} กม. · ${MELT_BONUS_HOOK} · ตรวจ XRF ฟรี จ่ายเงินสดทันที เปิดทุกวัน`;
   return {
-    title,
+    title: fitTitle(title),
     description,
     keywords: area.keywords,
     alternates: { canonical: `/area/${area.slug}` },
-    openGraph: { title, description, type: "website" },
+    openGraph: pageOpenGraph({ path: `/area/${area.slug}`, title, description }),
   };
 }
 

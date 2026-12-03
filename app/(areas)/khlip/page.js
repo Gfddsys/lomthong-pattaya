@@ -2,16 +2,17 @@ import Link from "next/link";
 import { VIDEOS } from "@/data/videos";
 import { CONTACT } from "@/data/contact";
 import { SITE_URL } from "@/data/site";
+import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
 
 /* หน้ารวมคลิปของร้าน ลิงก์ไปหน้าดูคลิปทีละคลิป (app/(areas)/khlip/[slug]/page.js) */
 const TITLE = "คลิปจากหน้าร้าน หลอมทอง รับซื้อทอง นาฬิกา เครื่องเงิน";
 const DESCRIPTION = "รวมคลิปจริงจากร้านหลอมทองพัทยา เฮงศิริ ทั้งการหลอมทองเก่า หลอมตัวเรือนนาฬิกาทอง กรอบพระเก่า และการรับซื้อเครื่องเงิน พร้อมน้ำหนักและเปอร์เซ็นต์ที่ตรวจได้จริง";
 
 export const metadata = {
-  title: TITLE,
+  title: fitTitle(TITLE),
   description: DESCRIPTION,
   alternates: { canonical: "/khlip" },
-  openGraph: { title: TITLE, description: DESCRIPTION, type: "website" },
+  openGraph: pageOpenGraph({ path: "/khlip", title: TITLE, description: DESCRIPTION }),
 };
 
 export default function KhlipIndexPage() {

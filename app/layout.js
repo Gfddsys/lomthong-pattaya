@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { getUploadedImage } from "@/lib/getImage";
 import { SITE_URL } from "@/data/site";
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME } from "@/data/siteSeo";
+import { OG_IMAGE } from "@/lib/seoMeta";
 import ScrollAnimation from "@/components/ScrollAnimation";
 import ClickTracker from "@/components/ClickTracker";
 import EntryPopup from "@/components/EntryPopup";
@@ -35,8 +36,7 @@ const prompt = localFont({
 // ย้ายไป data/siteSeo.js (29 พ.ย. 2569) เพราะ JSON-LD ชุดใหญ่ใน app/@schema/default.js ใช้ด้วย — แก้ข้อความที่ไฟล์นั้น
 // วางรูปจริงไว้ที่ public/images/uploads/hero/ เพื่อแทนที่รูปตัวอย่าง (ไม่ต้องเปลี่ยนชื่อไฟล์)
 const HERO_IMAGE = getUploadedImage("hero", "/images/hero.png");
-// รูปตัวแทนเว็บสำหรับพรีวิวตอนแชร์ (Google / Facebook / LINE) — ขนาด 1200x630 ตามมาตรฐาน og:image
-const OG_IMAGE = "/images/og-cover.jpg";
+// รูปตัวแทนเว็บตอนแชร์ (OG_IMAGE 1200x630) และตัวช่วยแท็กแชร์ของแต่ละหน้า ย้ายไป lib/seoMeta.js (4 ธ.ค. 2569)
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -69,20 +69,12 @@ export const metadata = {
     siteName: SITE_NAME,
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: [
-      {
-        url: OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: "หลอมทองพัทยา - เฮงศิริ รับซื้อทอง หลอมทอง พัทยา",
-      },
-    ],
+    images: [OG_IMAGE],
   },
+  // twitter ตั้งแค่ชนิดการ์ด · ชื่อ คำอธิบาย รูป Next.js เติมจาก openGraph ของแต่ละหน้าให้เอง
+  // (เดิมตั้งชื่อและคำอธิบายหน้าแรกไว้ตรงนี้ เลยทุกหน้าส่งข้อความของหน้าแรกในแท็ก twitter · แก้ 4 ธ.ค. 2569)
   twitter: {
     card: "summary_large_image",
-    title: HOME_TITLE,
-    description: HOME_DESCRIPTION,
-    images: [OG_IMAGE],
   },
   robots: {
     index: true,
