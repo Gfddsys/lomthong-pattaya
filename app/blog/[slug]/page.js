@@ -109,6 +109,17 @@ export default async function AutoArticlePage({ params }) {
         }
       : null;
 
+  // แถบเส้นทาง "หน้าแรก / บทความ / ..." ที่เห็นบนหน้า ในรูป BreadcrumbList (คำสั่งงาน SEO ข้อ 10 · 4 ธ.ค. 2569)
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "หน้าแรก", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "บทความ", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 3, name: article.breadcrumb, item: pageUrl },
+    ],
+  };
+
   return (
     <article className="blog-article">
       <script
@@ -121,6 +132,10 @@ export default async function AutoArticlePage({ params }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
 
       <nav className="blog-article-nav" aria-label="Breadcrumb">
         <Link href="/" prefetch={false}>หน้าแรก</Link>

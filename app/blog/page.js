@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getUploadedImage } from "@/lib/getImage";
 import { getAutoArticles } from "@/lib/articles";
 import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
+import { SITE_URL } from "@/data/site";
 
 const IMG_LOMTHONG = getUploadedImage("blog-lomthong", "/images/blog-lomthong.png");
 const IMG_CHECK_GOLD = getUploadedImage("blog-check-gold", "/images/blog-check-gold.png");
@@ -66,15 +67,33 @@ export const metadata = {
   }),
 };
 
+// แถบเส้นทาง "หน้าแรก / บทความ" บนหัวหน้า ในรูป BreadcrumbList (คำสั่งงาน SEO ข้อ 10 · 4 ธ.ค. 2569)
+// Google ไม่ให้ใส่ข้อมูลที่คนอ่านมองไม่เห็น หน้านี้จึงมีแถบเส้นทางให้เห็นด้วย แบบเดียวกับหน้าบทความ
+const BREADCRUMB = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "หน้าแรก", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "บทความ", item: `${SITE_URL}/blog` },
+  ],
+};
+
 export default function BlogPage() {
   const allArticles = getAllArticles();
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB) }} />
+
       {/* Blog Hero Banner */}
       <section className="blog-hero">
         <div className="blog-hero-overlay"></div>
         <div className="container">
           <div className="blog-hero-content">
+            <nav className="blog-article-nav blog-hero-nav" aria-label="Breadcrumb">
+              <Link href="/" prefetch={false}>หน้าแรก</Link>
+              <span>/</span>
+              <span>บทความ</span>
+            </nav>
             <span className="section-label">บทความ</span>
             <h1 className="blog-hero-title">
               ความรู้เรื่อง<span className="gold-text">ทองคำ</span>

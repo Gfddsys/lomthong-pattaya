@@ -61,8 +61,20 @@ export default function RakhaThongYonLang() {
   for (const r of history) (byMonth[r.date.slice(0, 7)] ||= []).push(r);
   const months = Object.keys(byMonth).sort().reverse();
 
+  // แถบเส้นทาง "หน้าแรก / ราคาทองวันนี้ / ราคาทองย้อนหลัง" ที่เห็นบนหน้า ในรูป BreadcrumbList (คำสั่งงาน SEO ข้อ 10 · 4 ธ.ค. 2569)
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "หน้าแรก", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "ราคาทองวันนี้", item: `${SITE_URL}/rakha-thong-wan-nee` },
+      { "@type": "ListItem", position: 3, name: "ราคาทองย้อนหลัง", item: `${SITE_URL}/rakha-thong-yon-lang` },
+    ],
+  };
+
   return (
     <article className="blog-article">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <nav className="blog-article-nav" aria-label="Breadcrumb">
         <Link href="/" prefetch={false}>หน้าแรก</Link>
         <span>/</span>
