@@ -2290,10 +2290,12 @@ a.contact-item--link:hover {
   pointer-events: none;
 }
 
+/* พื้นหัวหน้า /blog: รูปเดียวกับ blog-lomthong.png แต่ย่อเป็น webp (4 ธ.ค. 2569 หลังตรวจคำสั่งงาน SEO ข้อ 10)
+   ไฟล์เดิม 812 KB เป็นชิ้นใหญ่สุดบนจอแรก มือถือเน็ตช้ารอราว 8 วิ · แสดงจางแค่ 10% ย่อแล้วตาแยกไม่ออก · ไฟล์เดิมยังใช้ที่อื่น จึงไม่แตะ */
 .blog-hero-overlay {
   position: absolute;
   inset: 0;
-  background: url('/images/blog-lomthong.png') center/cover no-repeat;
+  background: url('/images/blog-lomthong-hero.webp') center/cover no-repeat;
   opacity: 0.1;
 }
 

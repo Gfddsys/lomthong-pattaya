@@ -113,6 +113,8 @@ export default function RanLomthongKlaiChan() {
     return { a, nearest: d[0] };
   }).sort((x, y) => x.nearest.km - y.nearest.km);
 
+  // รายการสาขา: แต่ละสาขาใส่แค่ url ของหน้าสาขา (แบบหน้ารวมที่ลิงก์ไปหน้ารายละเอียดของแต่ละสาขา)
+  // เดิมใส่ url คู่กับ item ซึ่ง Google ไม่ให้ใช้คู่กัน → Rich Results ตีว่าไม่ถูกต้อง (แก้ 4 ธ.ค. 2569 หลังตรวจคำสั่งงาน SEO ข้อ 10)
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -121,7 +123,6 @@ export default function RanLomthongKlaiChan() {
       "@type": "ListItem",
       position: i + 1,
       url: `${SITE_URL}/branch/${b.slug}`,
-      item: { "@id": `${SITE_URL}/branch/${b.slug}#business` },
     })),
   };
   const faqSchema = {
