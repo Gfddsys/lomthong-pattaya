@@ -137,5 +137,8 @@ export default function sitemap() {
     ...(SEMET_FLAGS.indexable
       ? SEMET_PAGES.map((p) => ({ url: `${baseUrl}${p.href}`, lastModified: new Date("2026-11-28"), changeFrequency: "monthly", priority: 0.6 }))
       : []),
+    // นโยบายความเป็นส่วนตัว (เปิดให้ Google เก็บอยู่แล้ว · คำสั่งงาน SEO ข้อ 6 · 3 ธ.ค. 2569)
+    // หน้า /reviews* ไม่ใส่: ตั้งใจ noindex เพราะเป็นหน้า QR ให้ลูกค้าในร้านกดรีวิว (app/reviews/layout.js)
+    { url: `${baseUrl}/privacy`, lastModified: new Date("2026-11-29"), changeFrequency: "yearly", priority: 0.2 },
   ];
 }

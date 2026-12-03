@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
+import MobileContactBar from "@/components/MobileContactBar";
 import { getUploadedImage } from "@/lib/getImage";
 
 /* หน้าสาขา /branch/[slug] เดิมไม่มี layout ของตัวเอง → ไม่มี Navbar/Footer/ปุ่มติดต่อลอย
@@ -13,6 +14,7 @@ export default function BranchLayout({ children }) {
       <main style={{ paddingTop: "80px" }}>{children}</main>
       <Footer />
       <FloatingContact />
+      <MobileContactBar />
     </>
   );
 }

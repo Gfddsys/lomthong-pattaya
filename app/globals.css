@@ -4034,19 +4034,20 @@ html[data-anim-wait] .footer {
 }
 /* ความสูงเนื้อหา (ไม่รวม padding ของส่วน) · มือถือ จอ 412px
    วัดใหม่ 2 ธ.ค. 2569 จากเว็บจริง หลังเพิ่มส่วนขายทองพัทยา/ร้านขายทอง สรุปร้าน และสาขาชลบุรี
+   3 ธ.ค. 2569 วัดใหม่ #contact #home-videos #testimonials .footer หลังขยายลิงก์ให้สูง 40px (คำสั่งงาน SEO ข้อ 8)
    ⚠️ เพิ่มส่วนใหม่ในหน้าแรก (section ใน .home-main) ต้องใส่ค่าของส่วนนั้นด้วย ไม่งั้นได้ 1,200px → เมนูเลื่อนไปผิดตำแหน่ง */
 #khai-thong-pattaya { --cv-h: 278px; }
 #about { --cv-h: 1542px; }
 #services { --cv-h: 4151px; }
 #ran-khai-thong { --cv-h: 372px; }
 #why-us { --cv-h: 1415px; }
-#contact { --cv-h: 3851px; }
+#contact { --cv-h: 3952px; }
 #process { --cv-h: 1471px; }
 #gallery { --cv-h: 684px; }
-#home-videos { --cv-h: 862px; }
-#testimonials { --cv-h: 1282px; }
+#home-videos { --cv-h: 915px; }
+#testimonials { --cv-h: 1299px; }
 #faq { --cv-h: 1551px; }
-.footer { --cv-h: 1858px; }
+.footer { --cv-h: 2031px; }
 /* คอม จอ 1280px */
 @media (min-width: 1024px) {
   #khai-thong-pattaya { --cv-h: 185px; }
@@ -4161,3 +4162,68 @@ html[data-anim-wait] .footer {
 .home-faq-item p { margin: 0; line-height: 1.8; color: var(--color-text-muted); }
 @media (min-width: 900px) { .home-faq-list { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 768px) { .home-faq .section-title { font-size: var(--font-size-xl); } .home-faq-item { padding: var(--space-md); } }
+
+/* แถบติดต่อติดจอล่าง (components/MobileContactBar.js) · มือถือเท่านั้น · คำสั่งงาน SEO ข้อ 8 · 3 ธ.ค. 2569
+   บนมือถือซ่อนปุ่ม LINE ลอยแทน (มี LINE ในแถบแล้ว) · body เว้นที่ด้านล่างเท่าแถบ ไม่บังท้ายหน้า/footer */
+.mobile-contact-bar { display: none; }
+@media (max-width: 768px) {
+  .mobile-contact-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    padding: 8px max(10px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  }
+  .mcb-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 8px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1.2;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .mcb-call { background: var(--color-primary); }
+  .mcb-line { background: #06C755; }
+  .mcb-btn img { width: 22px; height: 22px; display: block; }
+  body:has(.mobile-contact-bar) { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .floating-cta { display: none; }
+}
+@media (max-width: 360px) {
+  .mcb-btn { font-size: 0.92rem; gap: 4px; }
+}
+
+/* ปุ่มและลิงก์กดง่ายบนมือถือ (สูงอย่างน้อย 40px) · คำสั่งงาน SEO ข้อ 8 · 3 ธ.ค. 2569
+   วัดหน้าแรกจอ 412px: เล็กกว่า 40px 51 จาก 154 จุด (footer 38 · เมนูบน 3 · เบอร์/LINE ในการ์ดสาขา 6 · คลิป 3 · ลิงก์รีวิว 1)
+   หลังแก้ (build ในเครื่อง 3 ธ.ค.): 0 จาก 156 จุด (รวม 2 ปุ่มของแถบล่าง) · จอคอมไม่เปลี่ยน */
+@media (max-width: 768px) {
+  .footer-links { gap: 0; }
+  .footer-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0; }
+  .navbar-brand { min-height: 40px; }
+  .navbar-lang { min-width: 40px; height: 40px; }
+  .navbar-toggle { min-width: 40px; min-height: 40px; justify-content: center; align-items: center; }
+  #contact li a[href^="tel:"],
+  #contact li a[href*="line.me"],
+  #testimonials a[href="/reviews"],
+  .video-shorts-follow,
+  a[href^="/khlip/"]:not([class]) { display: inline-flex; align-items: center; min-height: 40px; }
+  /* footer คอลัมน์ติดต่อ (เบอร์ · LINE · หน้าสาขา) และลิงก์ย่านที่ให้บริการ */
+  .footer-contact-list { gap: 0; }
+  .footer-contact-list li { align-items: center; }
+  .footer-contact-list a,
+  .footer-area a { display: inline-flex; align-items: center; min-height: 40px; }
+  .footer-area a { min-width: 40px; justify-content: center; }
+}

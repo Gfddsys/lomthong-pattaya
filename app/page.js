@@ -13,6 +13,7 @@ import Testimonials from "@/components/Testimonials";
 import VideoShorts from "@/components/VideoShorts";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
+import MobileContactBar from "@/components/MobileContactBar";
 import { getUploadedImage } from "@/lib/getImage";
 
 // canonical ของหน้าแรก (title/description ยังใช้ค่า default จาก root layout)
@@ -49,6 +50,7 @@ export default function Home() {
       </main>
       <Footer />
       <FloatingContact />
+      <MobileContactBar />
     </>
   );
 }

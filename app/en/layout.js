@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import FloatingContact from "@/components/FloatingContact";
+import MobileContactBar from "@/components/MobileContactBar";
 import { CONTACT } from "@/data/contact";
 import { PATTAYA_BRANCHES as BRANCHES } from "@/data/branches"; // หน้าอังกฤษพูดถึงร้านในพัทยา
 
@@ -89,6 +90,7 @@ export default function EnLayout({ children }) {
       </footer>
 
       <FloatingContact label="Free quote on LINE" ariaLabel="Get a free gold quote on LINE" />
+      <MobileContactBar lang="en" />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
+import MobileContactBar from "@/components/MobileContactBar";
 import { getUploadedImage } from "@/lib/getImage";
 
 export default function BlogLayout({ children }) {
@@ -11,6 +12,7 @@ export default function BlogLayout({ children }) {
       <main style={{ paddingTop: "80px" }}>{children}</main>
       <Footer />
       <FloatingContact />
+      <MobileContactBar />
     </>
   );
 }

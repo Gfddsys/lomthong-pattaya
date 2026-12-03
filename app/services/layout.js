@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
+import MobileContactBar from "@/components/MobileContactBar";
 import { getUploadedImage } from "@/lib/getImage";
 
 /* บั๊กที่แก้: เดิมหน้าบริการ /services/[slug] ไม่มี layout.js ของตัวเอง
@@ -14,6 +15,7 @@ export default function ServicesLayout({ children }) {
       <main style={{ paddingTop: "80px" }}>{children}</main>
       <Footer />
       <FloatingContact />
+      <MobileContactBar />
     </>
   );
 }
