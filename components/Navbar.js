@@ -3,9 +3,10 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { CONTACT } from '@/data/contact';
-import { REVIEW_BRANCHES } from '@/data/branches';
 
-export default function Navbar() {
+/* ใช้ผ่าน components/SiteNavbar.js เสมอ (ส่ง reviewLinks = ลิงก์รีวิวแต่ละสาขา มาจากเซิร์ฟเวอร์)
+   ไฟล์นี้ไม่ import data/branches.js เอง เพื่อไม่ให้ข้อมูลสาขาทั้งไฟล์ติดไปกับ JavaScript ทุกหน้า (คำสั่งงาน SEO ข้อ 12) */
+export default function Navbar({ reviewLinks = [] }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   // มือถือ: รายชื่อสาขาใต้ "รีวิว" ซ่อนไว้ กดแล้วค่อยกางเป็นบับเบิล
@@ -45,7 +46,7 @@ export default function Navbar() {
       label: 'รีวิว',
       href: '/reviews',
       // เอาเมาส์ชี้แล้วขึ้นรายชื่อสาขา 1 สาขา = 1 หน้า (มือถือ: แสดงเป็นรายการย่อยใต้ "รีวิว")
-      children: REVIEW_BRANCHES.map((b) => ({ label: `รีวิว${b.menuName}`, href: `/reviews/${b.slug}` })),
+      children: reviewLinks.length > 0 ? reviewLinks : undefined,
     },
     { label: 'ราคาทอง', href: '/rakha-thong-wan-nee' },
     { label: 'บทความ', href: '/blog' },

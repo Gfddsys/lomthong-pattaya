@@ -1181,6 +1181,9 @@ button {
 .gallery-track {
   display: flex;
   width: max-content;
+}
+/* เลื่อนวนเมื่อมีรูปครบ 2 ชุดแล้ว (ชุดที่ 2 สร้างในเบราว์เซอร์ ดู components/GalleryTrack.js · คำสั่งงาน SEO ข้อ 12) */
+.gallery-track.is-looping {
   animation: galleryScroll 30s linear infinite; /* ถูก override ด้วย inline (5วิ/รูป) */
 }
 .gallery-marquee:hover .gallery-track {

@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/SiteNavbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import SellGoldAnswer from "@/components/SellGoldAnswer";
