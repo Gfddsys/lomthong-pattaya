@@ -68,10 +68,20 @@ const REVIEW_LINKS = {
   "/reviews/mueang-mai-chonburi": "/reviews/chonburi",
 };
 
+// โดเมนแถมฟรีของ Vercel (lomthong-pattaya.vercel.app) เปิดเว็บซ้ำได้ทั้งเว็บ และ Google เก็บไว้ 4 หน้า (ตรวจ 4 ธ.ค. 2569)
+// → เด้งถาวร (308) ไปหน้าเดียวกันบนโดเมนจริง path และ ?query ติดไปด้วย (คู่มือ Vercel: Choose a canonical production domain)
+// มีผลเฉพาะชื่อนี้ชื่อเดียว โดเมนจริงและที่อยู่ทดสอบของ Vercel แบบอื่นไม่โดน · ปลายทางต้องตรงกับ SITE_URL ใน data/site.js
+const VERCEL_APP_REDIRECT = {
+  source: "/:path*",
+  has: [{ type: "host", value: "lomthong-pattaya.vercel.app" }],
+  destination: "https://www.xn--72c5ab1amkp1ctc0co.com/:path*",
+  permanent: true,
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
-    return Object.entries(MERGED_ARTICLES).flatMap(([target, oldSlugs]) =>
+    const pageRedirects = Object.entries(MERGED_ARTICLES).flatMap(([target, oldSlugs]) =>
       oldSlugs.map((old) => ({
         source: `/blog/${old}`,
         destination: `/blog/${target}`,
@@ -81,6 +91,8 @@ const nextConfig = {
       Object.entries(MOVED_PAGES).map(([source, destination]) => ({ source, destination, permanent: true })),
       Object.entries(REVIEW_LINKS).map(([source, destination]) => ({ source, destination, permanent: false }))
     );
+    // กฎโดเมนแถมของ Vercel ต้องอยู่ข้อแรก ทุกที่อยู่บนชื่อนั้นจึงไปโดเมนจริงทันที
+    return [VERCEL_APP_REDIRECT, ...pageRedirects];
   },
 };
 
