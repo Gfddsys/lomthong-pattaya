@@ -34,6 +34,9 @@ export default function AdsTag({ ads = SEMET_ADS, storageKey = "semet-consent" }
   useEffect(() => {
     if (!id) return;
     const saved = readChoice(storageKey);
+    // คำตอบที่เก็บในเครื่อง (localStorage) อ่านได้หลังหน้าโหลดเสร็จเท่านั้น ฝั่งเซิร์ฟเวอร์ไม่มี จึงตั้งค่าใน effect โดยตั้งใจ
+    // (render เพิ่ม 1 ครั้งหลังโหลด ไม่วนซ้ำ) · ถ้า lint ล้ม งานเขียนบทความอัตโนมัติจะไม่ push บทความ
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setChoice(saved || "ask");
     if (saved === "granted") updateConsent(true);
 
