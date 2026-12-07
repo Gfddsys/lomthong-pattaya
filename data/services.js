@@ -1,4 +1,5 @@
 import { MELT_BONUS, MELT_BONUS_HALF, MELT_BONUS_HOOK, MELT_BONUS_PER_BAHT, MELT_BONUS_QUARTER } from "./meltBonus.js";
+import { OWNER_PRICE_LINE } from "./ownerPriceLine.js";
 
 // ตัวอย่างการคิดโปรหลอมทองในหน้าหลอมทอง (ราคาสมมติ บอกชัดว่า "ถ้า" · ราคาจริงของวันนี้อยู่ที่ /rakha-thong-wan-nee)
 const EX_BAR_BUY = 63500;
@@ -8,6 +9,13 @@ const meltExampleRow = (label, fraction) => [
   exBaht(EX_BAR_BUY * fraction),
   exBaht(MELT_BONUS_PER_BAHT * fraction),
   exBaht((EX_BAR_BUY + MELT_BONUS_PER_BAHT) * fraction),
+];
+
+// หัวข้อชนิดทองในหน้า /services/gold-buying (คำสั่งงาน SEO ข้อ 14 · พี่อนุมัติ 8 ธ.ค. 2569)
+// id = จุดลิงก์ของหัวข้อ · lib/schema.js ใช้ชุดเดียวกันทำรายการบริการของทุกสาขา (ชี้มาที่หัวข้อนี้) → เปลี่ยน id แก้ที่นี่ที่เดียว
+export const GOLD_TYPE_SECTIONS = [
+  { id: "rap-sue-thong-rupphan", name: "รับซื้อทองรูปพรรณ" },
+  { id: "rap-sue-thong-kham-thaeng", name: "รับซื้อทองคำแท่ง" },
 ];
 
 export const servicesData = [
@@ -271,8 +279,9 @@ export const servicesData = [
     // 2 ธ.ค. 2569 (คำสั่งงาน SEO ข้อ 2): ขึ้นต้นด้วยคำของหน้านี้ "รับซื้อทองเก่า ทองหัก ทองเค" (หน้าแรกรับคำกว้าง รับซื้อทอง พัทยา)
     //   โปรอยู่ท้ายตามที่พี่สั่ง 29 ต.ค. ให้คนเห็นโปรบน Google (พี่ให้เลือกแบบที่ดีกว่าเอง 2 ธ.ค.) ยาวราว 150 ตัว ไม่โดนตัด
     metaDescription: `รับซื้อทองเก่า ทองหัก ทองเค 9K-18K ทองอิตาลี เศษทอง พัทยา ตรวจ XRF ฟรีต่อหน้า ราคาอ้างอิงสมาคมค้าทองคำ เงินสดทันที 3 สาขา · ${MELT_BONUS_HOOK}`,
-    updated: '2026-12-02', // วันแก้เนื้อหาล่าสุด (lastmod ใน sitemap)
+    updated: '2026-12-08', // วันแก้เนื้อหาล่าสุด (lastmod ใน sitemap) · 8 ธ.ค. กล่องสรุปบนหน้า + หัวข้อรับซื้อทองรูปพรรณ/ทองคำแท่ง (ข้อ 14)
     meltPromo: true, // ป้ายโปรหลอมทองใต้หัวหน้า (components/MeltPromo.js)
+    answerBox: true, // กล่องตอบตรง ๆ ใต้แถบนำทาง (components/SellGoldFacts.js) · คำสั่งงาน SEO ข้อ 14
     fullDescription: 'ร้านรับซื้อทองเก่าในพัทยาที่รับซื้อทองทุกชนิด ทุกสภาพ ไม่ว่าจะเป็นทองเก่า ทองหัก ทองชำรุด ทองขาด บิ่น หมอง ทองเค (ทองนอก) ทองอิตาลี เศษทอง ผงทอง หรือกรอบพระทองคำ เรารับซื้อในราคายุติธรรมที่สุด อ้างอิงราคาสมาคมค้าทองคำแบบเรียลไทม์ ตรวจเปอร์เซ็นต์ทองด้วยเครื่อง XRF ต่อหน้าคุณ ให้ราคาสูง ไม่กดราคา จ่ายเงินสดทันที ขายได้แม้ไม่มีใบเสร็จหรือใบรับประกัน',
     blocks: [
       {
@@ -361,6 +370,35 @@ export const servicesData = [
             "เนื้อทองน้อยมาก [ตรวจ XRF ฟรี](/services/gold-checking)ให้รู้ก่อนได้"
           ]
         ]
+      },
+      // คำสั่งงาน SEO ข้อ 14 (พี่อนุมัติ 8 ธ.ค. 2569): หัวข้อ "รับซื้อทองรูปพรรณ" "รับซื้อทองคำแท่ง" มีจุดลิงก์ให้ schema ชี้มา
+      // ทุกประโยคมาจากตารางด้านบน ขั้นตอนขายในหน้านี้ และบทความ thong-thaeng-thong-rupphan-khai-tang-kan-pattaya
+      // ประโยคราคาของเจ้าของร้าน (OWNER_PRICE_LINE) ห้ามขยายความ
+      {
+        "type": "h2",
+        "id": GOLD_TYPE_SECTIONS[0].id,
+        "text": GOLD_TYPE_SECTIONS[0].name
+      },
+      {
+        "type": "p",
+        "text": "รับซื้อทองรูปพรรณไทย 96.5% เช่น สร้อย แหวน กำไล มีหรือไม่มีใบรับประกันก็ได้ ชั่งน้ำหนักและตรวจเปอร์เซ็นต์ทองด้วยเครื่อง XRF ต่อหน้าคุณ"
+      },
+      {
+        "type": "p",
+        "text": `**${OWNER_PRICE_LINE}**`
+      },
+      {
+        "type": "h2",
+        "id": GOLD_TYPE_SECTIONS[1].id,
+        "text": GOLD_TYPE_SECTIONS[1].name
+      },
+      {
+        "type": "p",
+        "text": "รับซื้อทองคำแท่ง ชิ้นเล็กครึ่งสลึงหรือหนึ่งสลึงก็ขายได้ ชั่งน้ำหนักต่อหน้าคุณ ตรวจด้วยเครื่อง XRF ไม่ต้องตัด ไม่ต้องขูด แล้วเทียบกับราคาสมาคมค้าทองคำของวันนั้น"
+      },
+      {
+        "type": "p",
+        "text": "ทองคำแท่งไม่มีค่ากำเหน็จ ตอนขายได้ราคาทองคำแท่งรับซื้อ ส่วนต่างซื้อ-ขายจึงแคบกว่าทองรูปพรรณ อ่านเพิ่มที่ [ทองแท่งกับทองรูปพรรณ ขายต่างกันยังไง](/blog/thong-thaeng-thong-rupphan-khai-tang-kan-pattaya)"
       },
       {
         "type": "h2",

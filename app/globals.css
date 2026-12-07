@@ -4107,8 +4107,8 @@ html[data-anim-wait] .footer {
    วัดใหม่ 2 ธ.ค. 2569 จากเว็บจริง หลังเพิ่มส่วนขายทองพัทยา/ร้านขายทอง สรุปร้าน และสาขาชลบุรี
    3 ธ.ค. 2569 วัดใหม่ #contact #home-videos #testimonials .footer หลังขยายลิงก์ให้สูง 40px (คำสั่งงาน SEO ข้อ 8)
    ⚠️ เพิ่มส่วนใหม่ในหน้าแรก (section ใน .home-main) ต้องใส่ค่าของส่วนนั้นด้วย ไม่งั้นได้ 1,200px → เมนูเลื่อนไปผิดตำแหน่ง */
-#khai-thong-pattaya { --cv-h: 278px; }
-#about { --cv-h: 1542px; }
+#khai-thong-pattaya { --cv-h: 519px; } /* 8 ธ.ค. 2569 ข้อ 14: 4 บรรทัดตอบตรง ๆ + เวลาเปิดไม่ขาดบรรทัด (เดิม 278) */
+#about { --cv-h: 1570px; } /* 8 ธ.ค. 2569 ข้อ 14: การ์ดสรุปช่องรับซื้อยาวขึ้น 1 บรรทัด (เดิม 1542) */
 #services { --cv-h: 4151px; }
 #ran-khai-thong { --cv-h: 372px; }
 #why-us { --cv-h: 1415px; }
@@ -4121,7 +4121,7 @@ html[data-anim-wait] .footer {
 .footer { --cv-h: 2031px; }
 /* คอม จอ 1280px */
 @media (min-width: 1024px) {
-  #khai-thong-pattaya { --cv-h: 185px; }
+  #khai-thong-pattaya { --cv-h: 354px; } /* 8 ธ.ค. 2569 ข้อ 14 (เดิม 185) */
   #about { --cv-h: 827px; }
   #services { --cv-h: 1741px; }
   #ran-khai-thong { --cv-h: 300px; }
@@ -4206,6 +4206,7 @@ html[data-anim-wait] .footer {
 .shop-facts dt { font-weight: 700; }
 .shop-facts dd { margin: 0; min-width: 0; }
 .shop-facts a { color: inherit; text-decoration: underline; }
+.shop-facts .shop-facts-tel { display: inline-flex; align-items: center; min-height: 40px; font-weight: 700; } /* ข้อ 14: ปุ่มโทรในการ์ดสาขา */
 @media (max-width: 480px) { .shop-facts > div { grid-template-columns: 1fr; gap: 0.1rem; } }
 
 /* หน้าแรก: คำตอบ "ขายทองพัทยาที่ไหนดี" (components/SellGoldAnswer.js) + "ร้านขายทอง พัทยา" (components/GoldShopSells.js)
@@ -4214,14 +4215,24 @@ html[data-anim-wait] .footer {
 .shop-sells { padding: var(--space-3xl) 0; text-align: center; }
 .sell-answer .section-title,
 .shop-sells .section-title { font-size: var(--font-size-2xl); }
-.sell-answer-text { max-width: 760px; margin: 0 auto; font-size: var(--font-size-lg); line-height: 1.8; text-align: left; }
 .shop-sells p { max-width: 640px; margin: 0 auto var(--space-md); line-height: 1.8; color: var(--color-text-muted); }
 .shop-sells-list { list-style: none; padding: 0; margin: 0 auto var(--space-lg); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); max-width: 640px; }
 .shop-sells-list li { border: 1px solid rgba(212, 168, 67, 0.55); border-radius: 999px; padding: 0.45rem 1rem; }
+/* ข้อ 14 · 8 ธ.ค. 2569: 4 บรรทัดตอบตรง ๆ (components/SellGoldFacts.js) ใช้ทั้งหน้าแรกและกล่องสรุปหน้า /services/gold-buying
+   ประโยคราคาของเจ้าของร้านอยู่ในกรอบสีทอง ตัวหนา */
+.sell-facts { list-style: none; padding: 0; margin: 0 auto; max-width: 760px; display: grid; gap: var(--space-sm); font-size: var(--font-size-lg); line-height: 1.8; text-align: left; }
+.sell-facts li { position: relative; padding-left: 1.25rem; }
+.sell-facts li::before { content: ""; position: absolute; left: 0.2rem; top: 0.75em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--color-gold-dark); }
+.sell-facts .sell-facts-owner { padding: var(--space-sm) var(--space-md); border-left: 4px solid var(--color-gold); border-radius: 0.5rem; background: rgba(212, 168, 67, 0.14); }
+.sell-facts .sell-facts-owner::before { content: none; }
+.sell-answer-box { max-width: 760px; margin: 0 auto var(--space-xl); padding: var(--space-md); border: 1px solid rgba(212, 168, 67, 0.55); border-radius: 1rem; background: #fffdf6; }
+.sell-answer-box-label { margin: 0 0 var(--space-sm); font-weight: 700; color: var(--color-primary-dark); }
+.sell-answer-box .sell-facts { font-size: var(--font-size-base); }
+.nowrap { white-space: nowrap; } /* ข้อ 14: เวลาเปิด/เบอร์โทรไม่ขาดกลางบรรทัดบนมือถือ (components/NoWrapTimes.js) */
 @media (max-width: 768px) {
   .sell-answer .section-title,
   .shop-sells .section-title { font-size: var(--font-size-xl); }
-  .sell-answer-text { font-size: var(--font-size-base); }
+  .sell-facts { font-size: var(--font-size-base); }
 }
 
 /* หน้าแรก: คำถามที่พบบ่อย (components/HomeFaq.js) · คำสั่งงาน SEO ข้อ 5 · 2 ธ.ค. 2569 */

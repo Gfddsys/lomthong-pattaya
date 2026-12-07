@@ -12,6 +12,7 @@ import ServiceIcon from "@/components/ServiceIcon";
 import MeltPromo from "@/components/MeltPromo";
 import VideoShorts from "@/components/VideoShorts";
 import { Section } from "@/components/ContentBlocks";
+import SellGoldFacts from "@/components/SellGoldFacts";
 
 // จับคู่บริการแต่ละอันกับโฟลเดอร์รูปใน public/images/uploads/
 // วางรูปจริงในโฟลเดอร์ที่ตรงกัน ระบบจะดึงมาใช้แทนรูปตัวอย่างอัตโนมัติ
@@ -176,6 +177,15 @@ export default async function ServicePage({ params }) {
           </ol>
         </nav>
 
+        {/* กล่องตอบตรง ๆ ใกล้ส่วนบน (คำสั่งงาน SEO ข้อ 14 · พี่อนุมัติ 8 ธ.ค. 2569) เฉพาะบริการที่ตั้ง answerBox ใน data/services.js
+            ข้อความชุดเดียวกับหน้าแรก (components/SellGoldFacts.js) · ไม่ใช้ H2 เพื่อไม่แย่งคำ "ขายทองพัทยา" กับหน้าแรก */}
+        {service.answerBox && (
+          <div className="sell-answer-box">
+            <p className="sell-answer-box-label">สรุปสั้น ๆ ก่อนมาขายทอง</p>
+            <SellGoldFacts />
+          </div>
+        )}
+
         <div className="service-content" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '3rem' }}>
           {/* Main Image Space */}
           <div style={{ position: 'relative', width: '100%', height: '400px', borderRadius: '1rem', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}>
@@ -236,7 +246,7 @@ export default async function ServicePage({ params }) {
         {service.blocks && service.blocks.length > 0 && (
           <div className="blog-article-content service-rich">
             {service.blocks.map((block, i) => (
-              <Section key={i} block={block} />
+              <Section key={i} block={block} id={block.id} />
             ))}
           </div>
         )}

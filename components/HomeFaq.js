@@ -2,14 +2,15 @@ import { BRANCHES, hoursShort } from "@/data/branches";
 import { CONTACT } from "@/data/contact";
 import { MELT_BONUS_LINE, MELT_BONUS_TERMS } from "@/data/meltBonus";
 import { SITE_URL } from "@/data/site";
-import { OWNER_PRICE_LINE } from "./SellGoldAnswer";
+import { OWNER_PIECE_CLAUSE, OWNER_PRICE_LINE } from "@/data/ownerPriceLine";
 
 /* ============================================
    หน้าแรก: คำถามที่พบบ่อยเรื่องขายทอง พัทยา (มองเห็นได้ + FAQPage schema)
    ============================================
    คำสั่งงาน SEO ข้อ 5 · 2 ธ.ค. 2569 · คำตอบทุกข้อมาจากข้อมูลที่เว็บมีอยู่แล้ว (ShopFacts · บริการ · data/*)
    - เวลาเปิดดึงจาก data/branches.js แยกรายสาขา (กติกา: ห้ามเขียนรวมว่าทุกสาขาเปิดถึงกี่โมง)
-   - โปรหลอมทองดึงจาก data/meltBonus.js · ประโยคราคาเป็นคำของเจ้าของร้าน (OWNER_PRICE_LINE)
+   - โปรหลอมทองดึงจาก data/meltBonus.js · ประโยคราคาเป็นคำของเจ้าของร้าน (data/ownerPriceLine.js)
+     ข้อ 14 · 8 ธ.ค. 2569: OWNER_PRICE_LINE เปลี่ยนเป็นถ้อยคำตามคำสั่งงาน · คำตอบ "ร้านคิดราคา…" ใช้ครึ่งหลังแบบเดิม (OWNER_PIECE_CLAUSE)
    - คำถาม-คำตอบต้องไม่ซ้ำกับ FAQ หน้าอื่นทุกตัวอักษร (กติกา Google: FAQ เดียวกันใส่ schema ได้หน้าเดียว)
    - ไม่ใส่ animate-on-scroll → อ่านได้ทันทีแม้ JavaScript ยังไม่ทำงาน */
 const AREAS = BRANCHES.map((b) => b.area).join(" · ");
@@ -26,7 +27,7 @@ export const HOME_FAQ = [
   },
   {
     q: "ร้านคิดราคารับซื้อทองอย่างไร",
-    a: `คิดจากน้ำหนักจริง × เปอร์เซ็นต์ทองที่ตรวจด้วยเครื่อง XRF ต่อหน้า (ตรวจฟรี) อ้างอิงราคาประกาศของสมาคมค้าทองคำของวันนั้น ${OWNER_PRICE_LINE.replace(/^ซื้อตามราคามาตรฐาน อ้างอิงสมาคมค้าทองคำ /, "")}`,
+    a: `คิดจากน้ำหนักจริง × เปอร์เซ็นต์ทองที่ตรวจด้วยเครื่อง XRF ต่อหน้า (ตรวจฟรี) อ้างอิงราคาประกาศของสมาคมค้าทองคำของวันนั้น ${OWNER_PIECE_CLAUSE}`,
   },
   {
     q: "ขายทองแล้วได้เงินทันทีไหม",

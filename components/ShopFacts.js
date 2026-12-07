@@ -1,9 +1,11 @@
 import { BRANCHES, hoursShort } from "@/data/branches";
+import { CONTACT } from "@/data/contact";
 
 /* สรุปร้านสั้นๆ บนหน้าแรกและหน้าสาขา (แผนคีย์เวิร์ด 3 สาขา 28 พ.ย. 2569 · สกิล geo-optimizer แนะนำให้ขึ้นต้นด้วยข้อเท็จจริง
    คนอ่านและคำตอบ AI ยกไปใช้ได้ทันที) ทุกบรรทัดมาจาก data/branches.js และข้อความที่เว็บเขียนไว้แล้ว
    ห้ามใส่ราคา ดอกเบี้ย หรือบริการที่ร้านไม่ได้ยืนยัน */
-const BUYS = "ทองเก่า ทองหัก เศษทอง ทองเค 9K 14K 18K ทองคำขาว เงินแท้ เพชร พลอย และนาฬิกา";
+// ข้อ 14 (8 ธ.ค. 2569): ขึ้นต้นด้วยทองรูปพรรณ ทองคำแท่ง (คำที่ AI ใช้จัดกลุ่มร้าน) ส่วนที่เหลือเหมือนเดิม
+const BUYS = "ทองรูปพรรณ ทองคำแท่ง ทองเก่า ทองหัก เศษทอง ทองเค 9K 14K 18K ทองคำขาว เงินแท้ เพชร พลอย และนาฬิกา";
 const GOLD_TRADERS = "https://www.goldtraders.or.th/";
 
 export default function ShopFacts({ branch }) {
@@ -11,6 +13,13 @@ export default function ShopFacts({ branch }) {
     ? [
         ["ที่อยู่", `${branch.address}${branch.nearby?.[0] ? ` · ใกล้${branch.nearby[0].name}` : ""}`],
         ["เวลาเปิด", branch.hours],
+        // ข้อ 14: เบอร์ในการ์ดหน้าสาขา กดโทรได้ สูงอย่างน้อย 40px · ตัวนับคลิก (/admin/clicks) เก็บชื่อ "การ์ดสรุปสาขา"
+        [
+          "โทร",
+          <a key="tel" href={CONTACT.phoneHref} className="shop-facts-tel" data-track="การ์ดสรุปสาขา">
+            {CONTACT.phoneDisplay}
+          </a>,
+        ],
       ]
     : [
         ["สาขา", BRANCHES.map((b) => `${b.shortName} ${b.streetAddress}`).join(" / ")],

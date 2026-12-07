@@ -12,6 +12,7 @@ import SocialLinks from "@/components/SocialLinks";
 import MeltPromo from "@/components/MeltPromo";
 import MapEmbed from "@/components/MapEmbed";
 import ShopFacts from "@/components/ShopFacts";
+import NoWrapTimes from "@/components/NoWrapTimes";
 import { getUploadedImages } from "@/lib/getImage";
 import { branchSchema } from "@/lib/schema";
 import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
@@ -215,10 +216,15 @@ export default async function BranchPage({ params }) {
       </div>
 
       <div className="blog-article-content">
+        {/* ประโยคสรุปสาขา (คำสั่งงาน SEO ข้อ 14 · พี่อนุมัติ 8 ธ.ค. 2569): รับซื้ออะไร ที่อยู่ จุดสังเกต เบอร์ เวลาเปิด
+            ในประโยคเดียว ดึงจาก data/branches.js และ data/contact.js (ไม่พิมพ์ข้อมูลร้านเอง) */}
         <p>
-          <strong>{b.name}</strong> ให้บริการ<strong>รับหลอมทอง รับซื้อทองเก่า ทองหัก ทองชำรุด
-          ทองคำแท่ง เงินแท้ เครื่องประดับ และ<Link href="/services/watch-buying">นาฬิกาทุกยี่ห้อ</Link></strong> ด้วยเครื่องมือมาตรฐาน ตรวจเปอร์เซ็นต์ทอง
-          ด้วยเครื่อง XRF ต่อหน้าคุณ ให้ราคาสูงตามสมาคมค้าทองคำ จ่ายเงินสดทันที
+          <strong>{b.name}</strong> ให้บริการ<strong>รับหลอมทอง รับซื้อทองรูปพรรณ ทองคำแท่ง ทองเก่า ทองหัก ทองชำรุด
+          เงินแท้ เครื่องประดับ และ<Link href="/services/watch-buying">นาฬิกาทุกยี่ห้อ</Link></strong>{" "}
+          ที่อยู่ {b.address}
+          {b.nearby?.[0] ? ` ใกล้${b.nearby[0].name}` : ""} โทร <span className="nowrap">{CONTACT.phoneDisplay}</span>{" "}
+          <NoWrapTimes text={b.hours} />{" "}
+          ตรวจเปอร์เซ็นต์ทองด้วยเครื่อง XRF ต่อหน้าคุณ ให้ราคาสูงตามสมาคมค้าทองคำ จ่ายเงินสดทันที
         </p>
         {/* ย่อหน้าเฉพาะสาขา (data/branches.js → intro): จุดสังเกต การเดินทาง คนในพื้นที่ */}
         {b.intro?.map((t) => <p key={t}>{t}</p>)}
