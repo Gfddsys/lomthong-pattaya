@@ -6,8 +6,9 @@ import s from "@/components/semet/semet.module.css";
 
 const PATH = `${SEMET_BASE}/contact`;
 const TITLE = "ติดต่อ เฮงศิริ สาขา 3 เสม็ด ชลบุรี · โทร LINE นำทาง";
+// ที่อยู่ตามที่ Google Maps แสดง (คำสั่งงาน SEO ข้อ 15 · พี่อนุมัติ 8 ธ.ค. 2569 · เดิม "99/221 หมู่ 2 แยกคีรี ตำบลเสม็ด ชลบุรี 20000")
 const DESCRIPTION =
-  "ติดต่อเฮงศิริ สาขา 3 เสม็ด ชลบุรี โทร 092-883-9799 แชท LINE หรือกดนำทางด้วย Google Maps ที่อยู่ 99/221 หมู่ 2 แยกคีรี ตำบลเสม็ด ชลบุรี 20000 เปิดทุกวัน 10:00–22:00 น.";
+  "ติดต่อเฮงศิริ สาขา 3 เสม็ด ชลบุรี โทร 092-883-9799 แชท LINE หรือกดนำทางด้วย Google Maps ที่อยู่ 99/221 หมู่ 2, แยกคีรี, ตำบล เสม็ด ชลบุรี, 20000 เปิดทุกวัน 10:00–22:00 น.";
 
 export const metadata = semetMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
