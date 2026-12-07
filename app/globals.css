@@ -3660,6 +3660,51 @@ a.short-card-frame {
   max-width: 720px;
   margin: 0 auto;
 }
+/* หัวข้อ "ในคลิปนี้": เวลาในคลิปอยู่ซ้าย ข้อความตัดบรรทัดตรงกัน · คำสั่งงาน SEO ข้อ 11 (6 ธ.ค. 2569) */
+.blog-article-content ul.watch-moments {
+  padding-left: 0;
+}
+.blog-article-content ul.watch-moments li {
+  padding-left: 3.25em;
+}
+.blog-article-content ul.watch-moments li::before {
+  content: none;
+}
+.watch-time {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-gold-dark);
+}
+/* หน้ารับซื้อนาฬิการายแบรนด์: ลิงก์ยี่ห้ออื่นเรียงต่อกัน ตัดบรรทัดได้ ลิงก์ละสูง 40px เว้นแถว 4px (กดบนมือถือไม่ทับกัน) */
+.blog-article-content .watch-brand-links p {
+  margin-bottom: 0.25rem;
+}
+.blog-article-content .watch-brand-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 1.25rem;
+  padding-left: 0;
+}
+.blog-article-content .watch-brand-links ul li {
+  padding-left: 0;
+  margin-bottom: 0;
+}
+.blog-article-content .watch-brand-links ul li::before {
+  content: none;
+}
+.watch-brand-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+/* หน้ารวมคลิป: สรุปแต่ละคลิปใต้ตารางคลิป */
+.watch-summary {
+  max-width: 720px;
+  margin: 0 auto;
+}
 .watch-index .video-shorts-grid {
   margin-top: 1.5rem;
 }

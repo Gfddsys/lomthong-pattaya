@@ -86,6 +86,18 @@ export default async function WatchBrandPage({ params }) {
           <Section key={i} block={block} />
         ))}
 
+        {/* ลิงก์ไปหน้ายี่ห้ออื่น (เดิมบางหน้ามีลิงก์เข้าแค่จาก /services/watch-buying) · คำสั่งงาน SEO ข้อ 11 */}
+        <div className="watch-brand-links">
+          <p>ยี่ห้ออื่นที่ร้านรับซื้อ:</p>
+          <ul>
+            {WATCH_BRANDS.filter((o) => o.slug !== b.slug).map((o) => (
+              <li key={o.slug}>
+                <Link href={`/rap-sue-nalika/${o.slug}`}>{o.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <h2>คำถามที่พบบ่อย</h2>
         {b.faq.map((f) => (
           <div key={f.q}>

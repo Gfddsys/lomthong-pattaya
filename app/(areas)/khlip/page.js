@@ -62,6 +62,20 @@ export default function KhlipIndexPage() {
         ))}
       </div>
 
+      {/* สรุปจากเสียงพูดและภาพในคลิป (summary ใน data/videos.js) · คำสั่งงาน SEO ข้อ 11 */}
+      <div className="blog-article-content watch-summary">
+        <h2>สรุปแต่ละคลิป</h2>
+        <ul>
+          {VIDEOS.filter((v) => v.summary).map((v) => (
+            <li key={v.id}>
+              <Link href={`/khlip/${v.slug}`}>{v.headline}</Link>
+              <br />
+              {v.summary}
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <p className="watch-follow">
         <a href={CONTACT.youtubeUrl} target="_blank" rel="noopener noreferrer" className="video-shorts-follow">
           ดูคลิปทั้งหมดบน YouTube →

@@ -108,6 +108,20 @@ export default async function WatchPage({ params }) {
           <span>📅 ลงคลิป {formatDate(v.uploadDate)}</span>
         </div>
         <p>{v.description}</p>
+        {v.moments?.length > 0 && (
+          <>
+            {/* สรุปจากเสียงพูดและภาพในคลิป (data/videos.js) · คำสั่งงาน SEO ข้อ 11 */}
+            <h2>ในคลิปนี้</h2>
+            <ul className="watch-moments">
+              {v.moments.map(([s, text]) => (
+                <li key={s}>
+                  <span className="watch-time">{formatLength(s)}</span>
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         <p>
           ตัวเลขในคลิปเป็นของลูกค้ารายนั้น ราคาจริงขึ้นกับน้ำหนัก เปอร์เซ็นต์ที่ตรวจได้ และราคาวันที่มาขาย
           {serviceSlug !== "silver-buying" && (

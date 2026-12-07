@@ -5,7 +5,7 @@ import { getAutoArticles } from "../lib/articles";
 import { SITE_URL } from "@/data/site";
 import { EN_PAGES, EN_FOR_TH } from "@/data/enPages";
 import { WATCH_BRANDS } from "@/data/watchBrands";
-import { VIDEOS } from "@/data/videos";
+import { VIDEOS, KHLIP_UPDATED } from "@/data/videos";
 import { HISTORY_READY } from "@/data/goldHistory";
 import { SEMET_FLAGS, SEMET_PAGES } from "@/data/semetChonburi";
 
@@ -117,10 +117,10 @@ export default function sitemap() {
       priority: 0.7,
     })),
     // หน้าดูคลิป หน้าละ 1 คลิป (data/videos.js)
-    { url: `${baseUrl}/khlip`, lastModified: new Date("2026-10-31"), changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/khlip`, lastModified: new Date(KHLIP_UPDATED), changeFrequency: "monthly", priority: 0.6 },
     ...VIDEOS.map((v) => ({
       url: `${baseUrl}/khlip/${v.slug}`,
-      lastModified: new Date("2026-10-31"),
+      lastModified: new Date(KHLIP_UPDATED),
       changeFrequency: "monthly",
       priority: 0.5,
     })),

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { CONTACT } from '@/data/contact';
 import { BRANCHES, HOURS_SUMMARY } from '@/data/branches';
 import { AREAS } from '@/data/areas';
+import { HISTORY_READY } from '@/data/goldHistory';
 import SocialLinks from './SocialLinks';
 
 export default function Footer() {
@@ -57,6 +58,7 @@ export default function Footer() {
               <li><Link href="/#testimonials" className="footer-link">รีวิวลูกค้า</Link></li>
               <li><Link href="/reviews" className="footer-link">เขียนรีวิวให้ร้าน</Link></li>
               <li><Link href="/rakha-thong-wan-nee" className="footer-link">ราคาทองวันนี้</Link></li>
+              {HISTORY_READY && <li><Link href="/rakha-thong-yon-lang" className="footer-link">ราคาทองย้อนหลัง</Link></li>}
               <li><Link href="/services/gold-melting" className="footer-link">รับหลอมทองพัทยา</Link></li>
               <li><Link href="/en" hrefLang="en" className="footer-link">English: Sell gold in Pattaya</Link></li>
               <li><Link href="/blog" className="footer-link">บทความ</Link></li>
