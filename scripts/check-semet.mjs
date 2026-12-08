@@ -3,6 +3,7 @@
 // เช็ก: สถานะ 200 ไม่เด้ง · คำต้องห้าม (ข้อความที่เห็น และในโค้ดทั้งหน้า) · ข้อความที่ต้องตรงกับโฆษณา · ชื่อ/ที่อยู่/เวลา/เบอร์ตรงกันทุกหน้า
 //       title/description มี "เสม็ด ชลบุรี" · canonical · robots · ปุ่มโทร/LINE/นำทาง · ไม่มีลิงก์ไปหน้าบริการที่ใช้คำต้องห้าม · กรอบ [รอยืนยัน] ที่ค้าง
 import { SEMET, SEMET_AD_PHRASES, SEMET_BANNED, SEMET_PAGES, SEMET_SHARE } from "../data/semetChonburi.js";
+import { MELT_BONUS } from "../data/meltBonus.js";
 
 const base = (process.argv[2] || "http://localhost:3003").replace(/\/$/, "");
 const decode = (s) =>
@@ -68,7 +69,7 @@ for (const p of SEMET_PAGES) {
 
   const hitsText = SEMET_BANNED.filter((w) => text.includes(w));
   hitsText.length ? bad(`คำต้องห้ามในข้อความที่เห็น: ${hitsText.join(", ")}`) : ok("ไม่มีคำต้องห้ามในข้อความที่เห็น");
-  // JSON-LD ชุดใหญ่ของทั้งเว็บ (/#website: สาขาพัทยาใต้ เนินพลับหวาน โปร 1,500 และชื่อบริการ "ขายฝากทอง · ไถ่ถอนตั๋วจำนำ")
+  // JSON-LD ชุดใหญ่ของทั้งเว็บ (/#website: สาขาพัทยาใต้ เนินพลับหวาน โปรหลอมทอง และชื่อบริการ "ขายฝากทอง · ไถ่ถอนตั๋วจำนำ")
   // 29 พ.ย. 2569 พี่ให้แก้ไฟล์กลาง: 4 หน้านี้ไม่ใส่ชุดนั้นแล้ว (app/@schema/semet-chonburi/) → เจอเมื่อไร = ไม่ผ่าน
   // ตรวจทั้ง HTML รวมข้อมูลที่ Next.js ฝังซ้ำใน self.__next_f.push ไม่ตัดส่วนไหนออก
   html.includes("/#website") ? bad("ยังมี JSON-LD ชุดใหญ่ของทั้งเว็บ (/#website)") : ok("ไม่มี JSON-LD ชุดใหญ่ของทั้งเว็บ");
@@ -77,12 +78,13 @@ for (const p of SEMET_PAGES) {
     const where = [...html.matchAll(new RegExp(`.{0,40}(${hitsCode.join("|")}).{0,20}`, "g"))].slice(0, 2).map((m) => m[0]);
     bad(`คำต้องห้ามในโค้ดของหน้า: ${hitsCode.join(", ")} เช่น ${JSON.stringify(where)}`);
   } else ok("ไม่มีคำต้องห้ามในโค้ดทั้งหน้า");
-  // view-source ตามคำสั่งงาน 29 พ.ย.: ทั้งหน้าไม่มี noindex พัทยาใต้ เนินพลับหวาน 1,500
-  const VS = ["noindex", "พัทยาใต้", "เนินพลับหวาน", "1,500"];
+  // view-source ตามคำสั่งงาน 29 พ.ย.: ทั้งหน้าไม่มี noindex พัทยาใต้ เนินพลับหวาน และตัวเลขโปรหลอมทอง
+  // (ตอนสั่งงานโปรคือ 1,500 · 8 ธ.ค. 2569 พี่สั่งเปลี่ยนเป็น 1,000 → ดึงตัวเลขปัจจุบันจาก data/meltBonus.js)
+  const VS = ["noindex", "พัทยาใต้", "เนินพลับหวาน", MELT_BONUS];
   const vsHits = VS.map((w) => [w, html.split(w).length - 1]).filter(([, c]) => c);
   vsHits.length
     ? bad(`view-source มี ${vsHits.map(([w, c]) => `${w} ${c} ครั้ง`).join(" · ")}`)
-    : ok("view-source ทั้งหน้า ไม่มี noindex พัทยาใต้ เนินพลับหวาน 1,500");
+    : ok(`view-source ทั้งหน้า ไม่มี noindex พัทยาใต้ เนินพลับหวาน ${MELT_BONUS}`);
   // JSON-LD ทั้งหน้า: มีร้านเดียวคือสาขา 3 · ค่าตรงคำสั่งงาน · ไม่มีคำว่าพัทยา
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .map((m) => { try { return JSON.parse(m[1]); } catch { bad("มี JSON-LD ที่อ่านไม่ได้"); return null; } })

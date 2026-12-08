@@ -103,7 +103,7 @@ export default function RootLayout({ children, schema }) {
       <head>
         {/* Schema Markup for Google — ชุดใหญ่จาก app/@schema/default.js (4 หน้าสาขา 3 /semet-chonburi ไม่ใส่: app/@schema/semet-chonburi/)
             ⚠️ อย่าเขียน {schema ?? <ชุดใหญ่ />}: หน้า 404 ไม่มีช่องนี้ และ Next.js ฝังหน้า 404 ไว้ในข้อมูลซ่อน (self.__next_f) ของทุกหน้า
-            ถ้าใส่ชุดใหญ่ให้ 404 → 4 หน้าสาขา 3 จะมีข้อมูลพัทยาใต้ เนินพลับหวาน 1,500 กลับมาใน view-source (ทดสอบแล้ว 29 พ.ย. 2569)
+            ถ้าใส่ชุดใหญ่ให้ 404 → 4 หน้าสาขา 3 จะมีข้อมูลพัทยาใต้ เนินพลับหวาน และตัวเลขโปรหลอมทอง กลับมาใน view-source (ทดสอบแล้ว 29 พ.ย. 2569)
             หน้า 404 จึงไม่มี JSON-LD ชุดใหญ่ ซึ่งไม่มีผล เพราะ Google ไม่เก็บหน้า 404 */}
         {schema}
         <noscript
