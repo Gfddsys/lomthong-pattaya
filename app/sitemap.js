@@ -155,6 +155,6 @@ export default function sitemap() {
       : []),
     // นโยบายความเป็นส่วนตัว (เปิดให้ Google เก็บอยู่แล้ว · คำสั่งงาน SEO ข้อ 6 · 3 ธ.ค. 2569)
     // หน้า /reviews* ไม่ใส่: ตั้งใจ noindex เพราะเป็นหน้า QR ให้ลูกค้าในร้านกดรีวิว (app/reviews/layout.js)
-    { url: `${baseUrl}/privacy`, lastModified: new Date("2026-11-29"), changeFrequency: "yearly", priority: 0.2 },
+    { url: `${baseUrl}/privacy`, lastModified: new Date("2026-12-09"), changeFrequency: "yearly", priority: 0.2 },
   ];
 }

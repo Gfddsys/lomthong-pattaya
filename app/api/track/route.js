@@ -14,7 +14,8 @@ export async function POST(request) {
     if (body.type === 'ping') return new Response(null, { status: (await pingStore()) ? 204 : 503 });
     if (!TYPES.has(body.type)) return new Response(null, { status: 400 });
     const page = clean(body.page, 120).startsWith('/') ? clean(body.page, 120) : '/';
-    await addClick([body.type, page, clean(body.place, 40), clean(body.label, 60)].join('|'));
+    // ช่องที่ 5 = แหล่งที่มา (เริ่มเก็บตามคำสั่งงาน SEO รอบ 2 ข้อ 9) · ว่าง = ไม่ทราบ · ยอดก่อนหน้านั้นมีแค่ 4 ช่อง
+    await addClick([body.type, page, clean(body.place, 40), clean(body.label, 60), clean(body.src, 40)].join('|'));
     return new Response(null, { status: 204 });
   } catch {
     return new Response(null, { status: 400 });
