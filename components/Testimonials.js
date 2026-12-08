@@ -7,7 +7,9 @@ import BranchRatings from './BranchRatings';
 
 /* โลโก้ Google 4 สี เพื่อสื่อว่าเป็นรีวิวจริงบน Google
    ใช้ไฟล์ /images/google-g.svg ไฟล์เดียว (เบราว์เซอร์โหลดครั้งเดียว) — เดิมเป็น SVG ฝังซ้ำในทุกการ์ด ~50 ชุด
-   ทำให้หน้าแรกหนักขึ้น ~37KB ใน HTML และอีกเท่าตัวในข้อมูลที่ React ส่งไปฝั่งเบราว์เซอร์ */
+   ทำให้หน้าแรกหนักขึ้น ~37KB ใน HTML และอีกเท่าตัวในข้อมูลที่ React ส่งไปฝั่งเบราว์เซอร์
+   ตอนนี้ใช้แท็กนี้แค่ป้ายหัวส่วนกับปุ่มท้ายส่วน · ไอคอนในการ์ดรีวิวแต่ละใบมาจาก CSS (.review-slide .testimonial-source::before)
+   ไฟล์เดียวกัน หน้าตาเหมือนเดิม ไม่มีแท็ก img ในการ์ด (คำสั่งงาน SEO รอบ 2 ข้อ 7 · 9 ธ.ค. 2569) */
 const GoogleG = ({ size = 18 }) => (
   // eslint-disable-next-line @next/next/no-img-element -- ไอคอน SVG เล็ก next/image ไม่ช่วยอะไร
   <img src="/images/google-g.svg" width={size} height={size} alt="" aria-hidden="true" loading="lazy" style={{ display: 'block' }} />
@@ -71,14 +73,13 @@ export default function Testimonials() {
                   <div className="testimonial-head-info">
                     <div className="testimonial-author-name">{r.name}</div>
                     <div className="testimonial-source">
-                      <GoogleG size={14} /> รีวิวบน Google · {b.shortName}
+                      รีวิวบน Google · {b.shortName}
                     </div>
                   </div>
                 </div>
+                {/* ดาว 5 ดวงในแท็กเดียว (เดิม 5 แท็กต่อการ์ด) ระยะห่างเท่าเดิมด้วย letter-spacing ใน globals.css · ข้อ 7 รอบ 2 */}
                 <div className="testimonial-stars" aria-label="5 ดาว">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <span key={i} className="testimonial-star" aria-hidden="true">★</span>
-                  ))}
+                  <span className="testimonial-star" aria-hidden="true">★★★★★</span>
                 </div>
                 <p className="review-slide-text">{r.text}</p>
                 <span className="testimonial-verified">✔ ยืนยันจาก Google</span>

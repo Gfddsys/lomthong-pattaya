@@ -3789,6 +3789,10 @@ a.short-card-frame {
 .review-slide .testimonial-verified { margin-top: 0.2rem; }
 @media (max-width: 600px) { .review-slide { width: 270px; margin-right: var(--space-md); } }
 .review-slide .testimonial-head, .review-slide .testimonial-stars { margin: 0; }
+/* ดาว 5 ดวงอยู่ในแท็กเดียว: letter-spacing 2px = ระยะ gap 2px ของ .testimonial-stars ตอนแยก 5 แท็ก
+   ไอคอน G ของ Google ในการ์ดมาจาก CSS แทนแท็ก img (ไฟล์เดียวกัน ขนาด 14px เท่าเดิม) · คำสั่งงาน SEO รอบ 2 ข้อ 7 · 9 ธ.ค. 2569 */
+.review-slide .testimonial-star { letter-spacing: 2px; }
+.review-slide .testimonial-source::before { content: ""; flex: none; width: 14px; height: 14px; background: url(/images/google-g.svg) center / 14px 14px no-repeat; }
 
 /* ---------- ดาว + จำนวนรีวิวแต่ละสาขา (components/BranchRatings.js) ---------- */
 .branch-ratings {
