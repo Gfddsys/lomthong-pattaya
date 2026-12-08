@@ -248,7 +248,7 @@ export default async function EnBranchPage({ params }) {
           <span>🕐 Open daily</span>
           <span>🛂 Bring your passport</span>
           <span>
-            <Link href={`/branch/${b.slug}`} hrefLang="th" lang="th" style={{ textDecoration: "underline" }}>
+            <Link href={`/branch/${b.slug}`} hrefLang="th" lang="th" className="lang-switch-link" style={{ textDecoration: "underline" }}>
               อ่านหน้านี้เป็นภาษาไทย
             </Link>
           </span>

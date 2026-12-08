@@ -191,6 +191,22 @@ export default async function BranchPage({ params }) {
           <span>📍 {b.shortName}</span>
           <span>{reviewCount(b.slug) > 0 ? `⭐ Google รีวิว ${reviewCount(b.slug)}` : "✨ สาขาใหม่"}</span>
           <span>🕐 {hoursShort(b)}</span>
+          {/* ลิงก์หน้าอังกฤษของสาขานี้ (8 ธ.ค. 2569 · พี่สั่ง): ลูกค้าต่างชาติที่กดเว็บไซต์จากหมุด Google มาลงหน้านี้
+              เดิมมีแค่แท็กคู่ภาษาให้ Google · prefetch ปิด ไม่ให้ลูกค้าไทยโหลดหน้าอังกฤษล่วงหน้าเปลืองเน็ต */}
+          {EN_FOR_TH[`/branch/${b.slug}`] && (
+            <span>
+              <Link
+                href={EN_FOR_TH[`/branch/${b.slug}`]}
+                hrefLang="en"
+                lang="en"
+                prefetch={false}
+                className="lang-switch-link"
+                style={{ textDecoration: "underline" }}
+              >
+                🌐 Read this page in English
+              </Link>
+            </span>
+          )}
         </div>
       </header>
 

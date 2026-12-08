@@ -4336,4 +4336,9 @@ html[data-anim-wait] .footer {
   .footer-contact-list a,
   .footer-area a { display: inline-flex; align-items: center; min-height: 40px; }
   .footer-area a { min-width: 40px; justify-content: center; }
+  /* ลิงก์สลับภาษาใต้หัวข้อหน้าสาขา (หน้าไทย "Read this page in English" ↔ หน้าอังกฤษ "อ่านหน้านี้เป็นภาษาไทย" · 8 ธ.ค. 2569) */
+  .lang-switch-link { display: inline-flex; align-items: center; min-height: 40px; }
+  /* หัวเว็บหน้าอังกฤษ (8 ธ.ค. 2569): ลิงก์ "ภาษาไทย" เดิมสูง 24px · โลโก้จอ 320 เหลือ 29px */
+  .en-header-lang { display: inline-flex; align-items: center; min-height: 40px; }
+  .en-header-brand { min-height: 40px; }
 }

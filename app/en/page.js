@@ -294,7 +294,8 @@ export default function SellGoldPattayaEn() {
         <p>Both shops are open every day, including weekends and public holidays: Noen Plap Wan from 10:00 to 20:00, South Pattaya from 10:00 to 20:00 on weekdays and 10:00 to 19:00 on Saturday and Sunday. No appointment needed.</p>
         <div className="en-branches">
           {BRANCHES.map((b) => (
-            <div key={b.slug} className="en-branch">
+            // ชื่อส่วนตัวนับคลิกต่อสาขา (8 ธ.ค. 2569 · พี่สั่ง): เดิมปุ่ม Get directions 2 สาขานับเป็น "เนื้อหา" ชื่อปุ่มเหมือนกัน แยกสาขาไม่ได้
+            <div key={b.slug} className="en-branch" data-track={`EN: ${b.shortName}`}>
               <h3>{b.nameEn}</h3>
               <p>{b.addressEn}</p>
               <p className="en-branch-thai" lang="th">{b.address}</p>

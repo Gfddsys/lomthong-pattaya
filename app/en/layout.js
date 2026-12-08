@@ -26,7 +26,8 @@ export default function EnLayout({ children }) {
             />
             <span>Hengsiri</span>
           </Link>
-          <nav className="en-header-actions" aria-label="Main">
+          {/* ชื่อส่วนตัวนับคลิก (8 ธ.ค. 2569 · พี่สั่ง): เดิมปุ่ม Call หัวหน้าอังกฤษนับเป็น "เนื้อหา" แยกไม่ออกว่ากดจากหัวเว็บ */}
+          <nav className="en-header-actions" aria-label="Main" data-track="EN: เมนูด้านบน">
             <a href={CONTACT.phoneHref} className="btn btn-primary en-header-call">
               Call {CONTACT.phoneDisplay}
             </a>
