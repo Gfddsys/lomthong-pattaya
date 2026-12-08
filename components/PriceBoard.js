@@ -10,8 +10,10 @@ import { MELT_BONUS } from '@/data/meltBonus';
    ============================================
    - ภาพพื้น: public/images/price-board/gold.webp, silver.webp (1200×1118 ทั้งคู่ ขอบโปร่งใส)
      ช่องว่างในภาพคือที่วางตัวเลข ตำแหน่งเป็น % ของภาพ (วัดจากภาพจริง)
+     แถบขาวของวันที่ (pill) ในภาพยาวถึงราว 83-85% ของความกว้าง ช่องจึงกว้างถึง 82% (วัด 9 ธ.ค. 2569)
    - ข้อมูล: /api/gold-price (lib/goldPrice.js) ดึงใหม่ทุก 5 นาที
    - ตัวอักษรใช้หน่วย cqw (ขนาดตามความกว้างกล่อง) → ภาพย่อขยายแล้วตัวเลขยังพอดีช่อง
+     ข้อความเล็ก (วันที่ คำกำกับ แถบล่าง) ไม่ต่ำกว่า 12px ให้อ่านได้บนมือถือ · ป้ายเล็กสุดที่ใช้จริง 296px (หน้าราคาทองวันนี้ จอ 360) ข้อความยังอยู่ในช่อง
    - กระพริบ: ลูกศรขึ้น/ลง + จุด LIVE กระพริบตลอด · ตัวเลขที่เปลี่ยนจะวาบ 1 ครั้งตอนอัปเดต
      (ไม่ปิดตาม prefers-reduced-motion — เจ้าของร้านตั้งใจให้เห็นเคลื่อนไหว)
 */
@@ -24,7 +26,7 @@ const BOARDS = {
     ratio: '1200 / 1118',
     alt: 'ราคาทองวันนี้ ทองคำแท่ง 96.5% รับซื้อ ขายออก',
     slots: {
-      pill: [36, 8.9, 41, 7.3],
+      pill: [36, 8.9, 46, 7.3],
       chg: [50.4, 21.5, 22.9, 12.5],
       buy: [2.3, 49, 44.9, 20.4],
       sell: [50.4, 49, 44.9, 20.4],
@@ -36,7 +38,7 @@ const BOARDS = {
     ratio: '1200 / 1118',
     alt: 'ราคาแท่งเงิน 99.99% 1 กิโลกรัม รับซื้อ ขายออก',
     slots: {
-      pill: [35.8, 8.7, 40, 8],
+      pill: [35.8, 8.7, 46, 8],
       chg: [47.5, 25.5, 25.4, 13.9],
       strip: [29.2, 45.6, 52, 8.5],
       buy: [3.5, 66.3, 44.9, 20.4],
@@ -117,7 +119,7 @@ function Board({ kind, data, waiting }) {
           <span className="pb-arrow" aria-hidden="true">{diff.dir === 'down' ? '▼' : diff.dir === 'up' ? '▲' : '●'}</span>
           <Flash value={diff.text} />
         </span>
-        <span className="pb-chg-label">{isGold ? 'เทียบราคาเปิด (บาท)' : 'ราคาโลก ($/oz)'}</span>
+        <span className="pb-chg-label">{isGold ? 'เทียบราคาเปิด' : 'ราคาโลก $/oz'}</span>
       </div>
 
       <div className="pb-slot pb-price pb-price--buy" style={slotStyle(b.slots.buy)}>
@@ -228,16 +230,16 @@ export default function PriceBoard({ initialData = null }) {
         .pb-slot { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.1; font-family: var(--font-family, 'Prompt', sans-serif); }
 
         /* วันที่-เวลา ในแถบขาวด้านบน */
-        .pb-pill { gap: 2cqw; color: #3a1d14; font-weight: 700; font-size: 3.4cqw; padding-left: 1.5cqw; justify-content: flex-start; white-space: nowrap; }
+        .pb-pill { gap: 1.2cqw; color: #3a1d14; font-weight: 700; font-size: max(12px, 3.4cqw); padding-left: 1cqw; justify-content: flex-start; white-space: nowrap; }
         .pb-board--silver .pb-pill { color: #1d2a4a; }
         .pb-pill-time { color: #b0121b; }
         .pb-board--silver .pb-pill-time { color: #1f4fa8; }
         .pb-live { width: 1.8cqw; height: 1.8cqw; border-radius: 50%; background: #e11d2a; flex-shrink: 0; animation: pb-blink 1.2s steps(2, start) infinite; box-shadow: 0 0 0 0.5cqw rgba(225,29,42,0.18); }
 
         /* ขึ้น/ลง เทียบราคาเปิด */
-        .pb-chg { flex-direction: column; gap: 0.6cqw; color: #fff; }
-        .pb-chg-main { display: inline-flex; align-items: center; gap: 1.4cqw; font-size: 6.4cqw; font-weight: 800; }
-        .pb-chg-label { font-size: 2.1cqw; opacity: 0.85; font-weight: 500; }
+        .pb-chg { flex-direction: column; gap: 0.3cqw; color: #fff; }
+        .pb-chg-main { display: inline-flex; align-items: center; gap: 1.4cqw; font-size: 5.6cqw; font-weight: 800; }
+        .pb-chg-label { font-size: max(12px, 2.1cqw); opacity: 0.85; font-weight: 500; white-space: nowrap; letter-spacing: -0.02em; }
         .pb-chg.is-up .pb-chg-main { color: #3ee07f; }
         .pb-chg.is-down .pb-chg-main { color: #ff5a5a; }
         .pb-chg.is-flat .pb-chg-main { color: #f3d27a; }
@@ -249,11 +251,11 @@ export default function PriceBoard({ initialData = null }) {
         .pb-price--sell { color: #c4121f; }
 
         /* แถบล่าง */
-        .pb-strip { justify-content: space-between; gap: 2cqw; padding: 0 2.5cqw; color: #fff; font-size: 2.6cqw; }
-        .pb-strip-label { text-align: left; opacity: 0.9; line-height: 1.25; }
-        .pb-strip-vals { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4cqw; font-size: 3cqw; }
+        .pb-strip { justify-content: space-between; gap: 1.2cqw; padding: 0 1.6cqw; color: #fff; font-size: max(12px, 2.6cqw); }
+        .pb-strip-label { text-align: left; opacity: 0.9; line-height: 1.25; white-space: nowrap; }
+        .pb-strip-vals { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4cqw; font-size: max(12px, 3cqw); }
         .pb-strip-vals b, .pb-strip-big { color: #ffd76a; font-weight: 800; }
-        .pb-strip-big { font-size: 5cqw; }
+        .pb-strip-big { font-size: 4.6cqw; }
         .pb-board--silver .pb-strip-big { color: #cfe3ff; }
 
         .pb-flash { display: inline-block; }
