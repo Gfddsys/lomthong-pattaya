@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           </Link>
           {" · "}
           <Link href={TAI_BASE} className={s.textLink}>
-            หลอมทองพัทยา สาขาพัทยาใต้
+            เฮงศิริ สาขาพัทยาใต้
           </Link>
         </div>
       </header>
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
 
           <h2 className={s.h2}>3. Google tag และคุกกี้ (เฉพาะหน้าโฆษณาของสาขา)</h2>
           <p className={s.p}>
-            หน้าเฮงศิริ สาขา 3 และหน้าหลอมทองพัทยา สาขาพัทยาใต้ ที่ใช้กับโฆษณา อาจใช้ Google tag เพื่อวัดผลโฆษณา เช่น นับว่ามีคนกดโทร กด LINE หรือกดนำทางหลังจากเห็นโฆษณา
+            หน้าเฮงศิริ สาขา 3 และหน้าเฮงศิริ สาขาพัทยาใต้ ที่ใช้กับโฆษณา อาจใช้ Google tag เพื่อวัดผลโฆษณา เช่น นับว่ามีคนกดโทร กด LINE หรือกดนำทางหลังจากเห็นโฆษณา
             เมื่อเปิดใช้ หน้าจะมีแถบให้คุณเลือก ถ้าเลือก &quot;ไม่ยอมรับ&quot; หน้าจะไม่เปิดคุกกี้โฆษณา
             อ่านวิธีที่ Google ใช้ข้อมูลได้ที่{" "}
             <a href="https://policies.google.com/technologies/partner-sites?hl=th" className={s.textLink} target="_blank" rel="noopener noreferrer">

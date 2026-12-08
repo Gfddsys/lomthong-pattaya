@@ -6,9 +6,9 @@ import s from "@/components/semet/semet.module.css";
 
 // หน้านี้ไม่มีโปรหลอมทอง (พี่เลือก 29 พ.ย. 2569: โปรอยู่หน้าแรกกับหน้าทองเท่านั้น)
 const PATH = `${TAI_BASE}/contact`;
-const TITLE = "ติดต่อ หลอมทองพัทยา สาขาพัทยาใต้ · โทร LINE นำทาง";
+const TITLE = "ติดต่อ เฮงศิริ สาขาพัทยาใต้ · โทร LINE นำทาง";
 const DESCRIPTION =
-  "ติดต่อหลอมทองพัทยา สาขาพัทยาใต้ โทร 092-883-9799 แชท LINE หรือกดนำทางด้วย Google Maps ที่อยู่ 225/136 ถ. พัทยาใต้ เมืองพัทยา อำเภอบางละมุง ชลบุรี 20150 เปิดทุกวัน จ.–ศ. 10:00–20:00 น. ส.–อา. 10:00–19:00 น.";
+  "ติดต่อเฮงศิริ สาขาพัทยาใต้ โทร 092-883-9799 แชท LINE หรือกดนำทางด้วย Google Maps ที่อยู่ 225/136 ถ. พัทยาใต้ เมืองพัทยา อำเภอบางละมุง ชลบุรี 20150 เปิดทุกวัน จ.–ศ. 10:00–20:00 น. ส.–อา. 10:00–19:00 น.";
 
 export const metadata = semetMetadata({ path: PATH, title: TITLE, description: DESCRIPTION, site: TAI_SITE });
 
@@ -18,7 +18,7 @@ export default function PattayaTaiContact() {
       <JsonLd data={pageJsonLd({ siteUrl: SITE_URL, path: PATH, title: TITLE, description: DESCRIPTION, site: TAI_SITE })} />
 
       <section className={s.hero}>
-        <h1 className={s.h1}>ติดต่อ หลอมทองพัทยา สาขาพัทยาใต้</h1>
+        <h1 className={s.h1}>ติดต่อ เฮงศิริ สาขาพัทยาใต้</h1>
         <p className={s.lead}>โทร แชท LINE หรือกดนำทางมาที่ร้านได้ในคลิกเดียว {TAI.hours}</p>
         <Facts site={TAI_SITE} />
       </section>
@@ -68,7 +68,7 @@ export default function PattayaTaiContact() {
       <section className={s.section}>
         <h2 className={s.h2}>แผนที่ร้าน</h2>
         <div className={s.mapBox}>
-          <MapEmbed src={TAI.mapEmbedUrl} title="แผนที่หลอมทองพัทยา สาขาพัทยาใต้" />
+          <MapEmbed src={TAI.mapEmbedUrl} title="แผนที่เฮงศิริ สาขาพัทยาใต้" />
         </div>
         <p className={s.p}>
           <a href={TAI.mapsUrl} target="_blank" rel="noopener noreferrer" className={s.textLink}>

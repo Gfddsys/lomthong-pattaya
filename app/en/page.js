@@ -129,7 +129,7 @@ export default function SellGoldPattayaEn() {
       <div className="blog-article-hero-image">
         <Image
           src={COVER_IMAGE}
-          alt="Sell gold in Pattaya at Lomthong Pattaya gold buyer"
+          alt="Sell gold in Pattaya at Hengsiri gold buyer"
           width={800}
           height={450}
           priority

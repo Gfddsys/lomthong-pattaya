@@ -17,8 +17,8 @@ import { BigButtons, Facts, JsonLd, MeltPromo, OtherPages, Photo, pageJsonLd, se
 import s from "@/components/semet/semet.module.css";
 
 const PATH = TAI_BASE;
-const TITLE = "หลอมทองพัทยา สาขาพัทยาใต้ รับหลอมทอง รับซื้อทอง นาฬิกา";
-const DESCRIPTION = `${MELT_BONUS_LINE} · หลอมทองพัทยา สาขาพัทยาใต้ รับซื้อทองเก่า ทองหัก ทองเค เงิน เครื่องประดับ รับซื้อนาฬิกาทุกยี่ห้อ ของแบรนด์เนม ตรวจเปอร์เซ็นต์ทองฟรี จ่ายเงินสดทันที โทร 092-883-9799`;
+const TITLE = "เฮงศิริ สาขาพัทยาใต้ รับหลอมทอง รับซื้อทอง นาฬิกา";
+const DESCRIPTION = `${MELT_BONUS_LINE} · เฮงศิริ สาขาพัทยาใต้ รับซื้อทองเก่า ทองหัก ทองเค เงิน เครื่องประดับ รับซื้อนาฬิกาทุกยี่ห้อ ของแบรนด์เนม ตรวจเปอร์เซ็นต์ทองฟรี จ่ายเงินสดทันที โทร 092-883-9799`;
 
 export const metadata = semetMetadata({ path: PATH, title: TITLE, description: DESCRIPTION, site: TAI_SITE });
 
@@ -28,7 +28,15 @@ export default function PattayaTaiHome() {
       <JsonLd data={pageJsonLd({ siteUrl: SITE_URL, path: PATH, title: TITLE, description: DESCRIPTION, faq: TAI_FAQ, site: TAI_SITE })} />
 
       <section className={s.hero}>
-        <h1 className={s.h1}>{TITLE}</h1>
+        {/* 8 ธ.ค. 2569: ข้อความเท่ากับ TITLE แต่ตัดบรรทัดเฉพาะตรงช่องว่าง (ชื่อร้านสั้นลงแล้วบนจอ 375px เคยขาดเป็น "รับหลอม / ทอง") */}
+        <h1 className={s.h1}>
+          {TITLE.split(" ").map((w, i) => (
+            <span key={i}>
+              {i > 0 && " "}
+              <span style={{ whiteSpace: "nowrap" }}>{w}</span>
+            </span>
+          ))}
+        </h1>
         <p className={s.lead}>
           รับซื้อทองเก่า ทองหัก ทองรูปพรรณ เศษทอง ทองเค เงิน เครื่องประดับ เพชร พลอย ของแบรนด์เนม
           และรับซื้อนาฬิกาทุกยี่ห้อ มือสอง ทุกรุ่น ทุกสภาพ ตรวจเปอร์เซ็นต์ทองฟรีด้วยเครื่อง XRF ให้ราคาสูง จ่ายเงินสดทันที
@@ -41,9 +49,9 @@ export default function PattayaTaiHome() {
       <Photo photo={TAI_PHOTOS.storefront} />
 
       <section className={s.section}>
-        <h2 className={s.h2}>รู้จักหลอมทองพัทยา สาขาพัทยาใต้</h2>
+        <h2 className={s.h2}>รู้จักเฮงศิริ สาขาพัทยาใต้</h2>
         <p className={s.p}>
-          หลอมทองพัทยา สาขาพัทยาใต้ อยู่บนถนนพัทยาใต้ ใกล้บิ๊กซี เพลส พัทยาใต้ หน้าร้านมีป้าย หลอมทองพัทยา และ เฮงศิริ สาขา 1
+          เฮงศิริ สาขาพัทยาใต้ อยู่บนถนนพัทยาใต้ ใกล้บิ๊กซี เพลส พัทยาใต้ หน้าร้านมีป้าย หลอมทองพัทยา และ เฮงศิริ สาขา 1
           เปิดทุกวัน วันจันทร์–ศุกร์ 10:00–20:00 น. วันเสาร์–อาทิตย์ 10:00–19:00 น. ไม่ต้องจองคิว
         </p>
         <p className={s.p}>
@@ -96,7 +104,7 @@ export default function PattayaTaiHome() {
         <h2 className={s.h2}>แผนที่และการเดินทาง</h2>
         <p className={s.p}>{TAI.address}</p>
         <div className={s.mapBox}>
-          <MapEmbed src={TAI.mapEmbedUrl} title="แผนที่หลอมทองพัทยา สาขาพัทยาใต้" />
+          <MapEmbed src={TAI.mapEmbedUrl} title="แผนที่เฮงศิริ สาขาพัทยาใต้" />
         </div>
         <p className={s.p}>
           <a href={TAI.directionsUrl} target="_blank" rel="noopener noreferrer" className={s.textLink} data-ads="directions" data-track="พัทยาใต้ แผนที่">

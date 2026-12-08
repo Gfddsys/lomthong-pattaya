@@ -93,7 +93,7 @@ export default function WhyUs() {
               <div key={index} className="photo-grid-tile">
                 <Image
                   src={src}
-                  alt={PHOTO_ALTS[src.split('/').pop()] || `เครื่องมือตรวจสอบทองคำที่ร้านหลอมทองพัทยา ${index + 1}`}
+                  alt={PHOTO_ALTS[src.split('/').pop()] || `เครื่องมือตรวจสอบทองคำที่ร้านเฮงศิริ ${index + 1}`}
                   fill
                   sizes="(max-width: 768px) 50vw, 25vw"
                   style={{ objectFit: 'cover' }}

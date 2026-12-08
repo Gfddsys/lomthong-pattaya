@@ -1,6 +1,6 @@
 /* ชิ้นส่วนที่ใช้ร่วมกันในหน้าโฆษณาของสาขา (server components ทั้งหมด ไม่เพิ่ม JS ฝั่งเครื่องลูกค้า)
    - 4 หน้าเฮงศิริ สาขา 3 (/semet-chonburi) ไม่ส่ง site → ใช้ค่าเริ่มต้น SEMET_SITE (หน้าออกมาเหมือนเดิมทุกตัวอักษร)
-   - 4 หน้าหลอมทองพัทยา สาขาพัทยาใต้ (/pattaya-tai, 29 พ.ย. 2569) ส่ง site={TAI_SITE} (data/pattayaTaiAds.js)
+   - 4 หน้าเฮงศิริ สาขาพัทยาใต้ (/pattaya-tai, 29 พ.ย. 2569) ส่ง site={TAI_SITE} (data/pattayaTaiAds.js)
    ปุ่มโทร / LINE / นำทาง มี data-ads (ให้ AdsTag ยิง conversion) และ data-track (ให้ตัวนับคลิกของเว็บบอกตำแหน่ง) */
 import Link from "next/link";
 import Image from "next/image";

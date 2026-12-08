@@ -24,7 +24,7 @@ export default function Hero() {
       <div className="hero-bg">
         <Image
           src={heroSrc}
-          alt="หลอมทองพัทยา รับหลอมทอง รับซื้อทอง พัทยา"
+          alt="เฮงศิริ รับหลอมทอง รับซื้อทอง พัทยา"
           fill={true}
           style={{ objectFit: 'cover' }}
           priority

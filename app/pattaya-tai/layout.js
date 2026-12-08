@@ -7,7 +7,7 @@ import AdsTag from "@/components/semet/AdsTag";
 import { ActionBar } from "@/components/semet/parts";
 import s from "@/components/semet/semet.module.css";
 
-/* หลอมทองพัทยา สาขาพัทยาใต้ — หน้าปลายทางของโฆษณา Google Ads (พี่สั่ง 29 พ.ย. 2569 "ทำของสาขาพัทยาใต้ต่อด้วย")
+/* เฮงศิริ สาขาพัทยาใต้ — หน้าปลายทางของโฆษณา Google Ads (พี่สั่ง 29 พ.ย. 2569 "ทำของสาขาพัทยาใต้ต่อด้วย")
    หน้าตาและชิ้นส่วนชุดเดียวกับหน้าเฮงศิริ สาขา 3 (app/semet-chonburi/) · ใช้หัวเว็บ/ท้ายเว็บของตัวเอง ไม่ใช้ Navbar/Footer ของเว็บหลัก
    เพราะท้ายเว็บหลักมีลิงก์บริการที่ใช้คำต้องห้ามของโฆษณา · ไม่แตะหน้าเดิมของเว็บ */
 export const metadata = {

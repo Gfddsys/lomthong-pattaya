@@ -14,16 +14,16 @@ export default function EnLayout({ children }) {
     <div lang="en">
       <header className="en-header">
         <div className="container en-header-inner">
-          <Link href="/en" className="en-header-brand" aria-label="Lomthong Pattaya, English home">
+          <Link href="/en" className="en-header-brand" aria-label="Hengsiri, English home">
             <Image
               src="/images/uploads/logo/logo-nav.png"
-              alt="Lomthong Pattaya logo"
+              alt="Hengsiri logo"
               width={40}
               height={40}
               priority
               style={{ borderRadius: "8px" }}
             />
-            <span>Lomthong Pattaya</span>
+            <span>Hengsiri</span>
           </Link>
           <nav className="en-header-actions" aria-label="Main">
             <a href={CONTACT.phoneHref} className="btn btn-primary en-header-call">
@@ -42,7 +42,7 @@ export default function EnLayout({ children }) {
         <div className="container">
           <div className="en-footer-grid">
             <div>
-              <p className="footer-title">Lomthong Pattaya (Heng Siri)</p>
+              <p className="footer-title">Hengsiri (Lomthong Pattaya)</p>
               <p className="footer-brand-desc">
                 Gold buyer and gold melting shop in Pattaya. Free XRF purity testing in front of you,
                 prices based on the Thai Gold Traders Association daily rate, cash paid on the spot.
@@ -84,7 +84,7 @@ export default function EnLayout({ children }) {
             </div>
           </div>
           <div className="footer-bottom">
-            <p>© {new Date().getFullYear()} Lomthong Pattaya</p>
+            <p>© {new Date().getFullYear()} Hengsiri</p>
           </div>
         </div>
       </footer>

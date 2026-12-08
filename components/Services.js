@@ -27,7 +27,7 @@ export default function Services() {
             บริการ<span className="gold">หลอมทอง</span>และรับซื้อทองครบวงจร
           </h2>
           <p className="section-subtitle">
-            หลอมทองพัทยา ให้บริการด้านทองคำอย่างครบวงจร ด้วยมาตรฐานและความซื่อสัตย์
+            เฮงศิริ ให้บริการด้านทองคำอย่างครบวงจร ด้วยมาตรฐานและความซื่อสัตย์
           </p>
           <div className="gold-divider" aria-hidden="true"></div>
         </header>
@@ -41,7 +41,7 @@ export default function Services() {
                 <div className="service-card-media">
                   <Image
                     src={imgSrc}
-                    alt={`${service.title} - หลอมทองพัทยา`}
+                    alt={`${service.title} - เฮงศิริ`}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
                     style={{ objectFit: 'cover', objectPosition: service.imagePosition || 'center' }}
