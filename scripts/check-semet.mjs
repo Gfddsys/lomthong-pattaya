@@ -2,7 +2,8 @@
 // ใช้: node scripts/check-semet.mjs [baseUrl]   (ค่าเริ่ม http://localhost:3003 · หลังขึ้นเว็บใช้ https://www.xn--72c5ab1amkp1ctc0co.com)
 // เช็ก: สถานะ 200 ไม่เด้ง · คำต้องห้าม (ข้อความที่เห็น และในโค้ดทั้งหน้า) · ข้อความที่ต้องตรงกับโฆษณา · ชื่อ/ที่อยู่/เวลา/เบอร์ตรงกันทุกหน้า
 //       title/description มี "เสม็ด ชลบุรี" · canonical · robots · ปุ่มโทร/LINE/นำทาง · ไม่มีลิงก์ไปหน้าบริการที่ใช้คำต้องห้าม · กรอบ [รอยืนยัน] ที่ค้าง
-import { SEMET, SEMET_AD_PHRASES, SEMET_BANNED, SEMET_PAGES, SEMET_SHARE } from "../data/semetChonburi.js";
+//       8 ธ.ค. 2569 (คำสั่งงาน SEO รอบ 2 ข้อ 5 พี่เลือกแบบ ข): ถ้าตั้ง SEMET_FLAGS.canonical → canonical ต้องชี้หน้านั้น · ไม่อยู่ใน sitemap · หน้านั้นเปิดได้และไม่ noindex
+import { SEMET, SEMET_AD_PHRASES, SEMET_BANNED, SEMET_FLAGS, SEMET_PAGES, SEMET_SHARE } from "../data/semetChonburi.js";
 import { MELT_BONUS } from "../data/meltBonus.js";
 
 const base = (process.argv[2] || "http://localhost:3003").replace(/\/$/, "");
@@ -46,10 +47,16 @@ for (const p of SEMET_PAGES) {
   /เสม็ด ชลบุรี/.test(title) ? ok(`title: ${title}`) : bad(`title ไม่มี "เสม็ด ชลบุรี": ${title}`);
   /เสม็ด ชลบุรี/.test(desc) ? ok(`description มีเสม็ด ชลบุรี (${desc.length} ตัวอักษร)`) : bad("description ไม่มี เสม็ด ชลบุรี");
   const canonical = (html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/) || [])[1] || "";
-  canonical.endsWith(p.href) ? ok(`canonical ${canonical}`) : bad(`canonical ผิด: ${canonical || "ไม่มี"}`);
+  // canonical = หน้าหลักที่ตั้งไว้ (SEMET_FLAGS.canonical) ถ้าไม่ได้ตั้ง = หน้าตัวเอง
+  const wantCanonical = SEMET_FLAGS.canonical || p.href;
+  canonical.endsWith(wantCanonical)
+    ? ok(`canonical ${canonical}`)
+    : bad(`canonical ผิด: ${canonical || "ไม่มี"} (ต้องลงท้าย ${wantCanonical})`);
   const robots = meta(html, "name", "robots");
   /noindex/i.test(robots) ? bad(`robots: ${robots}`) : ok(`robots: ${robots || "(ไม่มีแท็ก = index)"}`);
-  // meta สำหรับแชร์ (คำสั่งงาน 29 พ.ย.): title/description ตรงกับหน้า · og:url = canonical · รูปหน้าร้านสาขา 3 · ชื่อสาขา 3
+  // meta สำหรับแชร์ (คำสั่งงาน 29 พ.ย.): title/description ตรงกับหน้า · og:url = ที่อยู่หน้าตัวเอง · รูปหน้าร้านสาขา 3 · ชื่อสาขา 3
+  // (canonical ชี้หน้าหลักได้ แต่การ์ดแชร์ยังลิงก์หน้าตัวเองเสมอ)
+  const ownUrl = `${(canonical.match(/^https?:\/\/[^/]+/) || [""])[0]}${p.href}`;
   const og = (p) => meta(html, "property", p);
   const tw = (n) => meta(html, "name", n);
   for (const [k, got, want] of [
@@ -57,7 +64,7 @@ for (const p of SEMET_PAGES) {
     ["twitter:title", tw("twitter:title"), title],
     ["og:description", og("og:description"), desc],
     ["twitter:description", tw("twitter:description"), desc],
-    ["og:url", og("og:url"), canonical],
+    ["og:url", og("og:url"), ownUrl],
     ["og:site_name", og("og:site_name"), SEMET_SHARE.siteName],
     ["twitter:card", tw("twitter:card"), "summary_large_image"],
   ]) {
@@ -152,12 +159,32 @@ for (const ph of SEMET_AD_PHRASES) {
   pages.length ? ok(`${ph} → ${pages.join(" ")}`) : bad(`${ph} → ไม่พบในหน้าไหนเลย`);
 }
 
-// sitemap: ต้องมีทั้ง 4 หน้า (คำสั่งงาน 29 พ.ย.)
+// sitemap: คำสั่งงาน 29 พ.ย. ให้มีทั้ง 4 หน้า · ตั้งแต่ 8 ธ.ค. 2569 ชี้ canonical ไปหน้าหลัก → ต้องไม่มี 4 หน้านี้ แต่ต้องมีหน้าหลัก
 {
   const sm = await (await fetch(`${base}/sitemap.xml`)).text();
-  const miss = SEMET_PAGES.filter((p) => !sm.includes(`${p.href}</loc>`)).map((p) => p.href);
+  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/^https?:\/\/[^/]+/, "") || "/");
+  const inSitemap = SEMET_PAGES.filter((p) => locs.includes(p.href)).map((p) => p.href);
   console.log("\nsitemap.xml");
-  miss.length ? bad(`ไม่มีใน sitemap: ${miss.join(" ")}`) : ok("มีครบทั้ง 4 หน้า");
+  if (SEMET_FLAGS.canonical) {
+    inSitemap.length
+      ? bad(`ยังมีใน sitemap: ${inSitemap.join(" ")} (ชี้ canonical ไป ${SEMET_FLAGS.canonical} แล้ว ต้องไม่มี)`)
+      : ok(`ไม่มี 4 หน้านี้ (ชี้ canonical ไป ${SEMET_FLAGS.canonical})`);
+    locs.includes(SEMET_FLAGS.canonical) ? ok(`มีหน้าหลัก ${SEMET_FLAGS.canonical}`) : bad(`ไม่มีหน้าหลัก ${SEMET_FLAGS.canonical}`);
+  } else {
+    const miss = SEMET_PAGES.filter((p) => !locs.includes(p.href)).map((p) => p.href);
+    miss.length ? bad(`ไม่มีใน sitemap: ${miss.join(" ")}`) : ok("มีครบทั้ง 4 หน้า");
+  }
+}
+
+// หน้าหลักที่ 4 หน้าชี้ canonical ไปหา: ต้องเปิดได้ 200 · canonical ของหน้านั้นชี้ตัวเอง · ไม่ noindex (ไม่อย่างนั้น Google ไม่ใช้ canonical นี้)
+if (SEMET_FLAGS.canonical) {
+  const res = await fetch(base + SEMET_FLAGS.canonical, { redirect: "manual" });
+  const html = res.status === 200 ? await res.text() : "";
+  console.log(`\n${SEMET_FLAGS.canonical} (หน้าหลักที่ canonical ชี้ไป)  →  ${res.status}`);
+  res.status === 200 ? ok("เปิดได้") : bad(`สถานะ ${res.status}`);
+  const c = (html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/) || [])[1] || "";
+  c.endsWith(SEMET_FLAGS.canonical) ? ok(`canonical ชี้ตัวเอง ${c}`) : bad(`canonical ของหน้าหลักเป็น ${c || "ไม่มี"}`);
+  /noindex/i.test(meta(html, "name", "robots")) ? bad("หน้าหลักเป็น noindex") : ok("หน้าหลักไม่ noindex");
 }
 
 // URL ที่มี / ท้าย (แบบในคำสั่งงาน) — Next.js เด้งไปแบบไม่มี / → ในโฆษณาให้ใช้แบบไม่มี / ท้าย

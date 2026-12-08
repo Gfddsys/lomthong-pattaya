@@ -149,7 +149,8 @@ export default function sitemap() {
     ...servicePages,
     ...autoArticlePages,
     // หน้าเฮงศิริ สาขา 3 (หน้าโฆษณา Google Ads) — ใส่เมื่อพี่ให้ติดค้นหา (SEMET_FLAGS.indexable ใน data/semetChonburi.js)
-    ...(SEMET_FLAGS.indexable
+    // และไม่ได้ชี้ canonical ไปหน้าอื่น (SEMET_FLAGS.canonical = /branch/chonburi ตั้งแต่ 8 ธ.ค. 2569 → ไม่ใส่ 4 หน้านี้)
+    ...(SEMET_FLAGS.indexable && !SEMET_FLAGS.canonical
       ? SEMET_PAGES.map((p) => ({ url: `${baseUrl}${p.href}`, lastModified: new Date("2026-11-28"), changeFrequency: "monthly", priority: 0.6 }))
       : []),
     // นโยบายความเป็นส่วนตัว (เปิดให้ Google เก็บอยู่แล้ว · คำสั่งงาน SEO ข้อ 6 · 3 ธ.ค. 2569)

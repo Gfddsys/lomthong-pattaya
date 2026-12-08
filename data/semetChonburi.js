@@ -54,9 +54,13 @@ export const SEMET = {
 };
 
 /* indexable: true = robots index, follow และอยู่ใน sitemap (คำสั่งงานพี่ 29 พ.ย. 2569: เอา noindex ออก ให้ Google เก็บหน้าได้)
-   (28 พ.ย. เคยตั้ง false ไว้ไม่ให้แย่งอันดับกับ /branch/chonburi) */
+   (28 พ.ย. เคยตั้ง false ไว้ไม่ให้แย่งอันดับกับ /branch/chonburi)
+   canonical: หน้าหลักของสาขา 3 (คำสั่งงาน SEO รอบ 2 ข้อ 5 · พี่เลือกแบบ ข 8 ธ.ค. 2569)
+   มีค่านี้ = 4 หน้านี้ชี้ canonical ไปหน้านั้น และไม่อยู่ใน sitemap · robots ยัง index, follow · og:url ยังเป็นหน้าตัวเอง
+   เนื้อหา ปุ่ม ตัวนับคลิก JSON-LD และโฆษณาไม่เปลี่ยน · ลบบรรทัดนี้ = กลับเป็นแบบเดิม (canonical หน้าตัวเอง + อยู่ใน sitemap) */
 export const SEMET_FLAGS = {
   indexable: true,
+  canonical: "/branch/chonburi",
 };
 
 /* meta สำหรับแชร์ลิงก์ (og: และ twitter:) ของ 4 หน้า — ทับค่าของเว็บหลักเฉพาะหน้าสาขา 3 (ไม่แก้ template กลาง)

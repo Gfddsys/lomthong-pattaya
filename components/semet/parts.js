@@ -8,7 +8,8 @@ import { SEMET_SITE } from "@/data/semetChonburi";
 import s from "./semet.module.css";
 
 /* metadata ของแต่ละหน้า: title / description / canonical และ meta สำหรับแชร์ (og: twitter:) เป็นของสาขานั้นทั้งหมด
-   og:title = twitter:title = <title> · og:description = twitter:description = meta description · og:url = canonical
+   og:title = twitter:title = <title> · og:description = twitter:description = meta description · og:url = ที่อยู่หน้าตัวเอง
+   canonical = หน้าตัวเอง เว้นแต่ชุดนั้นตั้งหน้าหลักไว้ที่ flags.canonical (สาขา 3 → /branch/chonburi · ข้อ 5 รอบ 2 แบบ ข 8 ธ.ค. 2569)
    Next.js รวม metadata แบบตื้น: openGraph / twitter / keywords ที่ตั้งตรงนี้ทับของ app/layout.js ทั้งก้อน เฉพาะหน้านี้ */
 export function semetMetadata({ path, title, description, site = SEMET_SITE }) {
   const share = site.share;
@@ -16,7 +17,7 @@ export function semetMetadata({ path, title, description, site = SEMET_SITE }) {
     title: { absolute: title },
     description,
     keywords: share.keywords,
-    alternates: { canonical: path },
+    alternates: { canonical: site.flags?.canonical || path },
     openGraph: {
       type: "website",
       locale: "th_TH",
