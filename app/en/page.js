@@ -6,6 +6,7 @@ import { PATTAYA_BRANCHES as BRANCHES, getBranch, hoursEn } from "@/data/branche
 import { SITE_URL } from "@/data/site";
 import { SITE_NAME_EN } from "@/data/siteSeo";
 import { EN_PAGES } from "@/data/enPages";
+import { enBranchPath } from "@/data/enBranchPages"; // ปุ่ม Shop details ในการ์ดสาขา → หน้าสาขาภาษาอังกฤษ (8 ธ.ค. 2569)
 import { pageOpenGraph } from "@/lib/seoMeta";
 import ArticleLineBox from "@/components/ArticleLineBox";
 
@@ -301,6 +302,11 @@ export default function SellGoldPattayaEn() {
                 <a href={b.mapUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                   Get directions
                 </a>
+                {enBranchPath(b.slug) && (
+                  <Link href={enBranchPath(b.slug)} className="btn btn-outline" aria-label={`Shop details: ${b.nameEn}`}>
+                    Shop details
+                  </Link>
+                )}
               </div>
             </div>
           ))}
@@ -333,6 +339,11 @@ export default function SellGoldPattayaEn() {
               >
                 Get directions
               </a>
+              {enBranchPath(CHONBURI.slug) && (
+                <Link href={enBranchPath(CHONBURI.slug)} className="btn btn-outline" aria-label={`Shop details: ${CHONBURI.nameEn}`}>
+                  Shop details
+                </Link>
+              )}
             </div>
           </div>
         </div>

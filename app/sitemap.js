@@ -4,6 +4,7 @@ import { AREAS } from "../data/areas";
 import { getAutoArticles } from "../lib/articles";
 import { SITE_URL } from "@/data/site";
 import { EN_PAGES, EN_FOR_TH } from "@/data/enPages";
+import { EN_BRANCH_PAGES, EN_BRANCH_UPDATED } from "@/data/enBranchPages";
 import { WATCH_BRANDS } from "@/data/watchBrands";
 import { VIDEOS, KHLIP_UPDATED } from "@/data/videos";
 import { HISTORY_READY } from "@/data/goldHistory";
@@ -49,6 +50,15 @@ export default function sitemap() {
     ...(langs && { alternates: { languages: langs } }),
   }));
 
+  // หน้าสาขาภาษาอังกฤษ (data/enBranchPages.js) คู่ภาษากับหน้าสาขาไทย (ข้อ 4 รอบ 2 · 8 ธ.ค. 2569)
+  const enBranchPages = EN_BRANCH_PAGES.map((p) => ({
+    url: `${baseUrl}/en/branch/${p.slug}`,
+    lastModified: new Date(EN_BRANCH_UPDATED),
+    changeFrequency: "monthly",
+    priority: 0.7,
+    alternates: { languages: pairLangs(`/branch/${p.branch}`) },
+  }));
+
   // บทความอัตโนมัติจาก content/articles/*.json — เพิ่มเข้า sitemap เองโดยไม่ต้องแก้ไฟล์นี้
   const autoArticlePages = getAutoArticles().map((a) => ({
     url: `${baseUrl}/blog/${a.slug}`,
@@ -62,6 +72,8 @@ export default function sitemap() {
   // หน้าสาขา: ใช้วันที่ปรับข้อมูลสาขาจริง (updated ใน data/branches.js = วันเดียวกับที่โชว์บนหน้า)
   const branchPages = BRANCHES.map((b) => ({
     url: `${baseUrl}/branch/${b.slug}`,
+    // คู่ภาษากับหน้าสาขาภาษาอังกฤษ /en/branch/<slug> (ข้อ 4 รอบ 2 · 8 ธ.ค. 2569)
+    ...(EN_FOR_TH[`/branch/${b.slug}`] && { alternates: { languages: pairLangs(`/branch/${b.slug}`) } }),
     lastModified: b.updated ? new Date(b.updated) : LASTMOD,
     changeFrequency: "monthly",
     priority: 0.9,
@@ -131,6 +143,7 @@ export default function sitemap() {
       ? [{ url: `${baseUrl}/rakha-thong-yon-lang`, lastModified: new Date(), changeFrequency: "daily", priority: 0.7 }]
       : []),
     ...enGuidePages,
+    ...enBranchPages,
     ...branchPages,
     ...areaPages,
     ...servicePages,

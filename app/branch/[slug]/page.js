@@ -16,6 +16,7 @@ import NoWrapTimes from "@/components/NoWrapTimes";
 import { getUploadedImages } from "@/lib/getImage";
 import { branchSchema } from "@/lib/schema";
 import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
+import { EN_FOR_TH } from "@/data/enPages"; // คู่ภาษากับหน้าสาขาภาษาอังกฤษ /en/branch/<slug> (ข้อ 4 รอบ 2 · 8 ธ.ค. 2569)
 
 
 // ทุกสาขาใช้ข้อความมาตรฐานชุดเดียวกัน (หลอมต่อหน้า ชั่งก่อน-หลัง ตรวจ XRF โปรหลอมทอง เงินแท้ นาฬิกา)
@@ -108,7 +109,12 @@ export async function generateMetadata({ params }) {
   return {
     title: fitTitle(title),
     description,
-    alternates: { canonical: `/branch/${b.slug}` },
+    alternates: {
+      canonical: `/branch/${b.slug}`,
+      ...(EN_FOR_TH[`/branch/${b.slug}`] && {
+        languages: { th: `/branch/${b.slug}`, en: EN_FOR_TH[`/branch/${b.slug}`], "x-default": `/branch/${b.slug}` },
+      }),
+    },
     openGraph: pageOpenGraph({ path: `/branch/${b.slug}`, title, description }),
   };
 }

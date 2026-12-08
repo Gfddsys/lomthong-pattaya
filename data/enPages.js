@@ -8,6 +8,9 @@
    blocks ใช้รูปแบบเดียวกับบทความ (components/ContentBlocks.js) รองรับ **ตัวหนา** และ [ลิงก์](/path)
 */
 
+// หน้าสาขาภาษาอังกฤษ /en/branch/<slug> ใช้ทำคู่ภาษากับหน้าสาขาไทยใน EN_FOR_TH ท้ายไฟล์ (ข้อ 4 รอบ 2 · 8 ธ.ค. 2569)
+import { EN_BRANCH_PAGES } from "./enBranchPages.js";
+
 export const EN_PAGES = [
   {
     slug: "gold-melting",
@@ -522,12 +525,20 @@ export const EN_PAGES = [
         "text": "**225/136 South Pattaya Road (Pattaya Tai), Nong Prue.** Open daily (Mon-Fri 10:00-20:00, Sat-Sun 10:00-19:00). The easiest shop for people staying in Jomtien, Pratumnak, around Walking Street and along Thepprasit Road. Thai address for your driver: 225/136 ถ. พัทยาใต้ เมืองพัทยา อำเภอบางละมุง ชลบุรี 20150"
       },
       {
+        "type": "p",
+        "text": "Shop photos, nearby landmarks and directions: [South Pattaya Branch page](/en/branch/south-pattaya)"
+      },
+      {
         "type": "h2",
         "text": "Noen Plap Wan shop"
       },
       {
         "type": "p",
         "text": "**13/228 Soi Noen Plap Wan, Pattaya City.** Open daily 10:00-20:00. The easiest shop from North Pattaya, Terminal 21, the bus station area, Naklua and Wongamat. Thai address for your driver: 13/228 ม 5 ซอย เนินพลับหวาน เมืองพัทยา อำเภอบางละมุง ชลบุรี 20150"
+      },
+      {
+        "type": "p",
+        "text": "Shop photos, nearby landmarks and directions: [Noen Plap Wan Branch page](/en/branch/noen-plap-wan)"
       },
       {
         "type": "h2",
@@ -688,4 +699,6 @@ export function getEnPage(slug) {
 export const EN_FOR_TH = {
   ...Object.fromEntries(EN_PAGES.filter((p) => p.thPath).map((p) => [p.thPath, `/en/${p.slug}`])),
   "/rakha-thong-wan-nee": "/en/gold-price-today",
+  // หน้าสาขาไทย ↔ หน้าสาขาภาษาอังกฤษ (data/enBranchPages.js · 8 ธ.ค. 2569)
+  ...Object.fromEntries(EN_BRANCH_PAGES.map((p) => [`/branch/${p.branch}`, `/en/branch/${p.slug}`])),
 };
