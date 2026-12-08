@@ -34,7 +34,7 @@ export function GET() {
     <title>บทความ เฮงศิริ (หลอมทองพัทยา)</title>
     <link>${SITE_URL}/blog</link>
     <atom:link href="${SITE_URL}/blog/feed.xml" rel="self" type="application/rss+xml" />
-    <description>ความรู้เรื่องขายทอง หลอมทอง ทองเค เงินแท้ และวิธีคิดราคา จากร้านหลอมทองพัทยา</description>
+    <description>ความรู้เรื่องขายทอง หลอมทอง ทองเค เงินแท้ และวิธีคิดราคา จากร้านเฮงศิริ (หลอมทองพัทยา)</description>
     <language>th</language>
 ${items}
   </channel>
