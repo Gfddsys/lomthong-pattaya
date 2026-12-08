@@ -134,7 +134,7 @@ export default function sitemap() {
     { url: `${baseUrl}/khlip`, lastModified: new Date(KHLIP_UPDATED), changeFrequency: "monthly", priority: 0.6 },
     ...VIDEOS.map((v) => ({
       url: `${baseUrl}/khlip/${v.slug}`,
-      lastModified: new Date(KHLIP_UPDATED),
+      lastModified: new Date(v.updated ?? KHLIP_UPDATED),
       changeFrequency: "monthly",
       priority: 0.5,
     })),

@@ -5,6 +5,7 @@ import { servicesData } from "@/data/services";
 import { CONTACT } from "@/data/contact";
 import { SITE_URL } from "@/data/site";
 import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
+import { RichText } from "@/components/ContentBlocks";
 
 /* หน้าดูคลิป หน้าละ 1 คลิป — เนื้อหาอยู่ใน data/videos.js
    Google จัดทำดัชนีวิดีโอเฉพาะหน้าที่คลิปเป็นเนื้อหาหลัก คลิปในหน้าแรกและหน้าบริการจึงไม่ถูกเก็บ
@@ -120,6 +121,17 @@ export default async function WatchPage({ params }) {
                 </li>
               ))}
             </ul>
+          </>
+        )}
+        {v.details?.length > 0 && (
+          <>
+            {/* รายละเอียดเพิ่มจากเสียงพูดและภาพในคลิป (data/videos.js) · คำสั่งงาน SEO รอบ 2 ข้อ 8 */}
+            <h2>รายละเอียดจากคลิป</h2>
+            {v.details.map((d, i) => (
+              <p key={i}>
+                <RichText>{d}</RichText>
+              </p>
+            ))}
           </>
         )}
         <p>
