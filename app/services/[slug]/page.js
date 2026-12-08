@@ -13,6 +13,8 @@ import MeltPromo from "@/components/MeltPromo";
 import VideoShorts from "@/components/VideoShorts";
 import { Section } from "@/components/ContentBlocks";
 import SellGoldFacts from "@/components/SellGoldFacts";
+import ServiceHeroContact from "@/components/ServiceHeroContact";
+import SellGoldBranches from "@/components/SellGoldBranches";
 
 // จับคู่บริการแต่ละอันกับโฟลเดอร์รูปใน public/images/uploads/
 // วางรูปจริงในโฟลเดอร์ที่ตรงกัน ระบบจะดึงมาใช้แทนรูปตัวอย่างอัตโนมัติ
@@ -147,16 +149,32 @@ export default async function ServicePage({ params }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
         />
       )}
-      <div className="page-header" style={{ padding: '6rem 0 3rem 0', background: 'var(--color-dark-2)', textAlign: 'center', borderBottom: '1px solid #eaeaea' }}>
+      {/* หน้าที่มีข้อเสนอ + ปุ่มติดต่อจอแรก (heroOffer · คำสั่งงาน SEO รอบ 2 ข้อ 2 · 8 ธ.ค. 2569): ระยะขอบย้ายไปที่ .page-header--offer ใน globals.css
+          จอคอมเท่าเดิม 6rem/3rem · มือถือลดที่ว่างเหนือไอคอน ให้ H1 ข้อเสนอ และปุ่ม LINE/โทร อยู่ในจอแรกเหนือแถบล่าง · หน้าบริการอื่นเหมือนเดิมทุกอย่าง */}
+      <div className={service.heroOffer ? 'page-header page-header--offer' : 'page-header'} style={{ padding: service.heroOffer ? undefined : '6rem 0 3rem 0', background: 'var(--color-dark-2)', textAlign: 'center', borderBottom: '1px solid #eaeaea' }}>
         <div className="container">
           <div className="service-icon service-icon--header" aria-hidden="true">
             <ServiceIcon slug={service.slug} size={38} />
           </div>
           <h1 style={{ color: 'var(--color-primary-dark)', marginBottom: '1rem', fontSize: '2.5rem' }}>{service.h1 ?? `${service.title} พัทยา`}</h1>
-          <p style={{ color: 'var(--color-text-muted)', maxWidth: '600px', margin: '0 auto', fontSize: '1.1rem' }}>{service.excerpt}</p>
+          {/* heroOffer: ข้อเสนอ → ปุ่ม LINE/โทร → ป้ายโปร → คำอธิบายสั้น (ปุ่มขึ้นก่อนเพื่อให้อยู่ในจอแรกบนมือถือ) */}
+          {service.heroOffer ? (
+            <>
+              <ServiceHeroContact offer={service.heroOffer} />
+              {service.meltPromo && (
+                <MeltPromo
+                  className="melt-promo--service"
+                  href={service.slug === 'gold-melting' ? '/rakha-thong-wan-nee' : undefined}
+                />
+              )}
+              <p style={{ color: 'var(--color-text-muted)', maxWidth: '600px', margin: 'var(--space-lg) auto 0', fontSize: '1.1rem' }}>{service.excerpt}</p>
+            </>
+          ) : (
+            <p style={{ color: 'var(--color-text-muted)', maxWidth: '600px', margin: '0 auto', fontSize: '1.1rem' }}>{service.excerpt}</p>
+          )}
           {/* บริการทองที่คำอธิบายบน Google มีโปรหลอมทอง (meltPromo ใน data/services.js) → โชว์ป้ายโปรบนหน้าด้วย
               หน้าหลอมทองเอง: ป้ายพาไปดูตัวเลขของวันนี้ที่หน้าราคาทอง (ไม่ลิงก์กลับหน้าตัวเอง) */}
-          {service.meltPromo && (
+          {service.meltPromo && !service.heroOffer && (
             <MeltPromo
               className="melt-promo--service"
               href={service.slug === 'gold-melting' ? '/rakha-thong-wan-nee' : undefined}
@@ -185,6 +203,9 @@ export default async function ServicePage({ params }) {
             <SellGoldFacts />
           </div>
         )}
+
+        {/* บล็อก "ขายที่สาขาไหน" + ปุ่มนำทาง 3 สาขา (คำสั่งงาน SEO รอบ 2 ข้อ 2 · 8 ธ.ค. 2569) เฉพาะบริการที่ตั้ง branchNav ใน data/services.js */}
+        {service.branchNav && <SellGoldBranches slug={service.slug} />}
 
         <div className="service-content" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '3rem' }}>
           {/* Main Image Space */}

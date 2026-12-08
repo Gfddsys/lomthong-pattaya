@@ -4235,6 +4235,34 @@ html[data-anim-wait] .footer {
   .sell-facts { font-size: var(--font-size-base); }
 }
 
+/* หน้าบริการที่มีข้อเสนอ + ปุ่มติดต่อจอแรก (heroOffer ใน data/services.js · components/ServiceHeroContact.js)
+   คำสั่งงาน SEO รอบ 2 ข้อ 2 · 8 ธ.ค. 2569 · จอคอมระยะขอบเท่าหัวหน้าบริการอื่น (6rem / 3rem)
+   มือถือ: ลดที่ว่างเหนือไอคอนและย่อไอคอน → H1 ข้อเสนอ ปุ่ม LINE และปุ่มโทร อยู่ในจอแรกเหนือแถบล่าง */
+.page-header--offer { padding: 6rem 0 3rem; }
+.service-hero-offer { max-width: 640px; margin: 0 auto; padding: var(--space-sm) var(--space-md); border: 1px solid rgba(212, 168, 67, 0.55); border-radius: var(--radius-lg); background: rgba(212, 168, 67, 0.14); font-weight: 700; line-height: 1.7; }
+.service-hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md); margin-top: var(--space-lg); }
+.service-hero-ctas .btn { min-height: 52px; }
+@media (max-width: 768px) {
+  .page-header--offer { padding: var(--space-lg) 0 var(--space-xl); }
+  .page-header--offer .service-icon--header { width: 56px; height: 56px; margin-bottom: var(--space-sm); }
+  .page-header--offer .service-icon--header svg { width: 28px; height: 28px; }
+  .page-header--offer h1 { line-height: 1.4; } /* H1 2 บรรทัดบนจอ 360-375px เตี้ยลง ~24px (ข้อความเดิม) */
+  .service-hero-ctas { flex-direction: column; align-items: stretch; gap: var(--space-sm); margin-top: var(--space-md); }
+  .service-hero-ctas .btn { padding: var(--space-sm) var(--space-lg); white-space: normal; }
+}
+/* บล็อก "ขายที่สาขาไหน" หน้ารับซื้อทอง (branchNav ใน data/services.js · components/SellGoldBranches.js) · รอบ 2 ข้อ 2 · 8 ธ.ค. 2569
+   การ์ดละสาขา: ชื่อ ที่อยู่ เวลาเปิดของสาขานั้น ปุ่มนำทาง (สูง 48px) + ลิงก์หน้าสาขา · มือถือเรียงการ์ดละแถว */
+.branch-nav { max-width: 960px; margin: 0 auto var(--space-2xl); }
+.branch-nav-title { text-align: center; color: var(--color-primary-dark); font-size: 1.8rem; margin-bottom: var(--space-sm); }
+.branch-nav-intro { max-width: 640px; margin: 0 auto var(--space-lg); text-align: center; color: var(--color-text-muted); }
+.branch-nav-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-md); }
+.branch-nav-card { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-md); border: 1px solid rgba(212, 168, 67, 0.45); border-radius: var(--radius-lg); background: #fff; }
+.branch-nav-card h3 { margin: 0; font-size: var(--font-size-lg); line-height: 1.5; color: var(--color-primary-dark); }
+.branch-nav-addr { margin: 0; font-size: var(--font-size-sm); line-height: 1.6; color: var(--color-text-muted); }
+.branch-nav-hours { margin: 0; font-weight: 600; line-height: 1.6; }
+.branch-nav-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: auto; padding-top: var(--space-sm); }
+.branch-nav-actions .btn { flex: 1 1 auto; min-height: 48px; padding: var(--space-sm) var(--space-md); }
+
 /* หน้าแรก: คำถามที่พบบ่อย (components/HomeFaq.js) · คำสั่งงาน SEO ข้อ 5 · 2 ธ.ค. 2569 */
 .home-faq { padding: var(--space-4xl) 0; }
 .home-faq .section-title { font-size: var(--font-size-2xl); text-align: center; }
