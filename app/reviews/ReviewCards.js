@@ -1,16 +1,23 @@
 import Link from "next/link";
-import { REVIEW_BRANCHES, mapsAppUrl, reviewUrl } from "@/data/branches";
+import { REVIEW_BRANCHES, mapsAppUrl, reviewUrl, directionsUrl, hoursShort } from "@/data/branches";
+import { CONTACT } from "@/data/contact";
 import { reviewRating } from "@/data/reviewStats";
 import styles from "./reviews.module.css";
 
 /* หน้ารีวิว: /reviews = เลือกสาขา (ปุ่มใหญ่) · /reviews/<slug> = การ์ดรีวิวของสาขาเดียว
    แต่ละสาขามี 2 ทาง:
-   1. เขียนรีวิวเลย — เปิดหน้าให้ดาว/พิมพ์รีวิวตรง (ลิงก์เดียวกับ g.page/r/.../review ที่ GBP แจก)
+   1. เขียนรีวิวบน Google — เปิดหน้าให้ดาว/พิมพ์รีวิวตรง (ลิงก์เดียวกับ g.page/r/.../review ที่ GBP แจก)
       ถ้าเบราว์เซอร์ล็อกอิน Google อยู่ (Android ส่วนใหญ่) จะเข้าหน้าพิมพ์รีวิวทันที
    2. เปิดในแอป Google Maps — สำรองสำหรับคนที่เบราว์เซอร์ไม่ได้ล็อกอิน (iPhone/Safari)
       Google ไม่มีลิงก์ที่เปิดหน้าพิมพ์รีวิวในแอปตรง ๆ จึงมีขั้นตอนบอกให้กดต่ออีก 2 ครั้ง
    ทุกปุ่มส่งลูกค้าไป Google โดยตรง ไม่มีการคัดกรองว่าพอใจหรือไม่
-   (Google ห้าม "review gating" คือถามความพอใจก่อนแล้วส่งเฉพาะคนที่พอใจไปรีวิว) */
+   (Google ห้าม "review gating" คือถามความพอใจก่อนแล้วส่งเฉพาะคนที่พอใจไปรีวิว)
+
+   คำสั่งงาน SEO รอบ 2 ข้อ 3 (พี่เลือกแบบ ก · 8 ธ.ค. 2569): คง noindex แต่
+   - H1 บอกว่าเป็นหน้ารีวิวของสาขาไหน (ข้อความเดียวกับ title)
+   - ใต้การ์ดรีวิวมีกล่อง "มาที่ร้าน / ติดต่อร้าน" ปุ่มนำทาง + LINE เป็นปุ่มรอง ปุ่มรีวิวต้องอยู่ในจอแรกเสมอ
+   - ตัวนับคลิก (components/ClickTracker.js) นับลิงก์ Google Maps ทุกแบบเป็น "ขอเส้นทาง"
+     → ใส่ data-track แยกชื่อส่วน ให้ /admin/clicks แยกปุ่มเปิดแอปเพื่อรีวิว ออกจากปุ่มนำทางจริง */
 export default function ReviewCards({ slug }) {
   const branch = slug ? REVIEW_BRANCHES.find((b) => b.slug === slug) : null;
   const others = slug ? REVIEW_BRANCHES.filter((b) => b.slug !== slug) : [];
@@ -18,7 +25,11 @@ export default function ReviewCards({ slug }) {
   return (
     <>
       <section className={styles.hero}>
-        <h1 className={styles.brand}>เฮงศิริ</h1>
+        {/* H1 = ชื่อร้าน (ตัวใหญ่ไล่สีทอง) + บรรทัดเล็กบอกว่ารีวิวอะไร */}
+        <h1 className={styles.title}>
+          <span className={`${styles.brand} nowrap`}>เฮงศิริ</span>{" "}
+          <span className={styles.titleSub}>{branch ? `รีวิว${branch.menuName}บน Google` : "รีวิวร้านบน Google"}</span>
+        </h1>
         <p className={styles.tagline}>รับซื้อทอง · หลอมทอง · รับซื้อนาฬิกา พัทยา ชลบุรี</p>
         <p className={styles.thanks}>ขอบคุณที่ไว้วางใจเฮงศิริครับ 🙏</p>
         <div className={styles.stars} aria-hidden="true">★★★★★</div>
@@ -28,17 +39,27 @@ export default function ReviewCards({ slug }) {
       {branch ? (
         <div className={styles.single}>
           {branch.upcoming ? <UpcomingCard b={branch} /> : <BranchCard b={branch} />}
+          {!branch.upcoming && <VisitCard b={branch} />}
         </div>
       ) : (
-        <nav className={styles.chooser} aria-label="เลือกสาขาที่จะรีวิว">
-          <p className={styles.chooserLabel}>เลือกสาขาที่ใช้บริการ</p>
-          {REVIEW_BRANCHES.map((b) => (
-            <Link key={b.slug} href={`/reviews/${b.slug}`} className={`${styles.choice} ${b.upcoming ? styles.choiceSoon : ""}`}>
-              <span>รีวิว{b.menuName}</span>
-              {b.upcoming ? <span className={styles.soonBadge}>เร็วๆ นี้</span> : <span aria-hidden="true">→</span>}
-            </Link>
-          ))}
-        </nav>
+        <>
+          <nav className={styles.chooser} aria-label="เลือกสาขาที่จะรีวิว">
+            <p className={styles.chooserLabel}>เลือกสาขาที่ใช้บริการ</p>
+            {REVIEW_BRANCHES.map((b) => (
+              <Link key={b.slug} href={`/reviews/${b.slug}`} className={`${styles.choice} ${b.upcoming ? styles.choiceSoon : ""}`}>
+                <span>รีวิว{b.menuName}</span>
+                {b.upcoming ? <span className={styles.soonBadge}>เร็วๆ นี้</span> : <span aria-hidden="true">→</span>}
+              </Link>
+            ))}
+          </nav>
+          {/* หน้าเลือกสาขายังไม่รู้ว่าลูกค้ามาสาขาไหน → มีแค่ LINE (กดเลือกสาขาแล้วจะเจอปุ่มนำทาง) */}
+          <div className={styles.hubLine} data-track="หน้ารีวิว">
+            <a href={CONTACT.lineUrl} className={`${styles.visitBtn} ${styles.lineBtn}`} rel="noopener">
+              <LineIcon />
+              ทัก LINE ร้าน
+            </a>
+          </div>
+        </>
       )}
 
       {others.length > 0 && (
@@ -73,13 +94,14 @@ function BranchCard({ b }) {
       <div className={styles.option}>
         <a href={reviewUrl(b)} className={styles.primary} rel="noopener">
           <GoogleIcon />
-          เขียนรีวิวเลย
+          เขียนรีวิวบน Google
         </a>
       </div>
 
       <div className={styles.option}>
         <p className={styles.optionLabel}>ถ้าระบบให้ล็อกอิน Gmail ใช้แอป Google Maps แทน</p>
-        <a href={mapsAppUrl(b)} className={styles.secondary} rel="noopener">
+        {/* ลิงก์นี้เปิดหมุดร้านเพื่อเขียนรีวิว ไม่ใช่ขอเส้นทาง → ตั้งชื่อส่วนแยกให้ตัวนับคลิก */}
+        <a href={mapsAppUrl(b)} className={styles.secondary} rel="noopener" data-track="หน้ารีวิว: เปิดแอปเพื่อรีวิว">
           <MapsPin />
           เปิดในแอป Google Maps
         </a>
@@ -91,6 +113,36 @@ function BranchCard({ b }) {
             กด <strong>เขียนรีวิว</strong> แล้วให้ดาวได้เลย
           </li>
         </ol>
+      </div>
+    </section>
+  );
+}
+
+// กล่องมาที่ร้าน / ติดต่อร้าน ใต้การ์ดรีวิว: เวลาเปิดของสาขา (data/branches.js) + นำทางไปหมุดร้าน + LINE ร้าน (data/contact.js)
+// data-track="หน้ารีวิว" → /admin/clicks แยกแถวตามข้อความปุ่ม (ปุ่มนำทางมีชื่อสาขาในข้อความอยู่แล้ว)
+function VisitCard({ b }) {
+  const hours = hoursShort(b).split(" · ");
+  return (
+    <section className={styles.visit} data-track="หน้ารีวิว" aria-labelledby="visit-title">
+      <h2 id="visit-title" className={styles.visitTitle}>มาที่ร้าน / ติดต่อร้าน</h2>
+      <p className={styles.visitHours}>
+        {b.shortName} เปิด{" "}
+        {hours.map((h, i) => (
+          <span key={h}>
+            {i > 0 && " · "}
+            <span className="nowrap">{i === hours.length - 1 ? `${h} น.` : h}</span>
+          </span>
+        ))}
+      </p>
+      <div className={styles.visitButtons}>
+        <a href={directionsUrl(b)} className={`${styles.visitBtn} ${styles.navBtn}`} rel="noopener">
+          <MapsPin />
+          นำทางไป{b.shortName}
+        </a>
+        <a href={CONTACT.lineUrl} className={`${styles.visitBtn} ${styles.lineBtn}`} rel="noopener">
+          <LineIcon />
+          ทัก LINE ร้าน
+        </a>
       </div>
     </section>
   );
@@ -114,6 +166,12 @@ function MapsPin() {
       <circle cx="12" cy="9" r="2.6" fill="#fff" />
     </svg>
   );
+}
+
+// ไอคอน LINE สีขาว ไฟล์เดียวกับปุ่ม LINE ในหน้าโฆษณาสาขา (components/semet/parts.js)
+function LineIcon() {
+  // eslint-disable-next-line @next/next/no-img-element -- ไอคอน SVG เล็กในเว็บเอง next/image ไม่ช่วยอะไร
+  return <img src="/images/icons/line.svg" alt="" width={22} height={22} />;
 }
 
 function GoogleIcon() {
