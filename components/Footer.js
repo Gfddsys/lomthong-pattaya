@@ -17,7 +17,7 @@ export default function Footer() {
           <div>
             <div className="navbar-brand">
               <div className="navbar-brand-text">
-                <span className="navbar-brand-name">หลอมทองพัทยา</span>
+                <span className="navbar-brand-name">เฮงศิริ</span>{/* 8 ธ.ค. 2569 แบบ ก · เดิม หลอมทองพัทยา */}
               </div>
             </div>
             <p className="footer-brand-desc">
@@ -129,7 +129,7 @@ export default function Footer() {
         {/* Footer Bottom */}
         <div className="footer-bottom">
           <p>
-            © {year} หลอมทองพัทยา · รับหลอมทอง รับซื้อทอง นาฬิกา เครื่องประดับ พัทยา ชลบุรี · สงวนลิขสิทธิ์
+            © {year} <span className="nowrap">เฮงศิริ</span> · รับหลอมทอง รับซื้อทอง นาฬิกา เครื่องประดับ พัทยา ชลบุรี · สงวนลิขสิทธิ์
           </p>
         </div>
       </div>

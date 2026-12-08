@@ -1,6 +1,6 @@
 import { BRANCHES } from "@/data/branches";
 import { SITE_URL } from "@/data/site";
-import { HOME_DESCRIPTION, HOME_TITLE, SITE_DESCRIPTION, SITE_NAME } from "@/data/siteSeo";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_ALT_NAME, SITE_DESCRIPTION, SITE_NAME } from "@/data/siteSeo";
 import { BUSINESS_ID, branchSchema, organizationSchema } from "@/lib/schema";
 
 /* ช่อง @schema (parallel route ของ app/layout.js) = JSON-LD ข้อมูลร้านชุดใหญ่ใน <head>
@@ -24,6 +24,7 @@ const schemaData = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_NAME,
+      alternateName: SITE_ALT_NAME, // ชื่อเว็บเดิม (8 ธ.ค. 2569 แบบ ก)
       description: SITE_DESCRIPTION,
       publisher: { "@id": BUSINESS_ID },
       inLanguage: "th",

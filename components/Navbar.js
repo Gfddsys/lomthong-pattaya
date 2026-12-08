@@ -58,7 +58,7 @@ export default function Navbar({ reviewLinks = [] }) {
       <div className="container">
         {/* Brand */}
         {/* prefetch={false}: ไม่ต้องโหลดหน้าแรก/หน้าอังกฤษล่วงหน้าทุกครั้งที่เปิดเว็บ (กดแล้วค่อยโหลด) — ลดของที่แย่งเน็ตตอนเปิดหน้า */}
-        <Link href="/" prefetch={false} className="navbar-brand" aria-label="หลอมทองพัทยา - กลับหน้าแรก">
+        <Link href="/" prefetch={false} className="navbar-brand" aria-label="เฮงศิริ - กลับหน้าแรก">
           <div className="navbar-brand-text">
             {/* พี่สั่ง 29 ต.ค. 2026: เอาโลโก้ออก ใช้ชื่อ "เฮงศิริ" แทน */}
             <span className="navbar-brand-name">เฮงศิริ</span>

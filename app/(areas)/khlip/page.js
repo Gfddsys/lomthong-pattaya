@@ -36,7 +36,7 @@ export default function KhlipIndexPage() {
       </nav>
 
       <header className="blog-article-header">
-        <h1>คลิปจากหน้าร้าน หลอมทองพัทยา เฮงศิริ</h1>
+        <h1>คลิปจากหน้าร้าน <span className="nowrap">เฮงศิริ</span> หลอมทอง พัทยา</h1>{/* 8 ธ.ค. 2569 แบบ ก · เดิม "คลิปจากหน้าร้าน หลอมทองพัทยา เฮงศิริ" */}
         <div className="blog-article-meta">
           <span>🎬 คลิปจริงจากร้าน {VIDEOS.length} คลิป</span>
         </div>

@@ -42,7 +42,8 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: HOME_TITLE,
-    template: `%s | ${SITE_NAME}`,
+    // ท้ายชื่อหน้า " · เฮงศิริ" (8 ธ.ค. 2569 แบบ ก · เดิม " | หลอมทองพัทยา") ต้องตรงกับ SUFFIX_LEN ใน lib/seoMeta.js
+    template: `%s · ${SITE_NAME}`,
   },
   description: HOME_DESCRIPTION,
   keywords: [
@@ -112,7 +113,7 @@ export default function RootLayout({ children, schema }) {
           }}
         />
         {/* ฟีดบทความ (app/blog/feed.xml) — ใส่ที่ layout เพราะ alternates ใน metadata ของแต่ละหน้าจะทับของ layout */}
-        <link rel="alternate" type="application/rss+xml" title="บทความ หลอมทองพัทยา" href="/blog/feed.xml" />
+        <link rel="alternate" type="application/rss+xml" title="บทความ เฮงศิริ" href="/blog/feed.xml" />
         {/* หมายเหตุ: ไม่ต้องใส่ <link rel="icon"> เองแล้ว เพราะ Next.js ดึง app/favicon.ico
             มาสร้าง tag นี้ให้อัตโนมัติอยู่แล้ว (ใส่ซ้ำจะได้ favicon tag ซ้ำ 2 อัน) */}
       </head>

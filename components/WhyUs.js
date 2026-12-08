@@ -80,7 +80,7 @@ export default function WhyUs() {
         <header className="section-header animate-on-scroll">
           <span className="section-label">ทำไมต้องเลือกเรา</span>
           <h2 className="section-title">
-            เหตุผลที่ลูกค้า<span className="gold">ไว้วางใจ</span>หลอมทองพัทยา
+            เหตุผลที่ลูกค้า<span className="gold">ไว้วางใจ</span><span className="nowrap">เฮงศิริ</span>{/* 8 ธ.ค. 2569 แบบ ก · เดิม "…ไว้วางใจหลอมทองพัทยา" · nowrap: ชื่อร้านไม่ขาดเป็น เฮง/ศิริ บนมือถือ */}
           </h2>
           <p className="section-subtitle">
             เราให้บริการด้วยความซื่อสัตย์ โปร่งใส และมืออาชีพ

@@ -50,7 +50,7 @@ export default function About() {
           {/* Right: Text */}
           <div className="about-text animate-on-scroll animate-delay-100">
             <h2>
-              ร้าน<span className="gold-text">หลอมทองพัทยา</span>
+              <span className="gold-text nowrap">เฮงศิริ</span> รับหลอมทอง พัทยา{/* 8 ธ.ค. 2569 แบบ ก · เดิม "ร้านหลอมทองพัทยา" · nowrap: ชื่อร้านไม่ขาดเป็น เฮง/ศิริ บนมือถือ */}
             </h2>
             <p>
               <strong>หลอมทองพัทยา</strong> ให้บริการรับหลอมทอง รับซื้อทองคำ

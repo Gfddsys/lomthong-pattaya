@@ -26,7 +26,7 @@ export default function Testimonials() {
         <div className="section-header animate-on-scroll">
           <span className="section-label">รีวิวจากลูกค้าจริง</span>
           <h2 className="section-title">
-            รีวิวร้าน<span className="gold">รับซื้อทอง หลอมทองพัทยา</span>
+            รีวิวร้าน<span className="gold">รับซื้อทอง <span className="nowrap">เฮงศิริ</span> พัทยา</span>{/* 8 ธ.ค. 2569 แบบ ก · เดิม "…รับซื้อทอง หลอมทองพัทยา" · nowrap: ชื่อร้านไม่ขาดกลางคำ */}
           </h2>
           <p className="section-subtitle">
             รีวิวจริงจาก Google Maps ทั้ง 3 สาขา <strong>พัทยาใต้</strong> <strong>เนินพลับหวาน</strong> และ <strong>ชลบุรี</strong>{" "}

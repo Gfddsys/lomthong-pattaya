@@ -55,7 +55,7 @@ export default function StoreLocation() {
         <div className="section-header animate-on-scroll">
           <span className="section-label">ที่ตั้งร้าน</span>
           <h2 className="section-title">
-            แวะมาที่ร้าน <span className="gold">หลอมทองพัทยา</span> ทั้ง 3 สาขา
+            แวะมาที่ร้าน<span className="gold nowrap">เฮงศิริ</span> ทั้ง 3 สาขา{/* 8 ธ.ค. 2569 แบบ ก · เดิม "แวะมาที่ร้าน หลอมทองพัทยา ทั้ง 3 สาขา" · nowrap: ชื่อร้านไม่ขาดกลางคำ */}
           </h2>
           <p className="section-subtitle">
             มีหน้าร้านจริง 2 สาขาในพัทยา เดินทางง่าย{" "}

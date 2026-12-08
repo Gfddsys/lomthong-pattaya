@@ -150,7 +150,7 @@ export default async function AutoArticlePage({ params }) {
         <div className="blog-article-meta">
           <span>📅 {article.date}</span>
           <span>⏱️ อ่าน {article.readTime}</span>
-          <span>✍️ หลอมทองพัทยา</span>
+          <span>✍️ เฮงศิริ</span>{/* ผู้เขียน = ร้าน (author ใน schema ชี้ไป Organization ที่ชื่อเฮงศิริ · 8 ธ.ค. 2569 แบบ ก) */}
         </div>
       </header>
 
