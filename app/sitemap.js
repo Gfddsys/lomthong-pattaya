@@ -15,7 +15,7 @@ export default function sitemap() {
   // (อย่าใช้ new Date() เพราะจะทำให้ lastmod ขยับทุกครั้งที่ regenerate = โกหก Googlebot)
   const LASTMOD = new Date("2026-11-10"); // 10 พ.ย. ชื่อหน้า/หัวข้อหน้าสาขาให้คำหลอมทองนำ + โปร 1,500
   const AREAS_LASTMOD = new Date("2026-11-10"); // 10 พ.ย. หน้าชลบุรีครอบคลุมบางแสน หนองมน บ้านสวน บางพระ + โปร 1,500
-  const EN_LASTMOD = new Date("2026-11-01"); // 1 พ.ย. เวลาเปิดสาขาพัทยาใต้ใหม่
+  const EN_LASTMOD = new Date("2026-12-08"); // 8 ธ.ค. บอกครบ 3 สาขา + BreadcrumbList (คำสั่งงาน SEO รอบ 2 ข้อ 4) · ก่อนหน้า 1 พ.ย. เวลาเปิดสาขาพัทยาใต้ใหม่
   const HOME_LASTMOD = new Date("2026-12-08"); // 8 ธ.ค. ส่วนขายทองพัทยา 4 บรรทัด + เวลาเปิด + การ์ดรับซื้อทองรูปพรรณ/ทองคำแท่ง (คำสั่งงาน SEO ข้อ 14) · ก่อนหน้า: 2 ธ.ค. สรุปร้าน หัวข้อขายทอง การ์ดเงินแท้ (แผนคีย์เวิร์ด 28 พ.ย.) · ก่อนหน้า: 25 พ.ย. // 25 พ.ย. หน้าแรกเพิ่มสาขาชลบุรี (การ์ดสาขาที่ 3)
   // หน้า "ร้านหลอมทองใกล้ฉัน": 25 พ.ย. เพิ่มสาขาชลบุรีในตัวหาสาขา · เดิมค้างที่ 20 ต.ค. Google จึงไม่กลับมาอ่านเลยตั้งแต่วันนั้น (เช็ก 26 พ.ย.)
   const NEAR_LASTMOD = new Date("2026-11-25");
@@ -37,7 +37,7 @@ export default function sitemap() {
     };
   });
 
-  const EN_GUIDES_LASTMOD = new Date("2026-10-19"); // วันที่เพิ่มหน้าอังกฤษชุดที่ 2
+  const EN_GUIDES_LASTMOD = new Date("2026-12-08"); // 8 ธ.ค. ป้ายบนหัวหน้าและท้ายหน้าบอกครบ 3 สาขา (ข้อ 4 รอบ 2) · เดิม 19 ต.ค. วันที่เพิ่มหน้าอังกฤษชุดที่ 2
   const enGuidePages = [
     ...EN_PAGES.map((p) => ({ url: `${baseUrl}/en/${p.slug}`, langs: p.thPath ? pairLangs(p.thPath) : null })),
     { url: `${baseUrl}/en/gold-price-today`, langs: pairLangs("/rakha-thong-wan-nee") },
@@ -53,6 +53,8 @@ export default function sitemap() {
   const autoArticlePages = getAutoArticles().map((a) => ({
     url: `${baseUrl}/blog/${a.slug}`,
     lastModified: new Date(a.updatedIso),
+    // บทความที่มีฉบับอังกฤษ (data/enPages.js) → ประกาศคู่ภาษาใน sitemap ทั้งสองฝั่ง (เดิมมีแค่ฝั่งอังกฤษ · ข้อ 4 รอบ 2)
+    ...(EN_FOR_TH[`/blog/${a.slug}`] && { alternates: { languages: pairLangs(`/blog/${a.slug}`) } }),
     changeFrequency: "monthly",
     priority: 0.8,
   }));

@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { getUploadedImage } from "@/lib/getImage";
 import { CONTACT } from "@/data/contact";
-import { PATTAYA_BRANCHES as BRANCHES } from "@/data/branches"; // หน้าอังกฤษพูดถึงร้านในพัทยา ("our two shops")
+import { PATTAYA_BRANCHES as BRANCHES, getBranch, hoursEn } from "@/data/branches"; // การ์ดหลักเป็น 2 ร้านในพัทยา ("our two shops") + ส่วนสาขาชลบุรีแยกด้านล่าง (ข้อ 4 รอบ 2)
 import { SITE_URL } from "@/data/site";
+import { SITE_NAME_EN } from "@/data/siteSeo";
 import { EN_PAGES } from "@/data/enPages";
 import { pageOpenGraph } from "@/lib/seoMeta";
 import ArticleLineBox from "@/components/ArticleLineBox";
@@ -17,12 +18,15 @@ import ArticleLineBox from "@/components/ArticleLineBox";
 
 const PAGE_URL = `${SITE_URL}/en`;
 const COVER_IMAGE = getUploadedImage("hero", "/images/hero.png");
+const CHONBURI = getBranch("chonburi"); // สาขา 3 ในตัวเมืองชลบุรี (ข้อมูลจาก data/branches.js)
 // คำที่คนค้น (Search Console 28 วันถึง 4 พ.ย. 2569 + คำที่ Google แนะนำ): "where to sell gold in pattaya",
 // "where to sell gold jewelry / bracelet / earring", "sell gold for cash near me" → ชื่อหน้าและ h1 ขึ้นต้นด้วย Where to sell (7 พ.ย. 2569)
 // นาฬิกาไม่อยู่ในคำอธิบายแล้ว (6 พ.ย. 2569 เว็บนาฬิกาของร้านเป็นหลักเรื่องนาฬิกา) แต่หน้านาฬิกาภาษาอังกฤษยังลิงก์จากรายการด้านล่าง
 const TITLE = "Where to Sell Gold in Pattaya | Gold Buyer, Cash on the Spot";
+// 8 ธ.ค. 2569 ข้อ 4 รอบ 2: บอกครบ 3 สาขา (2 ในพัทยา + 1 ชลบุรี) ยาว 159 ตัวอักษร (เดิม 157)
+// เดิม "2 gold buyer shops in Pattaya, open daily. ... Free XRF test, cash in Thai baht."
 const DESCRIPTION =
-  "2 gold buyer shops in Pattaya, open daily. Sell gold chains, bracelets, rings and earrings of any karat with your passport. Free XRF test, cash in Thai baht.";
+  "2 shops in Pattaya and 1 in Chonburi, open daily. Sell gold chains, bracelets, rings and earrings of any karat with your passport. Free XRF test, cash in baht.";
 
 export const metadata = {
   title: { absolute: TITLE },
@@ -61,7 +65,7 @@ const PURITY = [
 const FAQ = [
   {
     q: "Where can I sell gold in Pattaya?",
-    a: "At a real gold buyer with a shop you can find on Google Maps, where your gold is weighed and tested in front of you. Our two shops are on South Pattaya Road (closest to Jomtien, Pratumnak and Walking Street) and Soi Noen Plap Wan (closest to North Pattaya and Naklua), both open daily.",
+    a: `At a real gold buyer with a shop you can find on Google Maps, where your gold is weighed and tested in front of you. Our two shops are on South Pattaya Road (closest to Jomtien, Pratumnak and Walking Street) and Soi Noen Plap Wan (closest to North Pattaya and Naklua), both open daily. Our third shop is in Chonburi city (Samet), open daily ${hoursEn(CHONBURI)}.`,
   },
   {
     q: "Can I sell gold in Pattaya as a foreigner?",
@@ -112,15 +116,33 @@ export default function SellGoldPattayaEn() {
     })),
   };
 
+  // คำสั่งงาน SEO รอบ 2 ข้อ 4 (8 ธ.ค. 2569): หน้านี้ยังไม่มี BreadcrumbList (หน้าอังกฤษย่อยมีแล้ว) → หน้าแรกเว็บ › หน้านี้
+  // ชื่อหน้า /en ใช้ "Sell gold in Pattaya" เหมือนลำดับแรกของหน้าอังกฤษย่อย · หน้าแรกเว็บใช้ URL แบบเดียวกับเส้นทางหน้าไทย (มี / ท้าย)
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME_EN, item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Sell gold in Pattaya", item: PAGE_URL },
+    ],
+  };
+
   return (
     <article className="blog-article">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+
+      <nav className="blog-article-nav" aria-label="Breadcrumb">
+        <Link href="/" hrefLang="th">{SITE_NAME_EN} (Thai)</Link>
+        <span>/</span>
+        <span>Sell gold in Pattaya</span>
+      </nav>
 
       <header className="blog-article-header">
         <h1>Where to Sell Gold in Pattaya: Free XRF Test, Cash on the Spot</h1>
         <div className="blog-article-meta">
-          <span>📍 2 shops in Pattaya</span>
+          <span>📍 2 shops in Pattaya and 1 in Chonburi</span>
           <span>🕐 Open daily</span>
           <span>🛂 Bring your passport</span>
         </div>
@@ -153,7 +175,7 @@ export default function SellGoldPattayaEn() {
         <p>
           Many people who live in or visit Pattaya bring gold from home: a chain bought in Italy, a ring from
           the UK, a bracelet from Dubai. When the day comes to turn it into baht, the small gold shop down the
-          street often says no. This page explains why, and how selling works with us, a gold buyer with two shops in Pattaya.
+          street often says no. This page explains why, and how selling works with us, a gold buyer with two shops in Pattaya and a third in Chonburi city.
         </p>
 
         <h2>Why some Thai gold shops refuse foreign gold</h2>
@@ -288,6 +310,32 @@ export default function SellGoldPattayaEn() {
           Noen Plap Wan shop is closer to North Pattaya, Naklua and the Sukhumvit side. Show the Thai address
           to your taxi or motorbike driver.
         </p>
+
+        {/* สาขา 3 (ข้อ 4 รอบ 2 · 8 ธ.ค. 2569): ข้อความแปลจากหน้า /branch/chonburi · ปุ่มนำทางนับในส่วน "EN: สาขาชลบุรี" */}
+        <h2>Also in Chonburi city: our third shop</h2>
+        <p>
+          Living in Chonburi city, Samet, Ang Sila or Bang Saen? Our Chonburi shop offers the same services as the
+          two Pattaya shops, so there is no need to drive to Pattaya. Open daily <span className="nowrap">{hoursEn(CHONBURI)}</span>, about 500&nbsp;m
+          (straight line) from Makro Chonburi.
+        </p>
+        <div className="en-branches" data-track="EN: สาขาชลบุรี">
+          <div className="en-branch">
+            <h3>{CHONBURI.nameEn}</h3>
+            <p>{CHONBURI.addressEn}</p>
+            <p className="en-branch-thai" lang="th">{CHONBURI.address}</p>
+            <div className="blog-article-cta-actions" style={{ justifyContent: "flex-start" }}>
+              <a
+                href={CHONBURI.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+                aria-label={`Get directions to ${CHONBURI.nameEn}`}
+              >
+                Get directions
+              </a>
+            </div>
+          </div>
+        </div>
 
         <h2>More guides for selling in Pattaya</h2>
         <ul>

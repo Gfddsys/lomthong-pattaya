@@ -190,7 +190,7 @@ export const EN_PAGES = [
     thPath: "/services/gold-checking",
     title: "Free XRF Gold Test in Pattaya | Is My Gold Real? Know in Minutes",
     description:
-      "Free XRF gold testing in Pattaya at both shops. Non-destructive, results in minutes, done in front of you. Check if gold is real or plated, and its exact karat.",
+      "Free XRF gold testing at both our Pattaya shops. Non-destructive, results in minutes, done in front of you. Check if gold is real or plated, and its exact karat.",
     h1: "Free XRF Gold Test in Pattaya: Real or Plated, Know in Minutes",
     breadcrumb: "Free XRF gold test",
     keywords: ["gold test Pattaya", "XRF gold test Pattaya", "is my gold real Pattaya", "gold purity test Thailand", "check gold karat Pattaya"],
@@ -674,7 +674,7 @@ export const EN_PAGES = [
       },
       {
         "q": "Are you open on Sundays and holidays?",
-        "a": "Yes, every day. Noen Plap Wan 10:00-20:00, South Pattaya Mon-Fri 10:00-20:00, Sat-Sun 10:00-19:00."
+        "a": "Yes, every day. Noen Plap Wan 10:00-20:00, South Pattaya Mon-Fri 10:00-20:00, Sat-Sun 10:00-19:00. Our shop in Chonburi city: 10:00-22:00."
       }
     ]
   },

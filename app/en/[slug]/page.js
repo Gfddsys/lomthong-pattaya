@@ -84,7 +84,7 @@ export default async function EnGuidePage({ params }) {
       <header className="blog-article-header">
         <h1>{page.h1}</h1>
         <div className="blog-article-meta">
-          <span>📍 2 shops in Pattaya</span>
+          <span>📍 2 shops in Pattaya and 1 in Chonburi</span>
           <span>🕐 Open daily</span>
           <span>🛂 Bring your passport</span>
         </div>

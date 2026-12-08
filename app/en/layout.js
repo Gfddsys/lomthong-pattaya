@@ -1,9 +1,10 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import FloatingContact from "@/components/FloatingContact";
 import MobileContactBar from "@/components/MobileContactBar";
 import { CONTACT } from "@/data/contact";
-import { PATTAYA_BRANCHES as BRANCHES } from "@/data/branches"; // หน้าอังกฤษพูดถึงร้านในพัทยา
+import { BRANCHES, hoursEnParts, shortNameEn } from "@/data/branches"; // ท้ายหน้าอังกฤษแสดงครบ 3 สาขา: 2 ในพัทยา + ชลบุรี (คำสั่งงาน SEO รอบ 2 ข้อ 4 · 8 ธ.ค. 2569)
 
 /* หน้าภาษาอังกฤษ (/en) สำหรับชาวต่างชาติในพัทยา
    root layout ตั้ง <html lang="th"> ไว้ทั้งเว็บ จึงครอบเนื้อหาด้วย lang="en"
@@ -44,7 +45,7 @@ export default function EnLayout({ children }) {
             <div>
               <p className="footer-title">Hengsiri (Lomthong Pattaya)</p>
               <p className="footer-brand-desc">
-                Gold buyer and gold melting shop in Pattaya. Free XRF purity testing in front of you,
+                Gold buyer and gold melting with 2 shops in Pattaya and 1 in Chonburi city. Free XRF purity testing in front of you,
                 prices based on the Thai Gold Traders Association daily rate, cash paid on the spot.
               </p>
             </div>
@@ -61,7 +62,22 @@ export default function EnLayout({ children }) {
                 ))}
                 <li>
                   <span aria-hidden="true">🕐</span>
-                  <span>Open daily: Noen Plap Wan 10:00–20:00, South Pattaya Mon–Fri 10:00–20:00, Sat–Sun 10:00–19:00</span>
+                  {/* สาขาละบรรทัด · แต่ละช่วงเวลาไม่ตัดกลางบรรทัด (จอ 375px) */}
+                  <span>
+                    Open daily:
+                    {BRANCHES.map((b) => (
+                      <Fragment key={b.slug}>
+                        <br />
+                        {shortNameEn(b)}{" "}
+                        {hoursEnParts(b).map((h, i) => (
+                          <Fragment key={h}>
+                            {i > 0 && ", "}
+                            <span className="nowrap">{h}</span>
+                          </Fragment>
+                        ))}
+                      </Fragment>
+                    ))}
+                  </span>
                 </li>
               </ul>
             </div>

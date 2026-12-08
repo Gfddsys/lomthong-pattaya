@@ -274,6 +274,25 @@ export function hoursShort(b) {
   return b.schedule.map((s) => `${label(s.days)} ${s.opens}-${s.closes}`).join(" · ");
 }
 
+// ชื่อสาขาและเวลาเปิดภาษาอังกฤษ สำหรับหน้า /en (คำสั่งงาน SEO รอบ 2 ข้อ 4 · 8 ธ.ค. 2569)
+// shortNameEn: "South Pattaya Branch" → "South Pattaya" · hoursEn: "10:00–22:00" หรือ "Mon–Fri 10:00–20:00, Sat–Sun 10:00–19:00"
+// (ทุกสาขาเปิดทุกวัน หน้าอังกฤษเขียน "Open daily" นำหน้าเอง)
+export function shortNameEn(b) {
+  return b.nameEn.replace(/ Branch$/, "");
+}
+
+const DAY_EN_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+// แยกเป็นช่วง ๆ ให้หน้าอังกฤษครอบแต่ละช่วงด้วย .nowrap (จอมือถือไม่ตัด "10:00–" กับ "20:00" คนละบรรทัด)
+export function hoursEnParts(b) {
+  if (b.schedule.length === 1) return [`${b.schedule[0].opens}–${b.schedule[0].closes}`];
+  const label = (days) => (days.length === 2 && days.includes(0) && days.includes(6) ? "Sat–Sun" : `${DAY_EN_SHORT[days[0]]}–${DAY_EN_SHORT[days.at(-1)]}`);
+  return b.schedule.map((s) => `${label(s.days)} ${s.opens}–${s.closes}`);
+}
+
+export function hoursEn(b) {
+  return hoursEnParts(b).join(", ");
+}
+
 // schema.org openingHoursSpecification (1 รายการต่อช่วงเวลา)
 export function openingHoursSpec(b) {
   return b.schedule.map((s) => ({
