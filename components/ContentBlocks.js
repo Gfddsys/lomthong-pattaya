@@ -120,7 +120,17 @@ export function Section({ block, id }) {
         </div>
       );
     case "liveGoldK":
-      return <KGoldToday />;
+      // text (ถ้ามี) = ประโยคนำก่อนกล่องราคา · ตัวตรวจบทความให้ทุกบล็อกต้องมีข้อความ
+      return (
+        <>
+          {block.text && (
+            <p>
+              <RichText>{block.text}</RichText>
+            </p>
+          )}
+          <KGoldToday />
+        </>
+      );
     default:
       return null;
   }
