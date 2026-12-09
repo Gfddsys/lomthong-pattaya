@@ -221,7 +221,7 @@ export const WATCH_BRANDS = [
     updated: "2026-11-06",
     name: "Cartier",
     nameTh: "คาร์เทียร์",
-    title: "รับซื้อ Cartier พัทยา ขายคาร์เทียร์มือสอง Tank Santos Ballon Bleu",
+    title: "รับซื้อ Cartier พัทยา ขายคาร์เทียร์มือสอง Tank Santos",
     description:
       "รับซื้อ Cartier พัทยา ขายนาฬิกาคาร์เทียร์มือสอง Tank Santos Ballon Bleu Panthère ตัวเรือนทองตรวจ XRF ต่อหน้า มีหรือไม่มีกล่องก็รับ ส่งรูปประเมินทาง LINE ฟรี",
     h1: "รับซื้อ Cartier พัทยา — ขายนาฬิกาคาร์เทียร์มือสอง ทั้งรุ่นสตีลและตัวเรือนทอง",
@@ -382,7 +382,7 @@ export const WATCH_BRANDS = [
     updated: "2026-11-06",
     name: "Seiko",
     nameTh: "ไซโก้",
-    title: "รับซื้อ Seiko พัทยา ขายไซโก้มือสอง Prospex Presage Grand Seiko",
+    title: "รับซื้อ Seiko พัทยา ขายไซโก้มือสอง Prospex Grand Seiko",
     description:
       "รับซื้อนาฬิกา Seiko พัทยา ไซโก้มือสองทุกรุ่น Seiko 5, Prospex, Presage, Astron, King Seiko และ Grand Seiko รวมถึงไซโก้เก่ารุ่นออโต้ ส่งรูปประเมินทาง LINE ฟรี",
     h1: "รับซื้อ Seiko พัทยา — ขายนาฬิกาไซโก้มือสอง ตั้งแต่ Seiko 5 ถึง Grand Seiko",
@@ -467,7 +467,7 @@ export const WATCH_BRANDS = [
     updated: "2026-11-06",
     name: "Casio G-Shock",
     nameTh: "คาสิโอ จีช็อค",
-    title: "รับซื้อ G-Shock Casio พัทยา ขายจีช็อคมือสอง รุ่น Limited คอลแลบ",
+    title: "รับซื้อ G-Shock Casio พัทยา ขายจีช็อคมือสอง รุ่น Limited",
     description:
       "รับซื้อ G-Shock และ Casio พัทยา จีช็อคมือสองทุกรุ่น รุ่นเหล็ก Full Metal, MR-G, Frogman, รุ่น Limited และคอลแลบ รวมถึง Edifice, Pro Trek ส่งรูปประเมินทาง LINE ฟรี",
     h1: "รับซื้อ G-Shock และ Casio พัทยา — ขายจีช็อคมือสอง ได้ราคาตามรุ่นและสภาพจริง",

@@ -12,6 +12,7 @@ import { CONTACT } from "@/data/contact";
 import { BRANCHES, directionsUrl } from "@/data/branches";
 import { MELT_BONUS_HOOK } from "@/data/meltBonus";
 import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
+import { ARTICLE_SEO_TITLES } from "@/data/seoTitles";
 
 /* ============================================================
    หน้าบทความอัตโนมัติ
@@ -33,7 +34,9 @@ export async function generateMetadata({ params }) {
   const article = getAutoArticle(slug);
   if (!article) return {};
   return {
-    title: fitTitle(article.title),
+    // ชื่อบน Google: บทความที่ชื่อเต็มยาวเกิน 60 ตัวใช้ชื่อสั้นจาก data/seoTitles.js เพื่อให้มีชื่อร้านต่อท้าย
+    // หัวข้อบนหน้า (H1) og:title และ headline ใน schema ยังใช้ชื่อเต็ม
+    title: fitTitle(ARTICLE_SEO_TITLES[article.slug] ?? article.title),
     description: article.description,
     keywords: article.keywords,
     openGraph: pageOpenGraph({

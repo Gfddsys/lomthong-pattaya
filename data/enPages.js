@@ -15,7 +15,7 @@ export const EN_PAGES = [
   {
     slug: "gold-melting",
     thPath: "/services/gold-melting",
-    title: "Gold Melting in Pattaya | Melt Old & Scrap Gold, XRF Tested",
+    title: "Gold Melting in Pattaya | Melt Old & Scrap Gold, XRF Tested | Hengsiri",
     description:
       "Gold melting in Pattaya: melt broken, scrap and 9K-18K gold into one bar. Weighed before and after, XRF tested in front of you. Sell for cash or take it home.",
     h1: "Gold Melting in Pattaya: Weighed and XRF Tested in Front of You",
@@ -108,7 +108,7 @@ export const EN_PAGES = [
   {
     slug: "sell-luxury-watch",
     thPath: "/services/watch-buying",
-    title: "Sell Your Luxury Watch in Pattaya | Rolex, Omega, Cartier, All Brands",
+    title: "Sell Your Luxury Watch in Pattaya | Rolex, Omega, Cartier | Hengsiri",
     description:
       "Sell a pre-owned watch of any brand in Pattaya: Rolex, Omega, Cartier, Patek Philippe, Seiko. Old, not running or no box is fine. Free quote, cash paid.",
     h1: "Sell Your Watch in Pattaya: Any Brand, Free Quote, Paid on the Spot",
@@ -191,7 +191,7 @@ export const EN_PAGES = [
   {
     slug: "xrf-gold-test",
     thPath: "/services/gold-checking",
-    title: "Free XRF Gold Test in Pattaya | Is My Gold Real? Know in Minutes",
+    title: "Free XRF Gold Test in Pattaya | Is My Gold Real? | Hengsiri",
     description:
       "Free XRF gold testing at both our Pattaya shops. Non-destructive, results in minutes, done in front of you. Check if gold is real or plated, and its exact karat.",
     h1: "Free XRF Gold Test in Pattaya: Real or Plated, Know in Minutes",
@@ -258,7 +258,7 @@ export const EN_PAGES = [
   {
     "slug": "sell-k-gold",
     "thPath": "/blog/ran-rub-sue-thong-k-pattaya-18k-14k-9k",
-    "title": "Sell 9K, 14K, 18K & Italian Gold in Pattaya | XRF Tested, Cash",
+    "title": "Sell 9K, 14K, 18K & Italian Gold in Pattaya | XRF Tested | Hengsiri",
     "description": "Sell foreign karat gold in Pattaya: 9K, 10K, 14K, 18K, 22K and Italian gold that Thai shops often refuse. XRF tested, paid for real gold content in Thai baht.",
     "h1": "Sell 9K, 14K, 18K and Italian Gold in Pattaya",
     "breadcrumb": "Sell 9K-18K gold",
@@ -430,7 +430,7 @@ export const EN_PAGES = [
   {
     "slug": "areas",
     "thPath": null,
-    "title": "Gold Buyer Near Jomtien, Walking Street, Pratumnak & Naklua | Pattaya",
+    "title": "Gold Buyer Near Jomtien, Walking Street, Pratumnak & Naklua | Hengsiri",
     "description": "Which of our 2 Pattaya gold shops is closest to you: Jomtien, Pratumnak, Walking Street, Beach Road, Terminal 21, Naklua, Thepprasit. Distances and tips.",
     "h1": "Selling Gold Near Jomtien, Walking Street, Pratumnak and Naklua",
     "breadcrumb": "Shops by area",
@@ -588,7 +588,7 @@ export const EN_PAGES = [
   {
     "slug": "faq",
     "thPath": null,
-    "title": "Selling Gold in Pattaya as a Foreigner: Questions & Answers",
+    "title": "Selling Gold in Pattaya as a Foreigner: Questions & Answers | Hengsiri",
     "description": "Answers for foreigners selling gold in Pattaya: passport, tourists, foreign karat gold, how the price is set, cash or transfer, XRF testing, safety.",
     "h1": "Selling Gold in Pattaya as a Foreigner: Your Questions Answered",
     "breadcrumb": "Questions & answers",

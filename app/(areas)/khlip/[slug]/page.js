@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
   // ข้อความในหน้าและ VideoObject ยังใช้ v.description ตามที่ร้านเขียนบน YouTube
   const description = v.metaDescription ?? v.description;
   return {
-    title: fitTitle(title),
+    title: fitTitle(v.seoTitle ?? title), // seoTitle: ชื่อบน Google เมื่อชื่อเต็มยาวเกิน 60 ตัว (data/videos.js)
     description,
     alternates: { canonical: `/khlip/${v.slug}` },
     openGraph: pageOpenGraph({

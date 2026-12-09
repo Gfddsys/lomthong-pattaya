@@ -19,7 +19,7 @@ export const revalidate = 300;
 const PATH = "/en/gold-price-today";
 // คำที่คนค้นจริง (Search Console 28 วันถึง 4 พ.ย. 2569): "96.5 gold price in thailand today" คนเห็นมากสุด (อันดับ 10)
 // ตามด้วย "gold rate today pattaya", "gold price today pattaya" → ชื่อหน้า/หัวข้อใส่ 96.5% และคำว่า gold rate (7 พ.ย. 2569)
-const TITLE = "96.5% Gold Price Today in Thailand | Pattaya Gold Rate per Baht";
+const TITLE = "96.5% Gold Price Today in Thailand | Pattaya Rate per Baht | Hengsiri";
 const DESCRIPTION =
   "Today's 96.5% Thai gold price from the Gold Traders Association, updated every 5 minutes. Gold rate per baht and per gram for 24K, 22K, 18K, 14K and 9K.";
 const BAR_GRAMS_PER_BAHT = 15.244;

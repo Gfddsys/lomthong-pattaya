@@ -23,7 +23,7 @@ const CHONBURI = getBranch("chonburi"); // สาขา 3 ในตัวเม�
 // คำที่คนค้น (Search Console 28 วันถึง 4 พ.ย. 2569 + คำที่ Google แนะนำ): "where to sell gold in pattaya",
 // "where to sell gold jewelry / bracelet / earring", "sell gold for cash near me" → ชื่อหน้าและ h1 ขึ้นต้นด้วย Where to sell (7 พ.ย. 2569)
 // นาฬิกาไม่อยู่ในคำอธิบายแล้ว (6 พ.ย. 2569 เว็บนาฬิกาของร้านเป็นหลักเรื่องนาฬิกา) แต่หน้านาฬิกาภาษาอังกฤษยังลิงก์จากรายการด้านล่าง
-const TITLE = "Where to Sell Gold in Pattaya | Gold Buyer, Cash on the Spot";
+const TITLE = "Where to Sell Gold in Pattaya: Gold Buyer, Cash on the Spot | Hengsiri";
 // 8 ธ.ค. 2569 ข้อ 4 รอบ 2: บอกครบ 3 สาขา (2 ในพัทยา + 1 ชลบุรี) ยาว 159 ตัวอักษร (เดิม 157)
 // เดิม "2 gold buyer shops in Pattaya, open daily. ... Free XRF test, cash in Thai baht."
 const DESCRIPTION =
