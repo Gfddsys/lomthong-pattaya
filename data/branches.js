@@ -4,6 +4,14 @@
    เอาลิงก์หน้าสาขา (/branch/<slug>) ไปใส่ช่อง "เว็บไซต์" ใน GBP ของสาขานั้น
    ============================================ */
 
+// ข้อมูลร้านที่เจ้าของร้านยืนยัน 8 ธ.ค. 2569 (ข้อมูลเพิ่มเติมประกอบคำสั่งงาน SEO รอบ 2) ใช้ทุกสาขา
+// ประสบการณ์: เขียนได้แค่ "ประสบการณ์ 30 ปี" ห้ามขยายความ เช่น ห้ามเขียนว่าเปิดร้านมา 30 ปี (สาขาแรกเปิดมาราว 3 ปี)
+//   ใช้ที่หน้าแรก หน้าสาขา และ schema · บทความห้ามอ้างจำนวนปี (ตัวตรวจบทความ)
+export const SHOP_EXPERIENCE = "ประสบการณ์ 30 ปี";
+// วิธีชำระเงินที่ร้านรับ (ลูกค้าจ่ายร้าน) — คนละเรื่องกับที่ร้านจ่ายเงินสดหรือโอนให้คนขายทอง
+export const SHOP_PAYMENT_TEXT = "เงินสด โอน บัตรเครดิต บัตรเดบิต และจ่ายผ่านมือถือ";
+export const SHOP_PAYMENT_SCHEMA = "เงินสด, โอนเงิน, บัตรเครดิต, บัตรเดบิต, จ่ายผ่านมือถือ"; // paymentAccepted ใน schema
+
 export const BRANCHES = [
   {
     slug: "pattaya-tai",
@@ -52,6 +60,8 @@ export const BRANCHES = [
     mapUrl: "https://maps.app.goo.gl/srotj15xvzwfWi9M6",
     // Place ID ของหมุดใน Google Maps ใช้เปิดหน้าเขียนรีวิวตรง (หน้า /reviews)
     placeId: "ChIJ686UVEaVAjER-wCurORn9Gw",
+    // ลิงก์ขอรีวิวของหมุด (เจ้าของร้านให้มา 8 ธ.ค. 2569) ใช้กับปุ่มเขียนรีวิว · ไปฟอร์มรีวิวของหมุดเดียวกับ placeId
+    gbpReviewUrl: "https://g.page/r/CfsArqzkZ_RsEAE/review",
     // เพจ Facebook ที่ดูแลสาขานี้ (พัทยาใต้ใช้เพจหลักของร้าน)
     facebookUrl: "https://www.facebook.com/hengsiripattaya",
     // สถานที่ที่คนในพื้นที่รู้จัก รอบสาขา (ชื่อตามหมุด Google Maps · ระยะเส้นตรงจากพิกัดหมุด วัด 29 ต.ค. 2026)
@@ -114,6 +124,7 @@ export const BRANCHES = [
       "https://maps.google.com/maps?cid=18375488596678420709&z=18&hl=th&output=embed",
     mapUrl: "https://maps.app.goo.gl/9vx9GVm6sDBE8RGXA",
     placeId: "ChIJEeEaq92VAjER5ShCa4XZAv8",
+    gbpReviewUrl: "https://g.page/r/CeUoQmuF2QL_EAE/review", // ลิงก์ขอรีวิวของหมุด (8 ธ.ค. 2569)
     facebookUrl: "https://www.facebook.com/hengsirinernplubwan/",
     nearby: [
       { name: "ตลาดสดเจ้าสัว", km: 0.1 },
@@ -220,6 +231,7 @@ export const BRANCHES = [
       "https://maps.google.com/maps?cid=13771955884715624272&z=18&hl=th&output=embed",
     mapUrl: "https://maps.app.goo.gl/JtUbFJbXFf2xCpP38",
     placeId: "ChIJu2aBdcpLHTERUEfTAunQH78",
+    gbpReviewUrl: "https://g.page/r/CVBH0wLp0B-_EAE/review", // ลิงก์ขอรีวิวของหมุด (8 ธ.ค. 2569)
     // ยังไม่มีเพจ Facebook ของสาขา → ใช้เพจหลักของร้าน
     facebookUrl: "https://www.facebook.com/hengsiripattaya",
     // ชื่อตามหมุด Google Maps · ระยะเส้นตรงจากพิกัดหมุดสาขา วัด 25 พ.ย. 2569
@@ -322,8 +334,9 @@ export const REVIEW_BRANCHES = [
 ];
 
 // ลิงก์เปิดหน้าเขียนรีวิวของสาขาบน Google Maps
+// ใช้ลิงก์ขอรีวิวของหมุด (gbpReviewUrl · เจ้าของร้านให้มา 8 ธ.ค. 2569) ก่อน · ไม่มีจึงสร้างจาก placeId (ไปฟอร์มเดียวกัน)
 export function reviewUrl(b) {
-  return `https://search.google.com/local/writereview?placeid=${b.placeId}`;
+  return b.gbpReviewUrl || `https://search.google.com/local/writereview?placeid=${b.placeId}`;
 }
 
 // ลิงก์เปิดหมุดสาขาในแอป Google Maps (มือถือที่มีแอปจะเด้งเข้าแอปเอง ลูกค้าล็อกอินอยู่แล้ว)

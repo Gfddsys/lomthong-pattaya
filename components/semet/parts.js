@@ -5,6 +5,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SEMET_SITE } from "@/data/semetChonburi";
+import { SHOP_PAYMENT_SCHEMA } from "@/data/branches";
 import s from "./semet.module.css";
 
 /* metadata ของแต่ละหน้า: title / description / canonical และ meta สำหรับแชร์ (og: twitter:) เป็นของสาขานั้นทั้งหมด
@@ -211,12 +212,15 @@ export function pageJsonLd({ siteUrl, path, title, description, faq, site = SEME
     {
       "@type": "JewelryStore",
       "@id": storeId,
-      name: b.name,
-      alternateName: b.gbpName,
+      // ชื่อหลัก = ชื่อหมุด Google ตรงทุกตัวอักษร เหมือน schema ของเว็บหลัก (ข้อมูลเพิ่มเติมจากร้าน 8 ธ.ค. 2569)
+      // ชื่อที่หน้าโฆษณาใช้เรียกสาขา (เช่น "เฮงศิริ สาขาพัทยาใต้") เป็นชื่อรอง · ตัวตรวจ scripts/check-semet.mjs และ check-pattaya-tai.mjs เช็กทั้งคู่
+      name: b.gbpName,
+      alternateName: b.name,
       // หน้าสาขาบนเว็บหลัก (@id เดียวกัน) · รูปหน้าร้านของสาขา · ช่วงราคาแบบเดียวกับทุกสาขา (lib/schema.js)
       url: storeId.split("#")[0],
       image: `${siteUrl}${site.share.image.url}`,
       priceRange: "฿",
+      paymentAccepted: SHOP_PAYMENT_SCHEMA, // วิธีชำระเงินที่ร้านรับ (data/branches.js · เจ้าของร้านยืนยัน 8 ธ.ค. 2569)
       telephone: b.phoneE164,
       address: {
         "@type": "PostalAddress",

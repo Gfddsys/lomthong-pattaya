@@ -61,7 +61,7 @@ export const TAI = {
   // หมุดพัทยาใต้มีเบอร์เดียว (092 883 9799) → ไม่แสดงเบอร์ที่ 2
   showPhone2: false,
   lineId: "@hengsiri",
-  lineUrl: "https://line.me/ti/p/~@hengsiri",
+  lineUrl: "https://lin.ee/7uAv563", // ลิงก์เพิ่มเพื่อนของร้าน (8 ธ.ค. 2569) บัญชีเดียวกับ @hengsiri
   cid: "7851014282260906235",
   placeId: "ChIJ686UVEaVAjER-wCurORn9Gw",
   mapsUrl: "https://maps.google.com/?cid=7851014282260906235",

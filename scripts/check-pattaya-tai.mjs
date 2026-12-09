@@ -108,7 +108,8 @@ for (const p of TAI_PAGES) {
     const wk = spec.find((h) => (h.dayOfWeek || []).includes("Monday")) || {};
     const we = spec.find((h) => (h.dayOfWeek || []).includes("Sunday")) || {};
     for (const [k, got, want] of [
-      ["ชื่อร้าน", store.name, TAI.name],
+      ["ชื่อร้าน = ชื่อหมุด Google", store.name, TAI.gbpName],
+      ["ชื่อรอง = ชื่อที่หน้าใช้", store.alternateName, TAI.name],
       ["@id", store["@id"], `https://www.xn--72c5ab1amkp1ctc0co.com${TAI.schemaId}`],
       ["ที่อยู่", `${store.address?.streetAddress} ${store.address?.postalCode}`, `${TAI.streetAddress} ${TAI.postalCode}`],
       ["เบอร์ 092-883-9799", store.telephone, "+66928839799"],

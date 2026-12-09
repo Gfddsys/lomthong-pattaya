@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { reviewCount } from "@/data/reviewStats";
-import { BRANCHES, getBranch, hoursShort } from "@/data/branches";
+import { BRANCHES, SHOP_EXPERIENCE, SHOP_PAYMENT_TEXT, getBranch, hoursShort, reviewUrl } from "@/data/branches";
 import { CONTACT } from "@/data/contact";
 import { MELT_BONUS_HOOK, MELT_BONUS_LINE, MELT_BONUS_TERMS } from "@/data/meltBonus";
 import { servicesData } from "@/data/services";
@@ -58,8 +58,9 @@ function branchFaq(b) {
       a: `ได้ ส่งรูปตั๋วจำนำพร้อมยอดไถ่มาทาง LINE ${CONTACT.lineId} ร้านประเมินว่าคุ้มไหม แล้วนัดช่วยไถ่ถอนให้`,
     },
     {
+      // วันหยุดนักขัตฤกษ์เปิดตามเวลาปกติ ไม่มีวันหยุด (เจ้าของร้านยืนยัน 8 ธ.ค. 2569 · เดิมบอกให้โทรถามก่อน)
       q: `ร้านรับซื้อทอง${b.area} เปิดกี่โมง เปิดวันอาทิตย์ไหม`,
-      a: `${b.hours} รวมวันเสาร์ อาทิตย์${b.schedule.every((t) => t.closes >= "21:00") ? ` เปิดถึง ${b.schedule[0].closes} น. เลิกงานแล้วแวะมาได้` : ""} · วันหยุดนักขัตฤกษ์โทรถามก่อนได้ที่ ${CONTACT.phoneDisplay}`,
+      a: `${b.hours} รวมวันเสาร์ อาทิตย์${b.schedule.every((t) => t.closes >= "21:00") ? ` เปิดถึง ${b.schedule[0].closes} น. เลิกงานแล้วแวะมาได้` : ""} · วันหยุดนักขัตฤกษ์ก็เปิดตามเวลาปกติ ไม่มีวันหยุด`,
     },
     // 3 ข้อนี้เคยเหมือนกันทุกตัวอักษรทั้ง 3 สาขา → ใส่ชื่อสาขาในคำถามและคำตอบ (2 ธ.ค. 2569)
     // กติกา Google: คำถาม-คำตอบเดียวกันใส่ FAQ schema ได้หน้าเดียวทั้งเว็บ
@@ -187,9 +188,10 @@ export default async function BranchPage({ params }) {
 
       <header className="blog-article-header">
         <h1>{b.h1 ?? `ร้านทอง ${b.area} — รับซื้อทอง หลอมทอง`}</h1>
-        <div className="blog-article-meta">
+        <div className="blog-article-meta branch-meta">
           <span>📍 {b.shortName}</span>
           <span>{reviewCount(b.slug) > 0 ? `⭐ Google รีวิว ${reviewCount(b.slug)}` : "✨ สาขาใหม่"}</span>
+          <span>🏅 {SHOP_EXPERIENCE}</span>
           <span>🕐 {hoursShort(b)}</span>
           {/* ลิงก์หน้าอังกฤษของสาขานี้ (8 ธ.ค. 2569 · พี่สั่ง): ลูกค้าต่างชาติที่กดเว็บไซต์จากหมุด Google มาลงหน้านี้
               เดิมมีแค่แท็กคู่ภาษาให้ Google · prefetch ปิด ไม่ให้ลูกค้าไทยโหลดหน้าอังกฤษล่วงหน้าเปลืองเน็ต */}
@@ -297,9 +299,12 @@ export default async function BranchPage({ params }) {
         <ul>
           <li><strong>ที่อยู่:</strong> {b.address}</li>
           <li><strong>เวลาทำการ:</strong> {b.hours}</li>
+          <li><strong>รับชำระเงิน:</strong> {SHOP_PAYMENT_TEXT}</li>
           <li><strong>โทรศัพท์:</strong> <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></li>
           <li><strong>LINE:</strong> <a href={CONTACT.lineUrl} target="_blank" rel="noopener noreferrer">{CONTACT.lineId}</a></li>
           <li><strong>Facebook:</strong> <a href={b.facebookUrl} target="_blank" rel="noopener noreferrer">เพจ{b.slug === 'noen-plap-wan' ? 'สาขาเนินพลับหวาน' : 'หลักของร้าน'}</a></li>
+          {/* ลิงก์ขอรีวิวของหมุดสาขานี้ (เจ้าของร้านให้มา 8 ธ.ค. 2569) · ไม่ใช่ปุ่มติดต่อ ตัวนับคลิกจึงไม่นับ */}
+          <li><strong>รีวิว:</strong> <a href={reviewUrl(b)} target="_blank" rel="noopener noreferrer">เขียนรีวิวสาขานี้บน Google</a></li>
         </ul>
         {b.updated && (
           <p className="note">

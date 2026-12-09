@@ -12,7 +12,9 @@ export const CONTACT = {
   phoneHref: "tel:0928839799", // ← เบอร์โทรจริง (ไม่มีขีด)
   phoneE164: "+66928839799", // รูปแบบสากล ใช้ใน schema (Google แนะนำให้มีรหัสประเทศ)
   lineId: "@hengsiri", // ยืนยันกับเจ้าของร้านแล้ว 19 ต.ค. 2026
-  lineUrl: "https://line.me/ti/p/~@hengsiri", // LINE จริงของร้าน (ยืนยันแล้ว)
+  // ปุ่ม LINE ทุกปุ่มใช้ลิงก์เพิ่มเพื่อนที่เจ้าของร้านให้มา 8 ธ.ค. 2569 (บัญชีเดียวกับ @hengsiri · รหัสบัญชี @dvz6301m)
+  lineUrl: "https://lin.ee/7uAv563",
+  lineProfileUrl: "https://line.me/ti/p/~@hengsiri", // หน้าบัญชี LINE ของร้าน ใช้ใน schema (sameAs) แบบเดิม
   facebookUrl: "https://www.facebook.com/hengsiripattaya", // เพจ Facebook จริงของร้าน
   // บัญชีโซเชียลอื่นของร้าน (เจ้าของร้านยืนยัน 19 ต.ค. 2026) ใช้ทั้งปุ่มในเว็บและ sameAs ใน schema
   tiktokUrl: "https://www.tiktok.com/@hengsiri.official",

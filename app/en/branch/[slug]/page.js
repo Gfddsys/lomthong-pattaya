@@ -131,7 +131,7 @@ function enBranchFaq(p, b, areas) {
     },
     {
       q: `When is the ${n} open? Is it open on Sunday?`,
-      a: `The ${n} is open every day, including Saturday and Sunday: ${hoursEn(b)}.${isLate(b) ? ` It is open until ${b.schedule[0].closes}, so you can drop by after work.` : ""} On public holidays, you can call ${CONTACT.phoneDisplay} to check first.`,
+      a: `The ${n} is open every day, including Saturday and Sunday: ${hoursEn(b)}.${isLate(b) ? ` It is open until ${b.schedule[0].closes}, so you can drop by after work.` : ""} It is also open on public holidays, at the usual hours.`,
     },
     {
       q: `What do I need to sell gold at the ${n}?`,

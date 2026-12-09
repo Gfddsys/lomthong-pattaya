@@ -106,7 +106,8 @@ for (const p of SEMET_PAGES) {
   else {
     const h = store.openingHoursSpecification || {};
     for (const [k, got, want] of [
-      ["ชื่อร้าน", store.name, SEMET.name],
+      ["ชื่อร้าน = ชื่อหมุด Google", store.name, SEMET.gbpName],
+      ["ชื่อรอง = ชื่อที่หน้าใช้", store.alternateName, SEMET.name],
       ["ที่อยู่", `${store.address?.streetAddress} ${store.address?.postalCode}`, `${SEMET.streetAddress} ${SEMET.postalCode}`],
       ["เบอร์ 092-883-9799", store.telephone, "+66928839799"],
       ["เปิด 10:00", h.opens, "10:00"],

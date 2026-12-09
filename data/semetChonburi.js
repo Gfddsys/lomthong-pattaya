@@ -38,7 +38,7 @@ export const SEMET = {
   // LINE: พี่ตอบ 28 พ.ย. 2569 ว่า @dvz6301m หรือ @hengsiri ก็ได้ → ใช้ @hengsiri ให้ตรงกับประตูหน้าร้าน (แอดไลน์ @hengsiri + QR)
   // คำอธิบายบนหมุด Google และทั้งเว็บ (data/contact.js ร้านยืนยัน 19 ต.ค. 2026) · ถ้าจะใช้ @dvz6301m แก้ 2 บรรทัดนี้
   lineId: "@hengsiri",
-  lineUrl: "https://line.me/ti/p/~@hengsiri",
+  lineUrl: "https://lin.ee/7uAv563", // ลิงก์เพิ่มเพื่อนของร้าน (8 ธ.ค. 2569) บัญชีเดียวกับ @hengsiri
   cid: "13771955884715624272",
   placeId: "ChIJu2aBdcpLHTERUEfTAunQH78",
   mapsUrl: "https://maps.google.com/?cid=13771955884715624272",
