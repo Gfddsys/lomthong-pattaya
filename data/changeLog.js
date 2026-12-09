@@ -12,9 +12,9 @@
 export const CHANGE_LOG = [
   {
     date: "2026-12-09",
-    label: "รอบ 2 ข้อ 6–9 + ข้อมูลร้าน",
+    label: "รอบ 2 ข้อ 6–9 + ข้อมูลร้าน + ชื่อหน้า",
     title:
-      "คำสั่งงาน SEO รอบ 2 ข้อ 6–8: ชื่อบทความร้านทองพัทยา · หน้าแรกเร็วขึ้น · ป้ายราคาทอง · หน้าคลิป 3 หน้า · ลิงก์ภายใน 7 หน้า · บทความวิธีคิดราคาทองตามเปอร์เซ็นต์ · ข้อ 9: ตัวนับเริ่มจำว่าลูกค้ามาจากไหน + หน้า privacy ข้อ 1 · ข้อมูลร้าน 8 ธ.ค. (ขึ้นค่ำ 9 ธ.ค.): ปุ่ม LINE ทุกจุดใช้ลิงก์ lin.ee · ท้ายเว็บ ประสบการณ์ 30 ปี · หน้าสาขา: วิธีชำระเงิน ลิงก์เขียนรีวิว วันหยุดนักขัตฤกษ์เปิดตามเวลาปกติ",
+      "คำสั่งงาน SEO รอบ 2 ข้อ 6–8: ชื่อบทความร้านทองพัทยา · หน้าแรกเร็วขึ้น · ป้ายราคาทอง · หน้าคลิป 3 หน้า · ลิงก์ภายใน 7 หน้า · บทความวิธีคิดราคาทองตามเปอร์เซ็นต์ · ข้อ 9: ตัวนับเริ่มจำว่าลูกค้ามาจากไหน + หน้า privacy ข้อ 1 · ข้อมูลร้าน 8 ธ.ค. (ขึ้นค่ำ 9 ธ.ค.): ปุ่ม LINE ทุกจุดใช้ลิงก์ lin.ee · ท้ายเว็บ ประสบการณ์ 30 ปี · หน้าสาขา: วิธีชำระเงิน ลิงก์เขียนรีวิว วันหยุดนักขัตฤกษ์เปิดตามเวลาปกติ · ข้อ 1 ต่อ (ขึ้นดึก 9 ธ.ค.): ชื่อหน้าบน Google มีชื่อร้านเฮงศิริต่อท้ายครบอีก 35 หน้า (บทความ 15 · บริการ 5 · นาฬิกา 3 · หน้าอังกฤษ 8 · สาขาชลบุรี · คลิป 1 · /blog · /ran-lomthong-klai-chan)",
     // ไม่ใส่ pages = เทียบทั้งเว็บ: รอบค่ำ 9 ธ.ค. เปลี่ยนทุกหน้า (ปุ่ม LINE + ท้ายเว็บ) และวันเดียวกันต้องรวมเป็นรายการเดียว
     // หน้าที่แก้ในข้อ 6–9 (รอบเช้า 9 ธ.ค.) เผื่อดูย้อนหลัง:
     //   /
@@ -32,6 +32,42 @@ export const CHANGE_LOG = [
     //   /khlip/khai-waen-thong-khao-18k-fang-phet
     //   /khlip/lom-krop-phra-ngoen-kao
     //   /privacy
+    // หน้าที่เปลี่ยนชื่อหน้า (title) ในข้อ 1 รอบดึก 9 ธ.ค. 35 หน้า เผื่อเทียบคลิกและอันดับย้อนหลัง:
+    //   /blog/wi-thi-kamnuan-rakha-khai-thong-kao
+    //   /blog/gold-salung-gram-converter-pattaya
+    //   /blog/check-real-gold
+    //   /blog/ran-rub-sue-thong-k-pattaya-18k-14k-9k
+    //   /services/silver-buying
+    //   /services/watch-buying
+    //   /en/gold-price-today
+    //   /blog/khai-thong-tong-chai-ekasan-arai-pattaya
+    //   /blog/wi-thi-khit-rakha-lomthong-pattaya
+    //   /en
+    //   /blog/khai-fak-thong-kap-jamnam-thong-tang-kan-yang-ngai
+    //   /services/gold-melting
+    //   /en/faq
+    //   /ran-lomthong-klai-chan
+    //   /en/sell-k-gold
+    //   /services/gold-checking
+    //   /blog/sell-brand-name-watch-pattaya-cash
+    //   /branch/chonburi
+    //   /blog
+    //   /rap-sue-nalika/casio-g-shock
+    //   /en/areas
+    //   /en/sell-luxury-watch
+    //   /en/gold-melting
+    //   /blog/sell-gold-amulet-frame-pattaya
+    //   /rap-sue-nalika/seiko
+    //   /blog/gold-weight-not-match-receipt-pattaya
+    //   /blog/sell-gold-earring-pattaya
+    //   /blog/sell-gold-scraps-powder-pattaya
+    //   /services/online-valuation
+    //   /blog/estimate-gold-price-line-pattaya
+    //   /blog/xrf-gold-testing-pattaya-free
+    //   /en/xrf-gold-test
+    //   /rap-sue-nalika/cartier
+    //   /khlip/khrueang-ngoen-kao-mi-kha
+    //   /blog/sell-gold-90-percent-pattaya
   },
   {
     date: "2026-12-08",
