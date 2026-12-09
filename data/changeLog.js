@@ -12,26 +12,26 @@
 export const CHANGE_LOG = [
   {
     date: "2026-12-09",
-    label: "รอบ 2 ข้อ 6–9",
+    label: "รอบ 2 ข้อ 6–9 + ข้อมูลร้าน",
     title:
-      "คำสั่งงาน SEO รอบ 2 ข้อ 6–8: ชื่อบทความร้านทองพัทยา · หน้าแรกเร็วขึ้น · ป้ายราคาทอง · หน้าคลิป 3 หน้า · ลิงก์ภายใน 7 หน้า · บทความวิธีคิดราคาทองตามเปอร์เซ็นต์ · ข้อ 9: ตัวนับเริ่มจำว่าลูกค้ามาจากไหน + หน้า privacy ข้อ 1",
-    pages: [
-      "/",
-      "/rakha-thong-wan-nee",
-      "/services/gold-buying",
-      "/blog/ran-thong-pattaya-nai-di",
-      "/blog/wi-thi-kamnuan-rakha-khai-thong-kao",
-      "/blog/pattaya-gold-chub-hum-plated-rap-sue-mai",
-      "/blog/pattaya-gold-melting-service-time",
-      "/blog/ran-rub-sue-thong-k-pattaya-18k-14k-9k",
-      "/blog/sell-inherited-gold-pattaya",
-      "/blog/sell-melted-gold-bar-chonburi",
-      "/blog/silver-925-buying-price-calculation-pattaya",
-      "/khlip/lomthong-khai-124922-baht",
-      "/khlip/khai-waen-thong-khao-18k-fang-phet",
-      "/khlip/lom-krop-phra-ngoen-kao",
-      "/privacy",
-    ],
+      "คำสั่งงาน SEO รอบ 2 ข้อ 6–8: ชื่อบทความร้านทองพัทยา · หน้าแรกเร็วขึ้น · ป้ายราคาทอง · หน้าคลิป 3 หน้า · ลิงก์ภายใน 7 หน้า · บทความวิธีคิดราคาทองตามเปอร์เซ็นต์ · ข้อ 9: ตัวนับเริ่มจำว่าลูกค้ามาจากไหน + หน้า privacy ข้อ 1 · ข้อมูลร้าน 8 ธ.ค. (ขึ้นค่ำ 9 ธ.ค.): ปุ่ม LINE ทุกจุดใช้ลิงก์ lin.ee · ท้ายเว็บ ประสบการณ์ 30 ปี · หน้าสาขา: วิธีชำระเงิน ลิงก์เขียนรีวิว วันหยุดนักขัตฤกษ์เปิดตามเวลาปกติ",
+    // ไม่ใส่ pages = เทียบทั้งเว็บ: รอบค่ำ 9 ธ.ค. เปลี่ยนทุกหน้า (ปุ่ม LINE + ท้ายเว็บ) และวันเดียวกันต้องรวมเป็นรายการเดียว
+    // หน้าที่แก้ในข้อ 6–9 (รอบเช้า 9 ธ.ค.) เผื่อดูย้อนหลัง:
+    //   /
+    //   /rakha-thong-wan-nee
+    //   /services/gold-buying
+    //   /blog/ran-thong-pattaya-nai-di
+    //   /blog/wi-thi-kamnuan-rakha-khai-thong-kao
+    //   /blog/pattaya-gold-chub-hum-plated-rap-sue-mai
+    //   /blog/pattaya-gold-melting-service-time
+    //   /blog/ran-rub-sue-thong-k-pattaya-18k-14k-9k
+    //   /blog/sell-inherited-gold-pattaya
+    //   /blog/sell-melted-gold-bar-chonburi
+    //   /blog/silver-925-buying-price-calculation-pattaya
+    //   /khlip/lomthong-khai-124922-baht
+    //   /khlip/khai-waen-thong-khao-18k-fang-phet
+    //   /khlip/lom-krop-phra-ngoen-kao
+    //   /privacy
   },
   {
     date: "2026-12-08",
