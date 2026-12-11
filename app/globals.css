@@ -641,6 +641,12 @@ button {
   /* ไม่มี animation fadeInUp แล้ว (2 ธ.ค. 2569): H1 เป็น LCP บนมือถือ ต้องวาดพร้อมจอแรก */
 }
 
+/* หัวข้อหน้าแรก (12 ธ.ค. 2569): ขึ้นบรรทัดใหม่ได้เฉพาะระหว่างวลี ไม่ตัดกลางคำ เช่น "ขาย / ทอง" */
+.hero h1 .hero-h1-part,
+.hero h1 .gold-text {
+  white-space: nowrap;
+}
+
 .hero h1 .gold-text {
   /* เฉดทองมีแถบสว่างวิ่งผ่าน เห็นการไล่สีชัด */
   background: linear-gradient(
@@ -2257,6 +2263,14 @@ a.contact-item--link:hover {
   .floating-contact {
     bottom: var(--space-lg);
     right: var(--space-lg);
+  }
+}
+
+/* หัวข้อหน้าแรกบนจอเล็ก (12 ธ.ค. 2569): ที่ 28px บรรทัดแรก "เฮงศิริ รับซื้อทอง ขายทอง" กว้าง 323px
+   แต่จอ 360px มีที่ 312px → ลดเป็น 26px ให้บรรทัดแรกอยู่ครบ และ "พัทยา - ชลบุรี" อยู่บรรทัดที่ 2 เหมือนจอ 375px */
+@media (max-width: 370px) {
+  .hero h1 {
+    font-size: 1.625rem;
   }
 }
 
