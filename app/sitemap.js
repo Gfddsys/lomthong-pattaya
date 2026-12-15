@@ -40,11 +40,11 @@ export default function sitemap() {
 
   const EN_GUIDES_LASTMOD = new Date("2026-12-08"); // 8 ธ.ค. ป้ายบนหัวหน้าและท้ายหน้าบอกครบ 3 สาขา (ข้อ 4 รอบ 2) · เดิม 19 ต.ค. วันที่เพิ่มหน้าอังกฤษชุดที่ 2
   const enGuidePages = [
-    ...EN_PAGES.map((p) => ({ url: `${baseUrl}/en/${p.slug}`, langs: p.thPath ? pairLangs(p.thPath) : null })),
+    ...EN_PAGES.map((p) => ({ url: `${baseUrl}/en/${p.slug}`, langs: p.thPath ? pairLangs(p.thPath) : null, updated: p.updated })),
     { url: `${baseUrl}/en/gold-price-today`, langs: pairLangs("/rakha-thong-wan-nee") },
-  ].map(({ url, langs }) => ({
+  ].map(({ url, langs, updated }) => ({
     url,
-    lastModified: EN_GUIDES_LASTMOD,
+    lastModified: updated ? new Date(updated) : EN_GUIDES_LASTMOD, // หน้าที่แก้ทีหลังใส่ "updated" ใน data/enPages.js
     changeFrequency: "monthly",
     priority: 0.7,
     ...(langs && { alternates: { languages: langs } }),

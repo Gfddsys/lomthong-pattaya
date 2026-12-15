@@ -28,7 +28,7 @@ export const VIDEOS = [
     uploadDate: "2026-08-28T05:00:09-07:00",
     seconds: 71,
     pages: ["home", "gold-melting", "gold-buying"],
-    articles: ["wi-thi-kamnuan-rakha-khai-thong-kao", "check-real-gold", "wi-thi-khit-rakha-lomthong-pattaya"],
+    articles: ["wi-thi-kamnuan-rakha-khai-thong-kao", "check-real-gold", "wi-thi-khit-rakha-lomthong-pattaya", "pattaya-gold-chub-hum-plated-rap-sue-mai"],
     summary: "ทองรูปพรรณที่ลูกค้าเก็บไว้นาน หลอมแล้วชั่ง ตรวจเปอร์เซ็นต์ และคิดเงินให้ดูครบในคลิปเดียว",
     moments: [
       [0, "ลูกค้านำทองรูปพรรณที่เก็บไว้นานมากมาหลอมขาย"],
@@ -74,7 +74,7 @@ export const VIDEOS = [
     uploadDate: "2026-09-07T19:00:21-07:00",
     seconds: 149,
     pages: ["home", "jewelry-buying", "gold-buying"],
-    articles: ["ran-rub-sue-thong-k-pattaya-18k-14k-9k"],
+    articles: ["ran-rub-sue-thong-k-pattaya-18k-14k-9k", "pattaya-gold-chub-hum-plated-rap-sue-mai"],
     summary: "ลูกค้าเคยโดนกดราคาที่อื่น นำชิ้นงานทอง K หลายชิ้นมาขาย ร้านแกะเม็ดออกแล้วซื้อตามเปอร์เซ็นต์ที่ตรวจได้",
     moments: [
       [0, "ลูกค้าเล่าว่าเคยนำไปขายร้านอื่นแล้วโดนกดราคาเยอะ"],

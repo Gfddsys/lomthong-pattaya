@@ -257,6 +257,7 @@ export const EN_PAGES = [
   },
   {
     "slug": "sell-k-gold",
+    "updated": "2026-12-16",
     "thPath": "/blog/ran-rub-sue-thong-k-pattaya-18k-14k-9k",
     "title": "Sell 9K, 14K, 18K & Italian Gold in Pattaya | XRF Tested | Hengsiri",
     "description": "Sell foreign karat gold in Pattaya: 9K, 10K, 14K, 18K, 22K and Italian gold that Thai shops often refuse. XRF tested, paid for real gold content in Thai baht.",
@@ -389,6 +390,21 @@ export const EN_PAGES = [
       {
         "type": "p",
         "text": "A piece bought at a jeweler includes design, brand, taxes and the retail margin. When you sell, in any country, only the gold content is paid. The gold itself is priced on the world market, so the gold value in Pattaya is close to what you would get at home."
+      },
+      {
+        "type": "h2",
+        "text": "Real examples from our counter"
+      },
+      {
+        "type": "p",
+        "text": "Two pieces customers sold to us, both filmed in the shop (videos in Thai):"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**18K gold watch case.** The watch parts were taken out first, then the case was melted. It weighed **12.41 g** and tested **75.21%** on the XRF, which is 18K. That is about **9.33 g of pure gold** (12.41 × 75.21%), and the gold content is what was paid for at that day's price. [Watch the video](/khlip/lom-ruean-nalika-thong-41910-baht)",
+          "**18K white-gold ring with diamonds.** The customer brought several karat-gold pieces. Our staff went through them one by one, took the diamonds out and handed them back, then melted the gold together. The shop pays for the percentage the test shows, and the customer can watch the whole time. [Watch the video](/khlip/khai-waen-thong-khao-18k-fang-phet)"
+        ]
       },
       {
         "type": "h2",
