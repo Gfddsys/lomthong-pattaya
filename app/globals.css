@@ -3577,6 +3577,11 @@ a.contact-item--link:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* กล่องคลิปท้ายบทความ: 2 คลิปเคียงกัน ไม่กว้างเต็มคอลัมน์ (คลิปแนวตั้งจะสูงเกินจอ) · 16 ธ.ค. 2569 */
+.blog-article-content .video-shorts-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 26rem;
+}
 .short-card {
   margin: 0;
 }

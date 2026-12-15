@@ -1,6 +1,7 @@
 /* ============================================
    คลิปสั้นของร้านบน YouTube (ช่อง @หลอมทองพัทยา) ที่ฝังในเว็บ
    - pages: หน้าที่จะโชว์คลิปนี้ ("home" = หน้าแรก, ที่เหลือคือ slug ของหน้าบริการ)
+   - articles (ไม่ใส่ก็ได้): slug บทความที่โชว์คลิปนี้ท้ายเนื้อหา (กล่อง "ดูเคสจริงในคลิปของร้าน" บทความละไม่เกิน 2 คลิป) ใส่เฉพาะคลิปที่ตรงเรื่องในบทความ
    - uploadDate/seconds ใช้ทำข้อมูล VideoObject ให้ Google (ต้องตรงกับบน YouTube)
    - slug/headline ใช้ทำหน้าดูคลิป /khlip/<slug> หน้าละ 1 คลิป (Google จัดทำดัชนีวิดีโอเฉพาะหน้าที่มีคลิปเป็นเนื้อหาหลัก)
      headline ต้องเป็นสิ่งที่อยู่ในคลิปจริง ตัวเลขเอาจากคำอธิบายคลิปเท่านั้น
@@ -27,6 +28,7 @@ export const VIDEOS = [
     uploadDate: "2026-08-28T05:00:09-07:00",
     seconds: 71,
     pages: ["home", "gold-melting", "gold-buying"],
+    articles: ["wi-thi-kamnuan-rakha-khai-thong-kao", "check-real-gold", "wi-thi-khit-rakha-lomthong-pattaya"],
     summary: "ทองรูปพรรณที่ลูกค้าเก็บไว้นาน หลอมแล้วชั่ง ตรวจเปอร์เซ็นต์ และคิดเงินให้ดูครบในคลิปเดียว",
     moments: [
       [0, "ลูกค้านำทองรูปพรรณที่เก็บไว้นานมากมาหลอมขาย"],
@@ -50,6 +52,7 @@ export const VIDEOS = [
     uploadDate: "2026-08-26T17:00:34-07:00",
     seconds: 85,
     pages: ["home", "watch-buying"],
+    articles: ["wi-thi-kamnuan-rakha-khai-thong-kao", "ran-rub-sue-thong-k-pattaya-18k-14k-9k", "check-real-gold", "wi-thi-khit-rakha-lomthong-pattaya"],
     summary: "นาฬิกาตัวเรือนทองคำ แกะชิ้นส่วนแล้วหลอม ตรวจเปอร์เซ็นต์ และมีสูตรคิดเงินให้ดูทีละขั้น",
     moments: [
       [0, "ลูกค้านำนาฬิกาตัวเรือนทองคำมาหลอมขาย พนักงานบอกว่าหลายคนยังไม่รู้ว่านาฬิกาก็เป็นทองได้"],
@@ -71,6 +74,7 @@ export const VIDEOS = [
     uploadDate: "2026-09-07T19:00:21-07:00",
     seconds: 149,
     pages: ["home", "jewelry-buying", "gold-buying"],
+    articles: ["ran-rub-sue-thong-k-pattaya-18k-14k-9k"],
     summary: "ลูกค้าเคยโดนกดราคาที่อื่น นำชิ้นงานทอง K หลายชิ้นมาขาย ร้านแกะเม็ดออกแล้วซื้อตามเปอร์เซ็นต์ที่ตรวจได้",
     moments: [
       [0, "ลูกค้าเล่าว่าเคยนำไปขายร้านอื่นแล้วโดนกดราคาเยอะ"],
@@ -199,6 +203,11 @@ export const KHLIP_UPDATED = "2026-12-08";
 
 export function videosFor(page) {
   return VIDEOS.filter((v) => v.pages.includes(page));
+}
+
+// คลิปท้ายบทความ (ช่อง articles) · 16 ธ.ค. 2569
+export function videosForArticle(slug) {
+  return VIDEOS.filter((v) => v.articles?.includes(slug));
 }
 
 export function getVideo(slug) {

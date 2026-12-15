@@ -13,6 +13,7 @@ import { BRANCHES, directionsUrl } from "@/data/branches";
 import { MELT_BONUS_HOOK } from "@/data/meltBonus";
 import { fitTitle, pageOpenGraph } from "@/lib/seoMeta";
 import { ARTICLE_SEO_TITLES } from "@/data/seoTitles";
+import VideoShorts from "@/components/VideoShorts";
 
 /* ============================================================
    หน้าบทความอัตโนมัติ
@@ -193,6 +194,9 @@ export default async function AutoArticlePage({ params }) {
         {article.sections.slice(lead).map((block, i) => (
           <Section key={i + lead} block={block} id={headingIds.get(i + lead)} />
         ))}
+
+        {/* คลิปจริงของร้านที่ตรงกับเรื่องในบทความ (data/videos.js ช่อง articles) ไม่มีคลิปก็ไม่โชว์ · 16 ธ.ค. 2569 */}
+        <VideoShorts article={article.slug} title="ดูเคสจริงในคลิปของร้าน" pageUrl={`/blog/${article.slug}`} limit={2} />
 
         {article.faq.length > 0 && (
           <>
