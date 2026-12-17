@@ -83,7 +83,7 @@ export default function PattayaTaiHome() {
             <li key={h}>{h}</li>
           ))}
         </ul>
-        <Photo photo={TAI_PHOTOS.inside} />
+        <Photo photo={TAI_PHOTOS.windowSigns} />
       </section>
 
       <section className={s.section}>

@@ -223,7 +223,7 @@ export default async function BranchPage({ params }) {
             <div key={src} className="branch-photo">
               <Image
                 src={src}
-                alt={i === 0 ? `หน้าร้านเฮงศิริ หลอมทองพัทยา ${b.shortName} รับหลอมทอง รับซื้อทอง` : `เคาน์เตอร์ตรวจทองต่อหน้าลูกค้า ร้านเฮงศิริ ${b.shortName}`}
+                alt={b.photoAlts?.[i] ? b.photoAlts[i] : i === 0 ? `หน้าร้านเฮงศิริ หลอมทองพัทยา ${b.shortName} รับหลอมทอง รับซื้อทอง` : `เคาน์เตอร์ตรวจทองต่อหน้าลูกค้า ร้านเฮงศิริ ${b.shortName}`}
                 fill
                 sizes="(max-width: 768px) 50vw, 400px"
                 style={{ objectFit: "cover" }}

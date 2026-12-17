@@ -323,7 +323,7 @@ export default async function EnBranchPage({ params }) {
             <div key={src} className="branch-photo">
               <Image
                 src={src}
-                alt={i === 0 ? `Storefront of Hengsiri ${b.nameEn}, gold buyer and gold melting` : `Gold testing counter in front of customers at Hengsiri ${b.nameEn}`}
+                alt={b.photoAltsEn?.[i] ? b.photoAltsEn[i] : i === 0 ? `Storefront of Hengsiri ${b.nameEn}, gold buyer and gold melting` : `Gold testing counter in front of customers at Hengsiri ${b.nameEn}`}
                 fill
                 sizes="(max-width: 768px) 50vw, 400px"
                 style={{ objectFit: "cover" }}
