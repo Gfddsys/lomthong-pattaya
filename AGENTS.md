@@ -75,7 +75,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - ไฟล์ส่วนใหญ่ขึ้นบรรทัดแบบ CRLF แก้แล้วต้องคงแบบเดิมของไฟล์นั้น
 - หน้าที่แก้ต้องดูที่จอมือถือกว้าง 360px ว่าไม่ล้นจอ
 - ฟอนต์หัวข้อ (Prompt) ตัดมาเฉพาะตัวอักษรที่ใช้ ก่อนใช้สัญลักษณ์ใหม่ให้ดู `scripts/subset-prompt-font.py`
-- หน้าโฆษณา `/semet-chonburi` และ `/pattaya-tai` มีตัวตรวจของตัวเอง แก้แล้วต้องรัน `node scripts/check-semet.mjs` หรือ `node scripts/check-pattaya-tai.mjs` ให้ผ่าน
+- หน้าโฆษณา `/semet-chonburi`, `/pattaya-tai` และ `/noen-plap-wan` มีตัวตรวจของตัวเอง แก้แล้วต้องรัน `node scripts/check-semet.mjs`, `node scripts/check-pattaya-tai.mjs` หรือ `node scripts/check-noen-plap-wan.mjs` ให้ผ่าน
 
 ## 6. เมื่อไม่แน่ใจ
 
