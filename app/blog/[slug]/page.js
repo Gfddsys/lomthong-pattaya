@@ -6,7 +6,7 @@ import { RichText, Section } from "@/components/ContentBlocks";
 import ArticleLineBox, { lineBoxKind } from "@/components/ArticleLineBox";
 import { notFound } from "next/navigation";
 import { getUploadedImage } from "@/lib/getImage";
-import { getAutoArticles, getAutoArticle } from "@/lib/articles";
+import { getAutoArticles, getAutoArticle, toThaiDate } from "@/lib/articles";
 import { SITE_URL } from "@/data/site";
 import { CONTACT } from "@/data/contact";
 import { BRANCHES, directionsUrl } from "@/data/branches";
@@ -152,7 +152,11 @@ export default async function AutoArticlePage({ params }) {
       <header className="blog-article-header">
         <h1>{article.title}</h1>
         <div className="blog-article-meta">
-          <span>📅 {article.date}</span>
+          <span>📅 <time dateTime={article.dateIso}>{article.date}</time></span>
+          {/* วันที่แก้เนื้อหาครั้งล่าสุด: โชว์เฉพาะบทความที่เคยแก้ (updated ใหม่กว่า date) ให้ตรงกับ dateModified ใน schema (17 ธ.ค. 2569 เจ้าของสั่ง) */}
+          {article.updatedIso > article.dateIso && (
+            <span>🔄 อัปเดตล่าสุด <time dateTime={article.updatedIso}>{toThaiDate(article.updatedIso)}</time></span>
+          )}
           <span>⏱️ อ่าน {article.readTime}</span>
           <span>✍️ เฮงศิริ</span>{/* ผู้เขียน = ร้าน (author ใน schema ชี้ไป Organization ที่ชื่อเฮงศิริ · 8 ธ.ค. 2569 แบบ ก) */}
         </div>
