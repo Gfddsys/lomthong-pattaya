@@ -100,6 +100,10 @@ export default async function AutoArticlePage({ params }) {
     ...others.filter((a) => a.coverTheme !== article.coverTheme),
   ].slice(0, 3);
 
+  // แถบ "บทความล่าสุด" ข้างบทความ (20 ธ.ค. 2569 · พี่สั่ง): 5 เรื่องใหม่สุด ไม่ซ้ำกับ "บทความที่เกี่ยวข้อง" ท้ายหน้า
+  const relatedSlugs = new Set(related.map((a) => a.slug));
+  const latest = others.filter((a) => !relatedSlugs.has(a.slug)).slice(0, 5);
+
   const faqSchema =
     article.faq.length > 0
       ? {
@@ -125,6 +129,7 @@ export default async function AutoArticlePage({ params }) {
   };
 
   return (
+    <div className="blog-layout">
     <article className="blog-article">
       <script
         type="application/ld+json"
@@ -267,5 +272,38 @@ export default async function AutoArticlePage({ params }) {
         </aside>
       )}
     </article>
+
+    {/* แถบบทความล่าสุด: จอกว้างอยู่ขวาของบทความและเลื่อนตามจอ · จอแคบอยู่ใต้บทความ (สไตล์ .blog-latest ใน globals.css) */}
+    {latest.length > 0 && (
+      <aside className="blog-latest" aria-label="บทความล่าสุด">
+        <p className="blog-latest-heading">บทความล่าสุด</p>
+        <ul>
+          {latest.map((a) => (
+            <li key={a.slug}>
+              <Link href={`/blog/${a.slug}`}>
+                <span className="blog-latest-thumb">
+                  <Image
+                    src={getUploadedImage(`blog-${a.slug}`, a.fallbackImage)}
+                    alt=""
+                    fill
+                    sizes="112px"
+                    style={{ objectFit: "cover" }}
+                  />
+                </span>
+                <span className="blog-latest-text">
+                  <span className="blog-latest-title">{a.title}</span>
+                  <span className="blog-latest-date">{a.date}</span>
+                  <span className="blog-latest-more">อ่านต่อ →</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/blog" className="blog-latest-all">
+          ดูบทความทั้งหมด →
+        </Link>
+      </aside>
+    )}
+    </div>
   );
 }

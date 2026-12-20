@@ -2808,6 +2808,127 @@ a.contact-item--link:hover {
   }
 }
 
+/* แถบ "บทความล่าสุด" ของหน้าบทความ (20 ธ.ค. 2569)
+   จอแคบ: อยู่ใต้บทความ กว้างเท่าบทความ · จอกว้างตั้งแต่ 1180px: อยู่ขวาของบทความและเลื่อนตามจอ
+   ตัวบทความกว้าง 800px เท่าเดิมทุกจอ */
+.blog-latest {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--space-xl) var(--space-3xl);
+}
+
+.blog-latest-heading {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--color-gold);
+}
+
+.blog-latest ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.blog-latest li a {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+  text-decoration: none;
+}
+
+.blog-latest-thumb {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-dark-4);
+}
+
+.blog-latest-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.blog-latest-title {
+  font-weight: 600;
+  color: var(--color-white);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color var(--transition-fast);
+}
+
+.blog-latest li a:hover .blog-latest-title {
+  color: var(--color-primary);
+}
+
+.blog-latest-date {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.blog-latest-more {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-gold-dark);
+}
+
+.blog-latest-all {
+  display: inline-block;
+  margin-top: var(--space-lg);
+  padding: var(--space-sm) 0;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-gold-dark);
+}
+
+.blog-latest-all:hover {
+  color: var(--color-primary);
+}
+
+@media (min-width: 1180px) {
+  .blog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 800px) 300px;
+    justify-content: center;
+    align-items: start;
+    gap: var(--space-xl);
+  }
+
+  .blog-layout > .blog-article {
+    margin: 0;
+    width: 100%;
+  }
+
+  .blog-latest {
+    max-width: none;
+    margin: var(--space-3xl) 0 var(--space-xl);
+    padding: 0;
+  }
+
+  .blog-latest li a {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+}
+
+/* เลื่อนตามจอเฉพาะจอที่สูงพอให้เห็นแถบครบทั้งแถบ (แถบสูงราว 830px) จอเตี้ยกว่านี้ให้อยู่กับที่ ไม่งั้นท้ายแถบตกขอบจอ */
+@media (min-width: 1180px) and (min-height: 960px) {
+  .blog-latest {
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-lg));
+  }
+}
+
 /* Article CTA Box */
 .blog-article-cta {
   margin-top: var(--space-3xl);
