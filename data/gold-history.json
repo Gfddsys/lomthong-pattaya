@@ -548,5 +548,15 @@
     "ornamentSell": 60200,
     "silverBuyKg": 45550,
     "silverSellKg": 47200
+  },
+  {
+    "date": "2026-12-20",
+    "time": "22:42",
+    "barBuy": 59200,
+    "barSell": 59400,
+    "ornamentBuy": 58016,
+    "ornamentSell": 60200,
+    "silverBuyKg": 45550,
+    "silverSellKg": 47200
   }
 ]
