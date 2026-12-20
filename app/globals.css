@@ -2929,6 +2929,32 @@ a.contact-item--link:hover {
   }
 }
 
+/* แบนเนอร์ท้ายบทความ (รูป 1920x800) · 21 ธ.ค. 2569
+   จอกว้าง: แสดงเต็มรูป · จอมือถือ: กรอบ 3:2 ชิดซ้าย เห็น 62% ทางซ้ายของรูป (ข้อความ + ช่อง LINE) ตัวหนังสือจึงใหญ่พออ่าน */
+.blog-end-banner {
+  display: block;
+  position: relative;
+  margin-top: var(--space-3xl);
+  aspect-ratio: 12/5;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.blog-end-banner img {
+  object-fit: cover;
+  object-position: left center;
+}
+
+.blog-end-banner + .blog-article-cta {
+  margin-top: var(--space-lg);
+}
+
+@media (max-width: 600px) {
+  .blog-end-banner {
+    aspect-ratio: 3/2;
+  }
+}
+
 /* Article CTA Box */
 .blog-article-cta {
   margin-top: var(--space-3xl);

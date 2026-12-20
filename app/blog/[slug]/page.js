@@ -102,6 +102,8 @@ export default async function AutoArticlePage({ params }) {
 
   // แถบ "บทความล่าสุด" ข้างบทความ (20 ธ.ค. 2569 · พี่สั่ง): 5 เรื่องใหม่สุด ไม่ซ้ำกับ "บทความที่เกี่ยวข้อง" ท้ายหน้า
   const relatedSlugs = new Set(related.map((a) => a.slug));
+  // แบนเนอร์ท้ายบทความ: รูปแรกใน public/images/uploads/article-end-banner/ (ไม่มีรูป = ไม่แสดง) · พี่สั่ง 21 ธ.ค. 2569
+  const endBanner = getUploadedImage("article-end-banner", null);
   const latest = others.filter((a) => !relatedSlugs.has(a.slug)).slice(0, 5);
 
   const faqSchema =
@@ -219,6 +221,25 @@ export default async function AutoArticlePage({ params }) {
           </>
         )}
       </div>
+
+      {/* แบนเนอร์ท้ายบทความ กดแล้วเปิด LINE · จอมือถือแสดงเฉพาะฝั่งซ้ายของรูปให้ตัวหนังสืออ่านออก (globals.css .blog-end-banner)
+          นับยอดที่ /admin/clicks ช่อง "บทความ: แบนเนอร์ท้ายบทความ" */}
+      {endBanner && (
+        <a
+          href={CONTACT.lineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="blog-end-banner"
+          data-track="บทความ: แบนเนอร์ท้ายบทความ"
+        >
+          <Image
+            src={endBanner}
+            alt="เฮงศิริ หลอมทองพัทยา.com บริการรับหลอมทอง รับซื้อทองเก่า ทองหัก ทองเค ประเมินราคาฟรี แอดไลน์ @hengsiri"
+            fill
+            sizes="(max-width: 600px) 160vw, 800px"
+          />
+        </a>
+      )}
 
       {/* กล่องท้ายบทความ: ปุ่มหลักเปิด LINE ทันที (เดิมพาไปหน้าแรกก่อน ลูกค้าต้องกดอีกทอด) + นำทางไปสาขาได้ในคลิกเดียว
           นับยอดที่ /admin/clicks ช่อง "บทความ: กล่องท้ายบทความ" */}
