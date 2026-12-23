@@ -31,7 +31,10 @@ function getAllArticles() {
     date: a.date,
     readTime: a.readTime,
     category: a.category,
+    pinned: a.pinned,
   }));
+  // บทความที่ปักหมุด ("pinned": true ในไฟล์ JSON) ขึ้นบนสุด · ที่เหลือใหม่ไปเก่าตามเดิม · 24 ธ.ค. 2569
+  auto.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
   // กันซ้ำ: ถ้ามี slug ตรงกับบทความเดิม ให้ใช้ของเดิม
   const existing = new Set(articles.map((a) => a.slug));
   return [...auto.filter((a) => !existing.has(a.slug)), ...articles];
