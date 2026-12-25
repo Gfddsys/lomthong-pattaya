@@ -739,5 +739,24 @@
         "rating": 5
       }
     }
+  },
+  {
+    "date": "2026-12-25",
+    "time": "22:02",
+    "source": "manual",
+    "branches": {
+      "pattaya-tai": {
+        "count": 81,
+        "rating": 5
+      },
+      "noen-plap-wan": {
+        "count": 124,
+        "rating": 5
+      },
+      "chonburi": {
+        "count": 44,
+        "rating": 5
+      }
+    }
   }
 ]
